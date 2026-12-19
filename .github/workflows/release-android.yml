@@ -1,0 +1,169 @@
+name: Draft Android release
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-android.yml'
+      - 'app/build.gradle'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.0.0)'
+        required: true
+        type: string
+
+concurrency:
+  group: draft-android-release-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      version_name: ${{ steps.version.outputs.version_name }}
+      version_code: ${{ steps.version.outputs.version_code }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate release version
+        id: version
+        shell: bash
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          name="$(sed -n "s/^[[:space:]]*versionName '\([0-9.]*\)'[[:space:]]*$/\1/p" app/build.gradle)"
+          code="$(sed -n 's/^[[:space:]]*versionCode \([0-9]*\)[[:space:]]*$/\1/p' app/build.gradle)"
+          [[ "$name" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*))?$ ]]
+          [[ "$code" =~ ^[1-9][0-9]*$ ]]
+          echo "version_name=$name" >> "$GITHUB_OUTPUT"
+          echo "version_code=$code" >> "$GITHUB_OUTPUT"
+          if [[ "$name" =~ ^[0-9]+\.[0-9]+$ ]]; then name="$name.0"; fi
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            test "$REQUESTED" = "$name"
+          fi
+          echo "tag=v$name" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: for test in tests/*.cjs; do node "$test" || exit $?; done
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          gradle-version: '8.13'
+          cache-disabled: true
+      - name: Build unsigned release
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+        run: |
+          set -euo pipefail
+          test -d "$ANDROID_HOME/platforms/android-36"
+          test -d "$ANDROID_HOME/build-tools/35.0.0"
+          gradle --no-daemon :app:lintRelease :app:assembleRelease
+          test -s app/build/outputs/apk/release/app-release-unsigned.apk
+          badging="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/release/app-release-unsigned.apk)"
+          package="$(grep '^package:' <<< "$badging")"
+          [[ "$package" == "package: name='org.conjulibre.app' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'"* ]]
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        with:
+          name: unsigned-release-input
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  sign:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: build
+    environment: android-signing
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned-release-input
+          path: input
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Align, sign and verify
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          EXPECTED_CERT: 26b86e920f88e67f3fc3c3a46b71cc6d2663cacbbbe116864f1d3e5e48caedec
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${KEYSTORE_BASE64:?Missing keystore}" "${STORE_PASSWORD:?Missing store password}" "${KEY_PASSWORD:?Missing key password}" "${KEY_ALIAS:?Missing alias}"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$tmp/release.p12"
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          mkdir -p signed
+          "$tools/zipalign" -P 16 -f 4 input/app-release-unsigned.apk "$tmp/aligned.apk"
+          "$tools/apksigner" sign --ks "$tmp/release.p12" --ks-type PKCS12 --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD --out signed/ConjuLibre.apk "$tmp/aligned.apk"
+          "$tools/zipalign" -c -P 16 4 signed/ConjuLibre.apk
+          "$tools/apksigner" verify --verbose --print-certs signed/ConjuLibre.apk > "$tmp/verification.txt"
+          cat "$tmp/verification.txt"
+          actual="$(sed -n 's/^Signer #[0-9]* certificate SHA-256 digest: //p' "$tmp/verification.txt")"
+          test "$actual" = "$EXPECTED_CERT"
+          cd signed
+          sha256sum ConjuLibre.apk > ConjuLibre.apk.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ConjuLibre-signed-APK
+          path: |
+            signed/ConjuLibre.apk
+            signed/ConjuLibre.apk.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  draft:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: [build, sign]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ConjuLibre-signed-APK
+          path: signed
+      - name: Verify checksum and create draft only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+          VERSION_CODE: ${{ needs.build.outputs.version_code }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          cd signed
+          test -s ConjuLibre.apk
+          test -s ConjuLibre.apk.sha256
+          sha256sum ConjuLibre.apk | cmp - ConjuLibre.apk.sha256
+          # Refuse existing tags or releases; API failures also stop execution.
+          tags="$(gh api --paginate "repos/$GITHUB_REPOSITORY/tags" --jq '.[].name')"
+          releases="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')"
+          if grep -Fxq "$TAG" <<< "$tags" || grep -Fxq "$TAG" <<< "$releases"; then
+            echo "Tag or release already exists" >&2
+            exit 1
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
+          gh release create "$TAG" ConjuLibre.apk ConjuLibre.apk.sha256 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft \
+            --title "ConjuLibre $TAG" --notes "Signed Android APK (versionCode $VERSION_CODE) built from commit $GITHUB_SHA. Verify the SHA-256 checksum before installation."

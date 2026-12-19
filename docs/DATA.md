@@ -1,0 +1,40 @@
+# Language data and attribution
+
+ConjuLibre's rule-based conjugator, English study glosses, grammar explanations and UI originated in the Verbo personal study project. The conjugator is not imported from another app. The original catalogue contains 2,000 unique base infinitives (a legacy source-derived 1,000 plus 1,000 curated additions). We preserve this selection so existing learners can import their Verbo review history and continue studying familiar verbs. The new ranking independently reorders the same selection; it is **not** a definitive list of Spain's 2,000 most frequent verbs.
+
+## Catalogue and frequency table
+
+The ranked candidate selection embedded in `web/index.html` as `WORDS`, and its more detailed representation in `data/ranking.csv`, are distributed under **CC BY-SA 4.0**, separately from the GPL-3.0-only software. The `legacy_catalog_segment` column records whether an item came from the legacy source-derived or curated portion.
+
+- Legacy source-derived list: **Real Academia Española, Corpus del Español del Siglo XXI (CORPES XXI), version 1.5**, via [vermont42/Conjugar](https://github.com/vermont42/Conjugar)'s separately licensed frequency data (the upstream README identifies the data as `docs/frequencies.txt` and `Conjugar/Models/verbModelMap.xml`). The upstream project specifies CC BY-SA 4.0 for derived frequency data and credits Google Books Ngram 2020 (CC BY 3.0) for tie-breakers. The legacy list was truncated to 1,000 and combined with an independently curated set, then reranked. The application does not incorporate Conjugar's AGPL source code or assets. For the original RAE source see https://www.rae.es/corpes/ and for Ngram see https://storage.googleapis.com/books/ngrams/books/datasetsv3.html. The upstream project identifies its source snapshot as CORPES XXI version 1.5. We independently checked the current official RAE frequency-dictionary download on 2026-12-19; its first line expressly identifies CC BY-SA 4.0. The official download is https://www.rae.es/corpes/assets/rae/files/corpes/diccionario_frecuencias_corpes_alfa.tsv (SHA-256 `16203075050080abd4e5eabe35db5723bc74563707ea62244e48d94ba17d38cb`). The RAE coding manual has different licensing terms and is not included here. The exact archived v1.5 dataset was not redownloaded; its licensing is also documented by the upstream project.
+- New frequency source: **Frecuencias del español, Karb and Sil (Wordkers), CC BY 4.0, recuento sobre los corpus que lista fuentes.json.** Source: https://datos.wordkers.com/frecuencias/. Corpus credits: https://datos.wordkers.com/frecuencias/fuentes.json. The reference is a count derived from many countries and text types, not a Spain-only spoken corpus. The snapshot reports data from 2026-10-10, exported 2026-11-28.
+  - File: `lemas.tsv.gz`, SHA-256 `83377b2fe8c0f9c4d6af8ad13970adc4737c840c1b265d130e6f6de4c89c3710`.
+  - Method: match exact infinitive against lemma rows that include the category `Verbo`, sort by descending global lower-bound frequency (`por_millon_min`), then descending Spain frequency (`reparto.pais:ES`), then alphabetically. 1,998 of the selected 2,000 were matched. The two unmatched entries, `desempadronar` and `enrobustecer`, sort last. No source texts are redistributed.
+  - `data/ranking.csv` records the resulting rank, source numbers, match status and candidate provenance. It is the canonical snapshot of this ordering.
+
+License texts are in [../LICENSES](../LICENSES). The full upstream frequency datasets are not bundled.
+
+## Conjugation audit
+
+Independent comparison source: **Conjugador del español, Karb and Sil (Wordkers), CC BY 4.0, a partir de la base del conjugador del Molino de Ideas.** https://datos.wordkers.com/conjugador/. Snapshot exported 2026-11-28.
+
+- File: `conjugaciones.csv.gz`, SHA-256 `0f46dcb385ac05b92a238a620babe8c44d7ee81b6e75b0245b6af719808eeb15`.
+- Audit by base infinitive, tense and six grammatical conjugation slots (no voseo), comparing the eleven simple study tenses and non-finite forms. Negative imperative compares against corresponding subjunctive without `no`. First-person singular imperative is not compared. Empty/unsupported entries and reference gaps are excluded; multiple listed variants count as a match when any overlap. This comparison checks base morphology, not full reflexive constructions, all compound tenses or semantic meanings.
+- The initial comparison exposed 237 mismatches. Corrections to the independent rules and exceptions were made for 16 verbs, including ascender, enmendar, soldar, tatuar, oír, reír and pudrir. Selected variants were reviewed against RAE references.
+- After correction, **130,752 of 130,781 compared slots match** (99.978% agreement with this snapshot, not an absolute error rate). There are 29 differences in three verbs: `ir` (vamos vs vayamos), `paliar` (regular vs accented alternatives), and `cimentar` (regular vs diphthong alternatives). ConjuLibre retains the selected variants; alternate correct answers are not uniformly displayed.
+- Seventeen catalogue entries were unavailable in this reference: desafiliar, recontratar, reencauzar, reinscribir, reaprovechar, desescalar, descriminalizar, resocializar, desregularizar, reencaminar, recantar, desinscribir, notariar, readjudicar, reetiquetar, desjudicializar, enrobustecer.
+- 97 app-masked slots were not compared. Pronominal use, defective forms, alternative conjugations, translations and rare entries still merit native-speaker review. Irregular highlighting compares against mechanical regular patterns, and is not an authoritative grammatical annotation.
+
+To reproduce the comparison, download the cited reference and run:
+
+```sh
+python3 tools/compare-reference.py /path/to/conjugaciones.csv.gz
+```
+
+For reports of errors, include the verb, person, tense, proposed correction and a reliable reference. Prefer primary sources, such as the [RAE dictionary](https://dle.rae.es/). New dataset contributions need documented redistribution terms compatible with their intended use.
+
+## Typography and visual themes
+
+Nunito: copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito), SIL Open Font License 1.1. The HTML embeds Regular and Bold as WOFF for offline use. The glyphs are unchanged; the font format was converted for web embedding. Full OFL is included in `LICENSES/OFL-1.1-Nunito.txt` and in the standalone HTML.
+
+ConjuLibre's themed palettes are independently implemented, inspired by familiar colour schemes including Solarized, Dracula, Nord, Catppuccin and Gruvbox. No theme-system code, logos, game graphics or proprietary assets are included. Sunset Neon is the neon colour palette formerly named Vice City; its internal ID remains compatible with existing backups.

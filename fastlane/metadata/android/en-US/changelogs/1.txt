@@ -1,0 +1,1 @@
+First open-source release: refreshed flashcards with Nunito typography, segmented daily goal and angular tense tags; 2,000 verbs with updated corpus-based ordering and reviewed conjugation corrections. Includes offline practice, grammar reference, progress history and import of existing Verbo backups.

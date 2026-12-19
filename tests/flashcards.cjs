@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: GPL-3.0-only
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync(require('path').join(__dirname,'../web/index.html'),'utf8');
+const script=html.split('<script>')[1].split('</script>')[0];
+let nodes={},memory={};
+function node(id){return nodes[id]??={innerHTML:'',textContent:'',dataset:{},style:{},classList:{toggle(){}},focus(){},setAttribute(){}}}
+const navs=['study','verbs','reference','history','settings'].map(page=>({dataset:{page},setAttribute(){}}));
+const c=vm.createContext({console,localStorage:{getItem:k=>memory[k]||null,setItem:(k,v)=>memory[k]=v},sessionStorage:{getItem:()=>null,setItem(){}},document:{body:node('body'),documentElement:node('root'),getElementById:node,querySelector:node,querySelectorAll:s=>s==='.nav button'?navs:[],addEventListener(){}},window:{matchMedia:()=>({matches:true,addEventListener(){}}),scrollTo(){},addEventListener(){}},getComputedStyle:()=>({getPropertyValue:()=>''}),setInterval(){},navigator:{userAgent:'test'},location:{protocol:'file:'},confirm:()=>true});
+const run=s=>vm.runInContext(s,c);run(script);
+const main=node('main');
+assert.equal(run('state.daily.count'),0);
+assert.deepEqual(JSON.parse(run('JSON.stringify(state.settings.people.map(i=>P[i]))')),['yo','tú','él','ella','usted','nosotros','vosotros','ellos','ellas','ustedes']);
+assert(run('pairs.every(p=>p.pp.every(i=>i!==6&&i!==8))'));
+assert.deepEqual(JSON.parse(run('JSON.stringify(normalizePeople([6,8,5,7,9]))')),[5,7,9]);
+run('state.settings.people=[6,8];normalizeState();rebuild();next()');
+assert.deepEqual(JSON.parse(run('JSON.stringify(state.settings.people)')),[5,7]);
+assert(run('pairs.every(p=>p.pp.every(i=>i===5||i===7))'));
+run("state.settings.people=[...STUDY_PEOPLE];rebuild();next()");
+
+run("state.daily.count=18;card={...pairs.find(x=>x.key==='tener|pret'),person:1};revealed=false;renderStudy()");
+assert.equal(run('card.v'),'tener');assert.equal(run('card.t'),'pret');
+assert.equal(run('state.daily.count'),18);
+assert.equal((main.innerHTML.match(/class="goal-segment"/g)||[]).length,10);
+assert(main.innerHTML.indexOf('role="progressbar"')<main.innerHTML.indexOf('class="goalcount"'));
+assert(main.innerHTML.indexOf('class="goalcount"')<main.innerHTML.indexOf('class="focus-shell"'));
+
+assert(main.innerHTML.includes('tener')&&main.innerHTML.includes('to have')&&main.innerHTML.includes('Preterite')&&main.innerHTML.includes('tú'));
+assert(main.innerHTML.indexOf('focus-verb')<main.innerHTML.indexOf('focus-english')&&main.innerHTML.indexOf('focus-english')<main.innerHTML.indexOf('tense-label')&&main.innerHTML.indexOf('tense-label')<main.innerHTML.indexOf('focus-pronoun'));
+assert(!main.innerHTML.includes('solution-word')&&!main.innerHTML.includes('focus-ratings'));
+assert.equal(main.dataset.hasCard,'true');
+assert(main.innerHTML.includes('<div class="focus-controls"></div>'));
+assert(main.innerHTML.indexOf('class="focus-shell"')<main.innerHTML.indexOf('class="focus-controls"'));
+
+run('rate(true)');assert.equal(run('state.daily.count'),18);
+run('flip()');assert(main.innerHTML.includes('solution-word')&&main.innerHTML.replace(/<[^>]*>/g,'').includes('tuviste')&&main.innerHTML.includes('focus-ratings'));
+assert(main.innerHTML.includes('<div class="focus-controls"><div class="focus-ratings">'));
+assert.equal(main.dataset.hasCard,'true');
+
+run('rate(true)');assert.equal(run('state.daily.count'),19);assert.equal(run("state.history['tener|pret'].known"),1);assert(!main.innerHTML.includes('focus-ratings'));
+run("state.settings.tenses=STUDY_T.map(x=>x[0]);rebuild();");
+for(const t of JSON.parse(run('JSON.stringify(STUDY_T.map(x=>x[0]))'))){run(`card={...pairs.find(x=>x.v==='tener'&&x.t==='${t}'),person:1};revealed=false;renderStudy()`);assert(main.innerHTML.includes(run(`TENSE_COLORS['${t}']`)));}
+run("nav('verbs')");assert.equal(node('body').dataset.page,'verbs');run("openVerb('tener')");assert(main.innerHTML.includes('Non-finite forms'));
+run("nav('settings')");assert(main.innerHTML.includes('goaloptions'));
+assert(main.innerHTML.includes('Pronouns · 10 selected'));
+assert(!main.innerHTML.includes("toggle('people',6,")&&!main.innerHTML.includes("toggle('people',8,"));
+assert(main.innerHTML.includes("toggle('people',5,")&&main.innerHTML.includes("toggle('people',7,"));
+assert(main.innerHTML.includes('Copy / paste backup (also works on Android)'));
+
+assert(main.innerHTML.includes('Install &amp; offline use')&&main.innerHTML.includes('Add to Home Screen'));
+run("navigator.userAgent='Android Chrome';renderSettings()");
+assert(main.innerHTML.includes('Install &amp; offline use'));
+run("navigator.userAgent='Mozilla/5.0 (Android) ConjuLibreAndroid/1.0';renderSettings()");
+assert(!main.innerHTML.includes('Install &amp; offline use')&&!main.innerHTML.includes('Add to Home Screen')&&!main.innerHTML.includes('pwa-status'));
+assert(main.innerHTML.includes('Export backup')&&main.innerHTML.includes('Import backup'));
+assert(main.innerHTML.includes('Copy / paste backup</summary>')&&!main.innerHTML.includes('(also works on Android)'));
+
+run("navigator.userAgent='iPhone Safari';renderSettings()");
+assert(main.innerHTML.includes('Add to Home Screen'));
+
+assert.equal(run('WORDS.length'),2000);
+assert(html.includes("STORE='conjulibre-es-v1'"));assert(!html.includes('conjulibre-visual-preview'));
+console.log('PASS: approved card, display order, 10 goal segments, answer reveal, ratings, daily progress, all 11 tense colors, library and settings navigation, production storage. DOM mocked.');

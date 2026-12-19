@@ -1,0 +1,10 @@
+Free, open-source Spanish conjugation study focused on European Spanish.
+
+• Adaptive flashcards with self-rated recall, tense colours and optional local pronunciation.
+• Search 2,000 Spanish verbs in Spanish or English; review irregular forms, conjugations and tense usage.
+• Customize tenses, pronouns, verb groups, frequency ranges and daily goals.
+• Review your seven-day activity, verb mastery and weakest tenses.
+• Grammar and word-pattern reference, compact or comfortable layouts, dark and light themes.
+• Offline study, no accounts, ads or tracking. Export and import local progress backups.
+
+Voice pronunciation uses an installed offline Spanish (Spain) text-to-speech voice when available. The app does not require network permission. Accuracy can be improved through community contributions.

@@ -1,0 +1,23 @@
+# DRAFT: verify the release tag and build recipe with fdroidserver before proposing.
+Categories:
+  - Science & Education
+License: GPL-3.0-only
+SourceCode: https://github.com/librelabu/ConjuLibre
+IssueTracker: https://github.com/librelabu/ConjuLibre/issues
+AutoName: ConjuLibre
+
+RepoType: git
+Repo: https://github.com/librelabu/ConjuLibre.git
+
+Builds:
+  - versionName: '1.0'
+    versionCode: 1
+    commit: v1.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '1.0'
+CurrentVersionCode: 1

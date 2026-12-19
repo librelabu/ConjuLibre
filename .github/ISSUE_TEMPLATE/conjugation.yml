@@ -1,0 +1,24 @@
+name: Conjugation or meaning correction
+description: Help improve the Spanish study data
+title: "Data correction: "
+body:
+  - type: input
+    id: verb
+    attributes:
+      label: Spanish infinitive
+    validations:
+      required: true
+  - type: input
+    id: tense
+    attributes:
+      label: Tense and person, if relevant
+  - type: textarea
+    id: correction
+    attributes:
+      label: Current result and proposed correction
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source or dictionary reference
