@@ -4,7 +4,7 @@
 
 **[Open the web app](https://librelabu.github.io/ConjuLibre/)** · [Android releases](https://github.com/librelabu/ConjuLibre/releases) · [Installation guide](docs/INSTALL.md)
 
-The web app is available now. The first official signed Android release is being prepared; download links become usable after publication.
+The web app and official signed Android releases are available now.
 
 ConjuLibre is the open-source successor to the personal Verbo study app. The study interface uses a single flashcard, angular colour-coded tense labels, a segmented daily goal and rounded Nunito typography.
 
@@ -57,7 +57,7 @@ gradle --no-daemon :app:lintRelease :app:assembleRelease :app:bundleRelease
 
 The debug APK is under `app/build/outputs/apk/debug/` and is for testing only. The release outputs are unsigned until the distributor signs them. Never commit signing keys. No production signing key is included. See [release checklist](docs/RELEASE.md) for first-release validation.
 
-GitHub Actions runs the tests and Android build once the source is pushed. Native builds and initial physical-device smoke tests have passed. The final signed release must still be verified against its exact source commit before publication.
+GitHub Actions runs the tests and Android build once the source is pushed. Native builds and physical-device smoke tests have passed. Each new signed release must be verified against its exact source commit before publication.
 
 ## Tests and data
 

@@ -6,7 +6,7 @@ Open https://librelabu.github.io/ConjuLibre/ in a browser. On Android use the br
 
 ## Android APK (Android 7.0 or later)
 
-The first official release is pending publication. Once available, download the APK and checksum from [GitHub Releases](https://github.com/librelabu/ConjuLibre/releases). The stable APK URL will be https://github.com/librelabu/ConjuLibre/releases/latest/download/ConjuLibre.apk. Do not install debug or unsigned CI artifacts as production builds.
+Download the APK and checksum from [GitHub Releases](https://github.com/librelabu/ConjuLibre/releases). The stable APK URL is https://github.com/librelabu/ConjuLibre/releases/latest/download/ConjuLibre.apk. Do not install debug or unsigned CI artifacts as production builds.
 
 Save both files in the same directory and verify on Linux:
 
@@ -28,7 +28,7 @@ Open the verified APK on Android. If prompted, temporarily allow installation fr
 
 ## Updates with Obtainium
 
-After the first release is published, add https://github.com/librelabu/ConjuLibre in [Obtainium](https://github.com/ImranR98/Obtainium). Select the official APK if prompted. Integration testing is pending publication. Install updates over the existing installation; do not uninstall first. F-Droid distribution is planned, not currently available.
+Add https://github.com/librelabu/ConjuLibre in [Obtainium](https://github.com/ImranR98/Obtainium). Select the official APK if prompted. Install updates over the existing installation; do not uninstall first. F-Droid distribution is planned, not currently available.
 
 ## Backups and switching distributions
 
