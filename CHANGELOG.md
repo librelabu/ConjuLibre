@@ -1,6 +1,10 @@
 # Changelog
 
-## 1.0 (planned tag v1.0.0) — first open-source release
+## 1.0.1
+- Display All verbs, Regular, Irregular and Saved filters in a single row, with comfortable touch targets and horizontal overflow support on narrow screens.
+- Update installation and release documentation.
+
+## 1.0.0 — first open-source release
 - Rename Verbo to ConjuLibre, new Android package identifier and GPL-3.0-only licensing.
 - Single higher-positioned flashcard, Nunito typography, angular tense labels and a segmented daily goal track above its caption at the top of the study screen.
 - Hide browser installation instructions and redundant Android backup caption in the native Android build; retain web guidance.
@@ -8,5 +12,5 @@
 - Retain 2,000 verbs; reorder using an independent licensed corpus-frequency snapshot, correct confirmed morphological errors and document source licences.
 - Adaptive study, saved/family/weak-tense practice, collapsible references, bilingual search, local study history and mastery.
 - Offline-capable web build, native Android source project, local pronunciation and previous Verbo backup import.
-- GitHub CI, live GitHub Pages, protected production signing and draft release automation. Initial native build and device tests passed; final release verification and F-Droid submission remain pending.
+- GitHub CI, live GitHub Pages, protected production signing and draft release automation. Native build, signed release verification and physical-device tests passed. F-Droid submission remains pending.
 - Correct frequency explanations in the library and Settings; include complete offline licence notices and source access.
