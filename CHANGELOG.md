@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+- Clearly separate expanded Reference headings from explanations.
+- Add regular conjugation tables for all eleven practice tenses, with endings and example verbs, plus non-finite and compound-form guidance.
+- Open the matching tense reference directly from History, with back navigation restoring the previous History view.
+
 ## 1.0.1
 - Display All verbs, Regular, Irregular and Saved filters in a single row, with comfortable touch targets and horizontal overflow support on narrow screens.
 - Update installation and release documentation.

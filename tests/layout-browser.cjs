@@ -30,6 +30,21 @@ const testScript=`<script>
     revealed=true;renderStudy();const after=measure();
     result.push({density,before,after});
   }
+  nav('history');
+  openTenseReference('pret');
+  const topic=document.querySelector('.ref-topic[open]');
+  if(!topic||!topic.querySelector('summary').textContent.includes('Preterite'))throw Error('History did not open the correct reference');
+  const summary=topic.querySelector('summary'),content=topic.querySelector('.ref-content');
+  if(getComputedStyle(summary).backgroundColor===getComputedStyle(content).backgroundColor)throw Error('Expanded reference heading has no distinct background');
+  for(const density of ['compact','comfortable']){
+    state.settings.density=density;applyAppearance();
+    setRegularRefMode('endings');
+    if(getComputedStyle(topic.querySelector('.regular-endings')).display==='none'||getComputedStyle(topic.querySelector('.regular-examples')).display!=='none')throw Error('Endings toggle failed');
+    setRegularRefMode('examples');
+    if(getComputedStyle(topic.querySelector('.regular-endings')).display!=='none'||getComputedStyle(topic.querySelector('.regular-examples')).display==='none')throw Error('Examples toggle failed');
+    const table=topic.querySelector('.regular-examples');
+    if(table.scrollWidth>table.clientWidth+1)throw Error('Regular conjugation table overflows');
+  }
   document.body.innerHTML='';
   const pre=document.createElement('pre');pre.id='layout-result';pre.textContent=JSON.stringify(result);document.body.appendChild(pre);
  }catch(e){document.body.textContent='LAYOUT_FAILURE:'+e.message;}
