@@ -31,6 +31,27 @@ assert.equal(main.dataset.hasCard,'true');
 assert(main.innerHTML.includes('<div class="focus-controls"></div>'));
 assert(main.innerHTML.indexOf('class="focus-shell"')<main.innerHTML.indexOf('class="focus-controls"'));
 
+// A prompt preference changes visibility/accessible text without changing the card or ranking.
+let keyBefore=run('card.key'),historyBefore=run('JSON.stringify(state.history)');
+const label=()=>main.innerHTML.match(/id="flashcard"[^>]*aria-label="([^"]*)"/)[1];
+run("setConjugationPrompt('english')");
+assert(main.innerHTML.includes('focus-english-only')&&main.innerHTML.includes('to have'));
+assert(!main.innerHTML.includes('class="focus-verb" lang="es">tener'));
+assert(!label().includes('tener')&&label().includes('to have'));
+assert.equal(run('card.key'),keyBefore);assert.equal(run('state.daily.count'),18);
+assert.equal(JSON.parse(memory['conjulibre-es-v1']).settings.verbPrompt,'english');
+run('flip()');assert(main.innerHTML.includes('lang="es">tener</div>')&&main.innerHTML.includes('to have')&&label().includes('tuviste'));
+run('flip()');assert(!main.innerHTML.includes('class="focus-verb" lang="es">tener'));
+run("setConjugationPrompt('spanish')");
+assert(main.innerHTML.includes('class="focus-verb" lang="es">tener'));
+assert(!main.innerHTML.includes('class="focus-english"')&&!label().includes('to have'));
+run('flip()');assert(main.innerHTML.includes('class="focus-english" lang="en">to have'));
+run('flip()');
+run("setConjugationPrompt('bad')");assert.equal(run('state.settings.verbPrompt'),'spanish');
+run("state.settings.verbPrompt='invalid';normalizeState();renderStudy()");
+assert.equal(run('state.settings.verbPrompt'),'both');
+assert.equal(run('JSON.stringify(state.history)'),historyBefore);assert.equal(run('state.daily.count'),18);
+assert.equal(run('card.key'),keyBefore);
 run('rate(true)');assert.equal(run('state.daily.count'),18);
 run('flip()');assert(main.innerHTML.includes('solution-word')&&main.innerHTML.replace(/<[^>]*>/g,'').includes('tuviste')&&main.innerHTML.includes('focus-ratings'));
 assert(main.innerHTML.includes('<div class="focus-controls"><div class="focus-ratings">'));
@@ -40,7 +61,7 @@ run('rate(true)');assert.equal(run('state.daily.count'),19);assert.equal(run("st
 run("state.settings.tenses=STUDY_T.map(x=>x[0]);rebuild();");
 for(const t of JSON.parse(run('JSON.stringify(STUDY_T.map(x=>x[0]))'))){run(`card={...pairs.find(x=>x.v==='tener'&&x.t==='${t}'),person:1};revealed=false;renderStudy()`);assert(main.innerHTML.includes(run(`TENSE_COLORS['${t}']`)));}
 run("nav('verbs')");assert.equal(node('body').dataset.page,'verbs');run("openVerb('tener')");assert(main.innerHTML.includes('Non-finite forms'));
-run("nav('settings')");assert(main.innerHTML.includes('goaloptions'));
+run("nav('settings')");assert(main.innerHTML.includes('goaloptions'));assert(main.innerHTML.includes('id="conjugationPrompt"')&&main.innerHTML.includes('English only')&&main.innerHTML.includes('Spanish only'));
 assert(main.innerHTML.includes('Pronouns · 10 selected'));
 assert(!main.innerHTML.includes("toggle('people',6,")&&!main.innerHTML.includes("toggle('people',8,"));
 assert(main.innerHTML.includes("toggle('people',5,")&&main.innerHTML.includes("toggle('people',7,"));
@@ -59,4 +80,4 @@ assert(main.innerHTML.includes('Add to Home Screen'));
 
 assert.equal(run('WORDS.length'),2000);
 assert(html.includes("STORE='conjulibre-es-v1'"));assert(!html.includes('conjulibre-visual-preview'));
-console.log('PASS: approved card, display order, 10 goal segments, answer reveal, ratings, daily progress, all 11 tense colors, library and settings navigation, production storage. DOM mocked.');
+console.log('PASS: approved card, display order, independently selectable conjugation prompt languages, 10 goal segments, answer reveal, ratings, daily progress, all 11 tense colors, library and settings navigation, production storage. DOM mocked.');

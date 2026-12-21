@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1
+- Choose Spanish-only, English-only or bilingual conjugation prompts; reveal both languages with the answer.
+- Import headerless flashcards and tab-separated spreadsheet text, with configurable field and card separators and visible preview/validation.
+- Save or copy individual custom decks as CSV without review history.
+- Add matching Grammar and My decks history overviews, with aggregate activity, weakest sets, set breakdowns, individual card rankings and an optional archived-deck filter.
+- Switch the study direction of bilingual grammar cards or custom decks independently, retaining their current review progress.
+
 ## 1.1.0
 - Add 68 curated pronominal verb variants with separate review keys, meanings and verb-form filters; preserve the 2,000 base ranks and legacy keys.
 - Open the exact tense from the book icon and return to the same flashcard.

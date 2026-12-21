@@ -21,7 +21,7 @@ ConjuLibre is the open-source successor to the personal Verbo study app. The stu
 - Eleven simple practice tenses, European Spanish pronouns including vosotros/as, and configurable verb groups, frequency ranges and irregularity filters.
 - Separate pronominal meanings, review rankings and verb-form selection; variants share their base verb frequency rank.
 - Practice selector for conjugation, grammar and custom CSV decks, with independent review histories and configurable startup set.
-- Local CSV import with preview and deck management, plus a replayable first-launch tour.
+- Local delimited-text imports with optional headers, flexible separators, preview and per-deck CSV save and copy. Bilingual grammar and custom decks have a saved direction switch; verb conjugation can show either language or both. Review progress stays with each card. Grammar and custom-deck history include aggregate overviews and individual card rankings; archived decks can be included on demand. Includes a replayable first-launch tour.
 - Bilingual Spanish/English search, frequency or alphabetical sorting, expandable conjugation tables and irregular-form highlighting.
 - Compound tense reference, participles and gerunds, plus grammar, word formation and verb-family guides.
 - Daily goals, a seven-day study history, three-star mastery, weakest-tense practice, saved verbs and progress backup/reset.
