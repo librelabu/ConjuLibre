@@ -1,6 +1,6 @@
 
 // ConjuLibre. All conjugations, glosses and UI are bundled in the one HTML document.
-const CACHE = 'conjulibre-80839b6979665185';
+const CACHE = 'conjulibre-4b594abd4341ce85';
 const ROOT = new URL('./', self.registration.scope).href;
 const ASSETS = ['./','./manifest.webmanifest','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-maskable.png'];
 self.addEventListener('install', event => {

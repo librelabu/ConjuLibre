@@ -1,6 +1,6 @@
 # ConjuLibre
 
-**Free, offline Spanish conjugation practice.** An open-source study app for European Spanish, with 2,000 verbs, adaptive flashcards and a searchable grammar and conjugation reference.
+**Free, offline Spanish conjugation practice.** An open-source study app for European Spanish, with 2,000 base verbs, curated pronominal variants, adaptive flashcards and a searchable grammar and conjugation reference.
 
 **[Open the web app](https://librelabu.github.io/ConjuLibre/)** · [Android releases](https://github.com/librelabu/ConjuLibre/releases) · [Installation guide](docs/INSTALL.md)
 
@@ -19,6 +19,9 @@ ConjuLibre is the open-source successor to the personal Verbo study app. The stu
 ## Features
 - Self-rated flashcards: tap to reveal, then mark correct or incorrect. Practice adapts to your review history.
 - Eleven simple practice tenses, European Spanish pronouns including vosotros/as, and configurable verb groups, frequency ranges and irregularity filters.
+- Separate pronominal meanings, review rankings and verb-form selection; variants share their base verb frequency rank.
+- Practice selector for conjugation, grammar and custom CSV decks, with independent review histories and configurable startup set.
+- Local CSV import with preview and deck management, plus a replayable first-launch tour.
 - Bilingual Spanish/English search, frequency or alphabetical sorting, expandable conjugation tables and irregular-form highlighting.
 - Compound tense reference, participles and gerunds, plus grammar, word formation and verb-family guides.
 - Daily goals, a seven-day study history, three-star mastery, weakest-tense practice, saved verbs and progress backup/reset.
@@ -40,6 +43,8 @@ python3 -m http.server 8000 --directory web
 ```
 
 Open http://localhost:8000. Progress is stored on the current browser/device. Moving from Verbo? Export your progress as JSON (or use the text backup) in Verbo, then import in ConjuLibre settings. The Android package and web storage key are new so neither app overwrites the other.
+
+The tour uses static, embedded PNG screenshots so it works offline and does not depend on nested app layouts. Before release, and after changing a visible tour screen, run `node scripts/update-tour-previews.cjs` with Chromium installed (or set `CHROME_BIN`), then inspect the four screenshots in the tour. The script captures the current app using isolated temporary browser profiles with demo data and updates the service-worker cache key. Run `node scripts/update-tour-previews.cjs --require-current` before release to reject previous-release images. The tour-visuals and browser layout tests check embedded image integrity and display.
 
 ## Android build
 

@@ -20,11 +20,20 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.Toast;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.ByteBuffer;
+import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONObject;
 import java.util.Locale;
 import java.util.Set;
 
 public final class MainActivity extends Activity {
     private static final String APP_URL = "file:///android_asset/index.html";
+    private static final int PICK_CSV = 41;
+    private static final int MAX_CSV_BYTES = 1024 * 1024;
+    private boolean pickingCsv;
     private WebView web;
     private volatile TextToSpeech tts;
     private volatile boolean ttsReady;
@@ -65,6 +74,7 @@ public final class MainActivity extends Activity {
         settings.setBlockNetworkLoads(true);
         settings.setUserAgentString(settings.getUserAgentString() + " ConjuLibreAndroid/1.0");
         web.addJavascriptInterface(new LocalSpeech(), "ConjuLibreSpeech");
+        web.addJavascriptInterface(new LocalFiles(), "ConjuLibreFiles");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -77,6 +87,78 @@ public final class MainActivity extends Activity {
         });
         web.loadUrl(APP_URL);
         initSpeech();
+    }
+
+    /**
+     * Only the system document picker can supply a file. No storage permission or
+     * arbitrary path access is granted to the WebView; the chosen content URI is
+     * read once, capped at 1 MiB and decoded as strict UTF-8.
+     */
+    private final class LocalFiles {
+        @JavascriptInterface public void pickCsv() {
+            runOnUiThread(() -> {
+                if (pickingCsv || web == null || !APP_URL.equals(web.getUrl())) return;
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("*/*");
+                intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{
+                        "text/csv", "text/plain", "application/csv",
+                        "application/vnd.ms-excel", "application/octet-stream"});
+                try {
+                    pickingCsv = true;
+                    startActivityForResult(intent, PICK_CSV);
+                } catch (ActivityNotFoundException ex) {
+                    pickingCsv = false;
+                    csvError("No file picker available. Paste CSV text instead.");
+                }
+            });
+        }
+    }
+
+    private void csvError(String message) {
+        if (web != null && APP_URL.equals(web.getUrl())) {
+            web.evaluateJavascript("receiveCsvError(" + JSONObject.quote(message) + ")", null);
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != PICK_CSV) return;
+        pickingCsv = false;
+        if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
+        Uri uri = data.getData();
+        if (!"content".equals(uri.getScheme())) {
+            csvError("Choose a CSV through the system file picker.");
+            return;
+        }
+        new Thread(() -> {
+            try (InputStream stream = getContentResolver().openInputStream(uri);
+                 ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+                if (stream == null) throw new java.io.IOException("No input stream");
+                byte[] buffer = new byte[8192];
+                int n;
+                while ((n = stream.read(buffer)) != -1) {
+                    if (output.size() + n > MAX_CSV_BYTES) {
+                        runOnUiThread(() -> csvError("CSV must be no larger than 1 MB."));
+                        return;
+                    }
+                    output.write(buffer, 0, n);
+                }
+                String text = StandardCharsets.UTF_8.newDecoder()
+                        .onMalformedInput(CodingErrorAction.REPORT)
+                        .onUnmappableCharacter(CodingErrorAction.REPORT)
+                        .decode(ByteBuffer.wrap(output.toByteArray())).toString();
+                runOnUiThread(() -> {
+                    if (web != null && APP_URL.equals(web.getUrl())) {
+                        web.evaluateJavascript("receiveNativeCsv(" + JSONObject.quote(text)
+                                + ",\"Imported deck\")", null);
+                    }
+                });
+            } catch (Exception ex) {
+                runOnUiThread(() -> csvError("Could not read the file as UTF-8 CSV."));
+            }
+        }, "conjulibre-csv").start();
     }
 
     private boolean handleUrl(Uri uri) {
@@ -138,7 +220,7 @@ public final class MainActivity extends Activity {
         TextToSpeech engine = tts;
         tts = null;
         if (engine != null) { engine.stop(); engine.shutdown(); }
-        if (web != null) { web.removeJavascriptInterface("ConjuLibreSpeech"); web.destroy(); web = null; }
+        if (web != null) { web.removeJavascriptInterface("ConjuLibreSpeech"); web.removeJavascriptInterface("ConjuLibreFiles"); web.destroy(); web = null; }
         super.onDestroy();
     }
 }

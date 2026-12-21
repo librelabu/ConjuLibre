@@ -38,3 +38,7 @@ For reports of errors, include the verb, person, tense, proposed correction and 
 Nunito: copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito), SIL Open Font License 1.1. The HTML embeds Regular and Bold as WOFF for offline use. The glyphs are unchanged; the font format was converted for web embedding. Full OFL is included in `LICENSES/OFL-1.1-Nunito.txt` and in the standalone HTML.
 
 ConjuLibre's themed palettes are independently implemented, inspired by familiar colour schemes including Solarized, Dracula, Nord, Catppuccin and Gruvbox. No theme-system code, logos, game graphics or proprietary assets are included. Sunset Neon is the neon colour palette formerly named Vice City; its internal ID remains compatible with existing backups.
+
+## Curated pronominal study forms and grammar flashcards
+
+The 2,000 base ranks are unchanged. Additional pronominal study entries have original English study glosses and independently tracked review keys; their parent rank is not a measured frequency for the pronominal variant. Obligatory pronominal verbs retain their historical storage IDs. The new curated glosses and grammar flashcard prompts are original GPL-3.0-only project content; existing licensed data and notices remain unchanged. The new variants are generated from the existing conjugation engine and are not independently validated form by form.
