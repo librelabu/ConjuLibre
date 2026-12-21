@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
-const html=fs.readFileSync(require('path').join(__dirname,'../web/index.html'),'utf8'),script=html.split('<script>')[1].split('</script>')[0];
+const {source:html,runScripts}=require('../scripts/lib/web-source.cjs');
 let now=Date.parse('2026-12-18T23:59:56'),nodes={},memory={},events={},wevents={},stack=[],idx=0;
 function node(id){return nodes[id]??={innerHTML:'',textContent:'',dataset:{},style:{},classList:{toggle(){}},focus(){},setAttribute(){}}}
 const navs=['study','verbs','reference','history','settings'].map(page=>({dataset:{page},setAttribute(){}}));
@@ -9,7 +9,7 @@ const h={get state(){return stack[idx]||null},replaceState(s){stack[idx]=s},push
 w.history=h;
 class FakeDate extends Date{constructor(...a){super(...(a.length?a:[now]))}static now(){return now}};memory['conjulibre-es-v1']=JSON.stringify({settings:{goal:50},history:{'tener|pres':{known:8,missed:4,priority:1}},total:12,correct:8,daily:{date:'2026-12-18',count:12}});
 const c=vm.createContext({Date:FakeDate,console,localStorage:{getItem:k=>memory[k]||null,setItem:(k,v)=>memory[k]=v},document:{body:node('body'),documentElement:node('root'),getElementById:node,querySelector:node,querySelectorAll:s=>s==='.nav button'?navs:[],addEventListener(n,f){events[n]=f}},window:w,getComputedStyle:()=>({getPropertyValue:()=>''}),setInterval(){},navigator:{userAgent:'test'},location:{protocol:'file:'},confirm:()=>true});
-const run=s=>vm.runInContext(s,c);run(script);
+const run=s=>vm.runInContext(s,c);runScripts(c);
 const read=s=>JSON.parse(run('JSON.stringify('+s+')'));
 assert.equal(run('state.total'),12);
 assert.equal(run('weeklyStats().total'),12);
@@ -44,8 +44,12 @@ assert.equal(run('state.settings.deckMode'),'tenses');
 assert.deepEqual(read('state.settings.tenses'),normal);
 assert.deepEqual(read('[...new Set(pairs.map(p=>p.t))].sort()'),['cond','fut','pres','pret','sub']);
 assert(run('pairs.every(p=>p.rank<=50)'));
-assert(node('main').innerHTML.includes('Exit Weakest tenses'));
+assert(node('main').innerHTML.includes('Verb conjugation: weakest'));
+assert(!node('main').innerHTML.includes('mode-chip'));
+assert.equal((node('main').innerHTML.match(/class="study-selector"/g)||[]).length,1);
 assert(!node('main').innerHTML.includes('Last 7 days'));
+run("openStudyView('hub')");assert(node('main').innerHTML.includes('Return to regular practice'));assert(node('main').innerHTML.includes('Weakest tenses'));assert(node('main').innerHTML.includes('Weak pairs'));assert(node('main').innerHTML.includes('Practice settings'));
+assert(node('main').innerHTML.includes('onclick="resumeNormal()"'));
 run('resumeNormal()');assert.deepEqual(read('[...new Set(pairs.map(p=>p.t))]'),normal);
 // Daily goal retained for historic days; changed goal affects only today.
 run("setGoal(75)");assert.equal(run('weeklyStats().goals'),0);

@@ -8,13 +8,14 @@ if(!chrome){
  if(process.env.GITHUB_ACTIONS==='true')throw Error('A Chromium browser is required for the CI layout test');
  console.log('SKIP: browser layout test (Chrome/Chromium not installed)');process.exit(0);
 }
-const original=fs.readFileSync(path.join(__dirname,'../web/index.html'),'utf8');
+const {web}=require('../scripts/lib/web-source.cjs');
 const testScript=`(async function(){
   await document.fonts.ready;
+  for(const weight of [400,700]){const faces=await document.fonts.load(weight+" 16px Nunito");if(!faces.length||faces.some(f=>f.status!=='loaded'))throw Error('Local Nunito font could not load: '+weight);}
   if(!tourActive)startTour();
   for(let i=0;i<4;i++){
     const preview=document.getElementById('tourPreview');
-    if(!preview||preview.tagName!=='IMG'||!preview.src.startsWith('data:image/png;base64,')||!preview.alt)throw Error('Missing tour image '+i);
+    if(!preview||preview.tagName!=='IMG'||!preview.src.includes('/assets/tour/')||!preview.alt)throw Error('Missing tour image '+i);
     await preview.decode();
     if(!preview.naturalWidth||!preview.naturalHeight)throw Error('Tour image failed to load '+i);
     const panel=document.querySelector('.tour-panel'),box=preview.getBoundingClientRect(),frame=panel.getBoundingClientRect();
@@ -55,6 +56,28 @@ const testScript=`(async function(){
    if(Math.abs(before.cardHeight-after.cardHeight)>1||Math.abs(before.cardTop-after.cardTop)>1)throw Error('Prompt mode changed card dimensions');
   }
   setConjugationPrompt('both');
+  // Temporary modes must use the same-height single selector, with no bubble.
+  state.settings.reviewTenses=['pret'];setDeckMode('tenses',null,true);
+  for(const density of ['compact','comfortable']){
+    state.settings.density=density;applyAppearance();scrollTo(0,0);
+    card={...pairs.find(p=>p.key==='tener|pret'),person:1};revealed=false;renderStudy();
+    if(document.querySelectorAll('.study-selector').length!==1||document.querySelector('.mode-chip')||!document.querySelector('.study-set-label').textContent.includes('Verb conjugation: weakest'))throw Error('Temporary practice header is not compact');
+    const selector=document.querySelector('.study-selector'),selectorStyle=getComputedStyle(selector);
+    if(selectorStyle.backgroundColor==='rgba(0, 0, 0, 0)'||selectorStyle.borderTopStyle==='none'||rect('.study-selector').height<44)throw Error('Study selector is not a full-width tappable bar');
+    const bar=document.querySelector('.goaltrack'),blank=document.querySelector('.focus-blank');
+    if(bar.children.length!==1||!bar.firstElementChild.classList.contains('goalfill')||getComputedStyle(blank).borderBottomStyle==='dashed')throw Error('Goal or answer placeholder is not continuous');
+    const low=measure(),normal=result.find(r=>r.density===density).before;
+    if(Math.abs(low.goalBottom-normal.goalBottom)>1||low.scrollHeight>normal.scrollHeight+2)throw Error('Temporary practice adds height');
+    revealed=true;renderStudy();
+    scrollTo(0,document.documentElement.scrollHeight);await new Promise(r=>requestAnimationFrame(r));
+    if(rect('.goaltrack').top<0||rect('.goaltrack').bottom>=rect('.nav').top)throw Error('Goal disappears while scrolling in temporary practice');
+    if(rect('.focus-ratings').bottom>rect('.nav').top+2)throw Error('Ratings inaccessible on short viewport');
+    scrollTo(0,0);
+  }
+  openStudyView('hub');if(!main.textContent.includes('Return to regular practice'))throw Error('Normal practice shortcut missing');
+  document.querySelector('button[onclick="resumeNormal()"]').click();
+  for(let i=0;i<80&&studyView!=='card';i++)await new Promise(r=>setTimeout(r,25));
+  if(studyView!=='card'||state.settings.deckMode!=='normal')throw Error('Normal practice could not be restored');
   nav('history');
   openTenseReference('pret');
   const topic=document.querySelector('.ref-topic[open]');
@@ -86,6 +109,9 @@ const testScript=`(async function(){
   switchDirection();
   studyView='hub';renderStudy();
   if(!document.querySelector('.study-directory-row')||main.scrollWidth>main.clientWidth+1)throw Error('Study directory overflows');
+  const primaryStyle=getComputedStyle(document.querySelector('.study-directory-row strong')),quickStyle=getComputedStyle(document.querySelector('.study-quick')),settingsStyle=getComputedStyle(document.querySelector('.practice-settings-link'));
+  if(parseFloat(primaryStyle.fontSize)-parseFloat(quickStyle.fontSize)<3||parseFloat(primaryStyle.fontSize)-parseFloat(settingsStyle.fontSize)<3)throw Error('Directory category headings lack visual hierarchy');
+  if(main.textContent.includes('Import CSV')||main.textContent.includes('Last studied deck'))throw Error('Empty deck directory has unnecessary shortcuts');
   openStudyView('custom');openStudyView('import');
   document.getElementById('csvName').value='Health';
   document.getElementById('csvField').value='tab';csvOptionsChanged();
@@ -98,12 +124,18 @@ const testScript=`(async function(){
   if(!document.querySelector('#csvPreview [role="alert"]')||document.querySelector('#csvPreview .primary'))throw Error('Import validation missing');
   document.getElementById('csvText').value='la salud\\t'+'health\\n'+'la tos\\t'+'cough';previewCsv();commitCsv();
   for(let i=0;i<80&&studyView!=='custom';i++)await new Promise(resolve=>setTimeout(resolve,25));
-  if(studyView!=='custom')throw Error('Deck creation did not return to My flashcards');
+  if(studyView!=='custom')throw Error('Deck creation did not return to My Decks');
   const deck=state.study.decks.find(d=>d.name==='Health');if(!deck||deck.cards.length!==2)throw Error('Deck not saved');
   const manage=document.querySelector('.custom-deck details');manage.open=true;openDeckExport(deck.id);
   const exported=document.getElementById('export-'+deck.id);
   if(!exported.textContent.includes('Save CSV')||!exported.textContent.includes('Copy CSV')||exported.textContent.includes('Share CSV')||parseCsv(deckCsv(deck.id)).cards[0].front!=='la salud')throw Error('Deck export unavailable or duplicate share action');
   nav('history');setHistoryScope('custom');
+  let archiveToggle=document.querySelector('.history-archive-toggle');
+  if(!archiveToggle||archiveToggle.getAttribute('aria-checked')!=='false')throw Error('Archived filter switch missing');
+  const archiveOff=getComputedStyle(archiveToggle.querySelector('.archive-switch-track')).backgroundColor;
+  archiveToggle.click();archiveToggle=document.querySelector('.history-archive-toggle');
+  if(archiveToggle.getAttribute('aria-checked')!=='true'||getComputedStyle(archiveToggle.querySelector('.archive-switch-track')).backgroundColor===archiveOff)throw Error('Archived filter does not show enabled state');
+  archiveToggle.click();
   if(!document.querySelector('#historyDeckRows .coverage-row')||document.getElementById('historyCardRows'))throw Error('Deck overview missing or card rankings clutter overview');
   if(main.scrollWidth>main.clientWidth+1)throw Error('Deck overview overflows');
   document.querySelector('#historyDeckRows .coverage-row').click();
@@ -200,7 +232,7 @@ async function run(){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'conjulibre-layout-'));
  try{
  const file=path.join(dir,'index.html');
- fs.writeFileSync(file,original);
+ fs.cpSync(web,dir,{recursive:true});
  let centeredChecks=0;
  for(const [w,h] of [[420,900],[390,720],[320,520]]){
   const measurements=await measureInChrome(file,path.join(dir,'profile-'+h),w,h);

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const html=fs.readFileSync(require('node:path').join(__dirname,'../web/index.html'),'utf8'),script=html.split('<script>')[1].split('</script>')[0];
+const {source:html,runScripts}=require('../scripts/lib/web-source.cjs');
 let nodes={},memory={},events={},wevents={},stack=[],idx=0;
 function node(id){return nodes[id]??={innerHTML:'',textContent:'',value:'',dataset:{},style:{},hidden:false,classList:{toggle(){}},focus(){},scrollIntoView(){this.scrolled=true},setAttribute(){}}}
 const navs=['study','verbs','reference','history','settings'].map(page=>({dataset:{page},setAttribute(){}}));
@@ -9,7 +9,7 @@ const h={get state(){return stack[idx]||null},replaceState(s){stack[idx]=s},push
 w.history=h;
 let alerts=[],nextPrompt='Renamed deck',failWrites=false;
 const c=vm.createContext({console,Blob,TextDecoder,localStorage:{getItem:k=>memory[k]||null,setItem:(k,v)=>{if(failWrites)throw Error('quota');memory[k]=v}},document:{body:node('body'),documentElement:node('root'),getElementById:node,querySelector:node,querySelectorAll:s=>s==='.nav button'?navs:s==='.reference-details[data-tense]'?[{dataset:{tense:'pret'},set open(v){node('pretDetails').open=v}},{dataset:{tense:'pres'},set open(v){node('presDetails').open=v}}]:[],addEventListener(n,f){events[n]=f}},window:w,getComputedStyle:()=>({getPropertyValue:()=>''}),setInterval(){},navigator:{userAgent:'test'},location:{protocol:'file:'},confirm:()=>true,prompt:()=>nextPrompt,alert:m=>alerts.push(m)});
-const run=s=>vm.runInContext(s,c),read=s=>JSON.parse(run('JSON.stringify('+s+')'));run(script);
+const run=s=>vm.runInContext(s,c),read=s=>JSON.parse(run('JSON.stringify('+s+')'));runScripts(c);
 // Tour supports skipping one step, going back and exiting entirely.
 assert.equal(run('tourActive'),true);assert(node('tour').innerHTML.includes('Skip tour'));assert(node('tour').innerHTML.includes('Skip this screen'));
 run('advanceTour()');assert.equal(run('tourStep'),1);run('previousTour()');assert.equal(run('tourStep'),0);run('finishTour()');assert.equal(run('state.study.tourSeen'),true);assert.equal(node('tour').hidden,true);
@@ -39,11 +39,23 @@ run("openVerb('quedarse','pret')");assert.equal(node('pretDetails').open,true);a
 run('goBack()');assert.equal(run('card.key'),'quedarse|pret');assert.equal(run('revealed'),true);
 const baseHistory=run('JSON.stringify(state.history)'),baseDaily=run('state.daily.count');
 // Fixed three-level selector; grammar topic selection stays independent of conjugation.
-run("openStudyView('hub')");assert.equal(run('studyView'),'hub');assert(node('main').innerHTML.includes('My flashcards'));assert(node('main').innerHTML.includes('Verb conjugation'));
+run("openStudyView('hub')");assert.equal(run('studyView'),'hub');assert(node('main').innerHTML.includes('My Decks'));assert(node('main').innerHTML.includes('Verb conjugation'));
+assert(node('main').innerHTML.includes('More reviews needed'));assert(node('main').innerHTML.includes('No weak pairs yet'));
+assert.equal(run('weakestGrammarSet()'),'');assert(run('grammarQuickOptions().includes("disabled")'));
+assert.equal(run('lastStudiedDeck()'),'');assert.equal(run('customQuickOptions()'),'');assert(node('main').innerHTML.includes('Create your first deck'));assert(!node('main').innerHTML.includes('Import CSV'));
+run("track('grammar:usage',true).days[localDay()]=[1,9]");
+assert.equal(run('weakestGrammarSet()'),'grammar:usage');
+assert(!run('grammarQuickOptions().includes("disabled")'));
+run('practiceWeakestGrammar()');assert.equal(run('activeSet'),'grammar:usage');assert.equal(run('studyView'),'card');
+run("delete state.study.progress['grammar:usage'];chooseStudySet('verbs');openStudyView('hub')");
+run('openPracticeSettings()');assert.equal(run('page'),'settings');assert(node('main').innerHTML.includes('id="practiceSettings"'));assert(node('practiceSettings').scrolled);
+run('goBack()');assert.equal(run('page'),'study');assert.equal(run('studyView'),'hub');
 run("openStudyView('grammar');openGrammarConfig('grammar:usage');setAllTopics(false)");
 assert.equal(run("setCards('grammar:usage').length"),0);
 run("toggleGrammarTopic(grammarTopics('grammar:usage')[0].topicId,true);chooseStudySet('grammar:usage')");assert.equal(run('studyView'),'card');assert.equal(run('activeSet'),'grammar:usage');assert.equal(run("setCards(activeSet).length"),1);
-assert(run("genericCard.hint.includes('___')"));assert(node('main').innerHTML.includes('Grammar · Grammar &amp; usage'));assert(!node('main').innerHTML.includes('solution-word'));
+assert(run("genericCard.hint.includes('___')"));assert(node('main').innerHTML.includes('Grammar: Grammar &amp; usage'));assert(!node('main').innerHTML.includes('solution-word'));
+assert.equal((node('main').innerHTML.match(/class="goalfill"/g)||[]).length,1);
+assert(node('main').innerHTML.includes('style="width:0%"'));
 run('rateGeneric(true)');assert.equal(run('Object.keys(track(activeSet).cards).length'),0);
 run('flipGeneric();rateGeneric(false)');assert.equal(run('Object.values(track(activeSet).cards)[0].missed'),1);
 assert.equal(run('state.daily.count'),baseDaily);assert.equal(run('JSON.stringify(state.history)'),baseHistory);
@@ -105,14 +117,17 @@ assert(node('main').innerHTML.includes('EN → ES'));
 run('switchDirection()');assert.equal(run('genericSides(genericCard).front'),spanish);assert.equal(run('genericSides(genericCard).back'),english);assert(node('main').innerHTML.includes('ES → EN'));
 run("chooseStudySet('grammar:usage')");assert(!node('main').innerHTML.includes('focus-direction'));assert.equal(run('reversibleSet(activeSet)'),false);
 assert(run("reversibleSet('grammar:words')"));
-run('chooseStudySet(deck);flipGeneric();rateGeneric(true)');assert.equal(run('Object.values(track(deck).cards)[0].known'),1);assert.equal(run('JSON.stringify(state.history)'),baseHistory);
+run('chooseStudySet(deck)');assert(node('main').innerHTML.includes('My Decks: Test &lt;deck&gt;'));
+run('flipGeneric();rateGeneric(true)');assert.equal(run('Object.values(track(deck).cards)[0].known'),1);assert.equal(run('JSON.stringify(state.history)'),baseHistory);
+assert.equal(run('lastStudiedDeck()'),id);assert(run('customQuickOptions().includes("Last studied deck")'));assert(!run('customQuickOptions().includes("Import CSV")'));
+run('openStudyView("hub");practiceLastStudiedDeck()');assert.equal(run('activeSet'),id);assert.equal(run('studyView'),'card');
 run('setPrimary(deck);nav("history");setHistoryScope("custom")');
 assert(node('main').innerHTML.includes('Test &lt;deck&gt;'));assert(node('main').innerHTML.includes('Deck breakdown'));assert(!node('main').innerHTML.includes('Card rankings'));
-assert(node('main').innerHTML.includes('Include archived decks'));assert(node('main').innerHTML.includes('100%'));
+assert(node('main').innerHTML.includes('Include archived decks'));assert(node('main').innerHTML.includes('role="switch" aria-checked="false"'));assert(node('main').innerHTML.includes('100%'));
 run(`state.study.decks.push({id:'custom:d-archived-test',name:'Archived test',archived:true,created:0,cards:[{id:'c-0',front:'Archived card',back:'Answer',hint:'',note:''}]});
 state.study.progress['custom:d-archived-test']={cards:{'c-0':{known:1,missed:3,priority:3,last:1}},days:{[localDay()]:[1,3]},last:1};renderHistory()`);
 assert(!node('main').innerHTML.includes('Archived test'));assert.equal(run('historyDeckChoices().length'),1);
-run('setHistoryArchived(true)');assert.equal(run('historyDeckChoices().length'),2);assert(node('main').innerHTML.includes('Archived test'));assert(node('main').innerHTML.includes('40%'));assert(node('main').innerHTML.includes('25%'));assert(node('main').innerHTML.includes('2 / 3 cards studied'));
+run('setHistoryArchived(true)');assert.equal(run('historyDeckChoices().length'),2);assert(node('main').innerHTML.includes('role="switch" aria-checked="true"'));assert(node('main').innerHTML.includes('Archived test'));assert(node('main').innerHTML.includes('40%'));assert(node('main').innerHTML.includes('25%'));assert(node('main').innerHTML.includes('2 / 3 cards studied'));
 run("selectHistoryDeck('custom:d-archived-test')");assert(node('main').innerHTML.includes('Card rankings'));assert(node('historyCardRows').innerHTML.includes('Archived card'));assert(!node('main').innerHTML.includes('Practice this set'));
 run('goBack()');assert.equal(run('historyDeck'),'');assert.equal(run('historyIncludeArchived'),true);
 run('setHistoryArchived(false);filterHistoryDecks("not found")');assert(node('historyDeckRows').innerHTML.includes('No matching decks'));
@@ -124,6 +139,7 @@ assert.equal(run('JSON.stringify(state.history)'),baseHistory);
 
 run('nav("study");openStudyView("hub");openStudyView("custom");renameDeck(deck)');assert.equal(run('getCustom(deck).name'),'Renamed deck');
 run('archiveDeck(deck,true)');assert.equal(run('getCustom(deck).archived'),true);assert.equal(run('state.study.primary'),'verbs');assert.equal(run('Object.values(track(deck).cards)[0].known'),1);
+assert.equal(run('lastStudiedDeck()'),'');assert.equal(run('customQuickOptions()'),'');
 run('archiveDeck(deck,false);setPrimary(deck)');assert.equal(run('state.study.primary'),id);
 // Restore a full backup with decks, direction, history and primary set; verb resets do not erase decks.
 run('chooseStudySet(deck);switchDirection()');assert.equal(run('state.study.directions[deck]'),true);

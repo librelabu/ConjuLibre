@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
-const html=fs.readFileSync(require('path').join(__dirname,'../web/index.html'),'utf8'),script=html.split('<script>')[1].split('</script>')[0];
+const {source:html,runScripts}=require('../scripts/lib/web-source.cjs');
 let nodes={},memory={},events={},wevents={},stack=[],idx=0;
 function node(id){return nodes[id]??={innerHTML:'',textContent:'',dataset:{},style:{},classList:{toggle(){}},focus(){},setAttribute(){}}}
 const navs=['study','verbs','reference','history','settings'].map(page=>({dataset:{page},setAttribute(){}}));
@@ -8,12 +8,12 @@ const w={matchMedia:()=>({matches:true,addEventListener(){}}),scrollY:0,scrollTo
 const h={get state(){return stack[idx]||null},replaceState(s){stack[idx]=s},pushState(s){stack=stack.slice(0,idx+1);stack.push(s);idx++},back(){this.go(-1)},go(delta){const next=idx+delta;if(next<0||next>=stack.length)return;idx=next;wevents.popstate({state:stack[idx]})}};
 w.history=h;
 const c=vm.createContext({console,localStorage:{getItem:k=>memory[k]||null,setItem:(k,v)=>memory[k]=v},document:{body:node('body'),documentElement:node('root'),getElementById:node,querySelector:node,querySelectorAll:s=>s==='.nav button'?navs:[],addEventListener(n,f){events[n]=f}},window:w,getComputedStyle:()=>({getPropertyValue:()=>''}),setInterval(){},navigator:{userAgent:'test'},location:{protocol:'file:'},confirm:()=>true});
-const run=s=>vm.runInContext(s,c);run(script);
+const run=s=>vm.runInContext(s,c);runScripts(c);
 assert.equal(run('state.settings.deckMode'),'normal');assert.equal(run('state.settings.savedVerbs.length'),0);
 run("state.settings.tenses=['pres'];state.settings.type='all';state.settings.limit=50;rebuild();next()");assert.equal(run('pairs.filter(p=>!p.v.endsWith("se")).length'),50);assert(run('pairs.every(p=>p.rank<=50)'));assert(run('pairs.some(p=>p.v==="quedarse")'));
 run("nav('verbs');openVerb('reconducir')");assert(node('main').innerHTML.includes('Save verb'));run("saveVerb('reconducir')");assert(run("saved('reconducir')"));assert.equal(run('state.settings.savedVerbs.length'),1);assert(node('saveVerbButton').innerHTML.includes('Saved'));assert(JSON.parse(memory['conjulibre-es-v1']).settings.savedVerbs.includes('reconducir'));
 run("nav('verbs');listType='saved';visible=80;renderList()");assert.equal(node('resultcount').textContent,'1 verbs');assert(node('verbrows').innerHTML.includes("openVerb('reconducir')"));assert(!node('verbrows').innerHTML.includes("openVerb('ser')"));
-run("setDeckMode('saved',null,true)");assert.equal(run('page'),'study');assert.equal(run('pairs.length'),1);assert.equal(run('pairs[0].v'),'reconducir');assert(run('weight(pairs[0])')>0);assert(node('main').innerHTML.includes('Exit Saved verbs; return to regular practice'));
+run("setDeckMode('saved',null,true)");assert.equal(run('page'),'study');assert.equal(run('pairs.length'),1);assert.equal(run('pairs[0].v'),'reconducir');assert(run('weight(pairs[0])')>0);assert(node('main').innerHTML.includes('Verb conjugation: saved'));
 run("state.settings.tenses=['pres','pret'];rebuild();next();card={...pairs.find(p=>p.t==='pres'),person:0};revealed=true;rate(false)");assert(run("weakPair('reconducir|pres')"));let n=run('state.daily.count');run("nav('history');setDeckMode('weak',null,true)");assert.equal(run('pairs.length'),1);assert.equal(run('pairs[0].v'),'reconducir');assert.equal(run('pairs[0].t'),'pres');assert(run('weight(pairs[0])')>0);
 run('revealed=true;rate(true)');assert.equal(run('pairs.length'),1);run('revealed=true;rate(true)');assert.equal(run('pairs.length'),0);assert.equal(run('state.daily.count'),n+2);assert(node('main').innerHTML.includes('No weak pairs'));
 run('resumeNormal()');assert.equal(run('state.settings.deckMode'),'normal');assert.equal(run('pairs.filter(p=>!p.v.endsWith("se")).length'),100);assert(run('pairs.every(p=>p.rank<=50)'));

@@ -6,7 +6,7 @@
 
 The web app and official signed Android releases are available now.
 
-ConjuLibre is the open-source successor to the personal Verbo study app. The study interface uses a single flashcard, angular colour-coded tense labels, a segmented daily goal and rounded Nunito typography.
+ConjuLibre is the open-source successor to the personal Verbo study app. The study interface uses a single flashcard, angular colour-coded tense labels, a continuous daily goal and rounded Nunito typography.
 
 ## Screenshots
 
@@ -18,9 +18,9 @@ ConjuLibre is the open-source successor to the personal Verbo study app. The stu
 
 ## Features
 - Self-rated flashcards: tap to reveal, then mark correct or incorrect. Practice adapts to your review history.
-- Eleven simple practice tenses, European Spanish pronouns including vosotros/as, and configurable verb groups, frequency ranges and irregularity filters.
+- Eleven simple practice tenses, European Spanish pronouns including vosotros, and configurable verb groups, frequency ranges and irregularity filters.
 - Separate pronominal meanings, review rankings and verb-form selection; variants share their base verb frequency rank.
-- Practice selector for conjugation, grammar and custom CSV decks, with independent review histories and configurable startup set.
+- Practice selector for conjugation, grammar and My Decks, with quick review shortcuts, independent review histories and a configurable startup set.
 - Local delimited-text imports with optional headers, flexible separators, preview and per-deck CSV save and copy. Bilingual grammar and custom decks have a saved direction switch; verb conjugation can show either language or both. Review progress stays with each card. Grammar and custom-deck history include aggregate overviews and individual card rankings; archived decks can be included on demand. Includes a replayable first-launch tour.
 - Bilingual Spanish/English search, frequency or alphabetical sorting, expandable conjugation tables and irregular-form highlighting.
 - Compound tense reference, participles and gerunds, plus grammar, word formation and verb-family guides.
@@ -36,7 +36,7 @@ Use the [live web app](https://librelabu.github.io/ConjuLibre/) or install it as
 
 ## Web development
 
-The application lives in [web/index.html](web/index.html); open it directly for offline study. For installation as a progressive web app (PWA), serve the complete `web/` directory on an HTTPS static host. Open it in Safari on iOS, use Share → Add to Home Screen, and open it online until offline files are cached. For local development:
+The application entry point is [web/index.html](web/index.html). Keep the complete `web/` directory together and open its index directly for offline study. For installation as a progressive web app (PWA), serve the complete `web/` directory on an HTTPS static host. Open it in Safari on iOS, use Share → Add to Home Screen, and open it online until offline files are cached. For local development:
 
 ```sh
 python3 -m http.server 8000 --directory web
@@ -44,7 +44,28 @@ python3 -m http.server 8000 --directory web
 
 Open http://localhost:8000. Progress is stored on the current browser/device. Moving from Verbo? Export your progress as JSON (or use the text backup) in Verbo, then import in ConjuLibre settings. The Android package and web storage key are new so neither app overwrites the other.
 
-The tour uses static, embedded PNG screenshots so it works offline and does not depend on nested app layouts. Before release, and after changing a visible tour screen, run `node scripts/update-tour-previews.cjs` with Chromium installed (or set `CHROME_BIN`), then inspect the four screenshots in the tour. The script captures the current app using isolated temporary browser profiles with demo data and updates the service-worker cache key. Run `node scripts/update-tour-previews.cjs --require-current` before release to reject previous-release images. The tour-visuals and browser layout tests check embedded image integrity and display.
+The tour uses static, local PNG screenshots so it works offline and does not depend on nested app layouts. Before release, and after changing a visible tour screen, run `node scripts/update-tour-previews.cjs` with Chromium installed (or set `CHROME_BIN`), then inspect the four screenshots in the tour. The script captures the current app using isolated temporary browser profiles with demo data and updates the service-worker cache key. Run `node scripts/update-tour-previews.cjs --require-current` before release to reject previous-release images. The tour-visuals and browser layout tests check local image integrity and display.
+
+### Source layout and portable builds
+
+The browser/PWA and Android WebView use the same local files. There is no JavaScript package manager, transpiler, module loader or network fetch for the study data.
+
+- `web/index.html` — navigation and ordered script entry points.
+- `web/styles.css` and `web/assets/` — themes, Nunito fonts and tour screenshots.
+- `web/js/conjugation.js` — European Spanish conjugation rules.
+- `web/data/` — licensed ranked catalogue, stable pronominal keys, family definitions, offline notices and screenshot metadata.
+- `web/locales/en/` — English glosses, tense labels and grammar/reference content.
+- `web/js/` — state, review logic, library, navigation, settings, CSV decks, history and startup.
+
+After changing a bundled web asset, run `node scripts/update-web-cache.cjs` to refresh the explicit offline allowlist and cache key. The offline test verifies both. Existing PWA clients can finish using the previous version before an updated worker becomes active; close and reopen all app windows to receive the new version.
+
+For a portable single-file offline copy (rather than an installable PWA), run:
+
+```sh
+node scripts/build-standalone.cjs /path/to/ConjuLibre.html
+```
+
+The generated copy is not a second source of truth. It embeds the same code, fonts, screenshots and licences and uses its browser's local storage; use backup/restore to move progress. Do not edit the generated file or place it in `web/`.
 
 ## Android build
 

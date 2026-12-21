@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-only
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {spawnSync}=require('node:child_process');
-const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'web/index.html'),'utf8');
+const root=path.join(__dirname,'..'),{source:html,read}=require('../scripts/lib/web-source.cjs');
 const check=spawnSync(process.execPath,[path.join(root,'scripts/update-tour-previews.cjs'),'--check'],{encoding:'utf8'});
 assert.equal(check.status,0,check.stderr||check.stdout);
-const images=JSON.parse(html.match(/const TOUR_IMAGES=(\[.*\]);\n/)[1]);
+const images=JSON.parse(require('node:vm').runInNewContext(read('data/tour-images.js')+'\nJSON.stringify(TOUR_IMAGES)'));
 assert.deepEqual(images.map(x=>x.page),['study','verbs','reference','settings']);
 assert.equal(new Set(images.map(x=>x.src)).size,4);
-assert(images.every(x=>x.src.startsWith('data:image/png;base64,')&&x.alt));
+assert(images.every(x=>x.src==='./assets/tour/'+x.page+'.png'&&x.alt));
 assert(html.includes('<img class="tour-preview" id="tourPreview"'));
 assert(!html.includes('function renderTourPreview('));
 assert(!html.includes('const TOUR_SCREENS='));
@@ -23,4 +23,4 @@ for(const t of themes){
 }
 assert(html.includes('linear-gradient(115deg,#ffb777,#ff91cc 48%,#8d8cff)'));
 assert(html.includes('@media (forced-colors:active)'));
-console.log('PASS: four static offline screenshots; theme wordmark gradients and colour-stop contrast checked.');
+console.log('PASS: four local offline screenshots; theme wordmark gradients and colour-stop contrast checked.');
