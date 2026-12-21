@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.2
+- Organize the web source into separate local scripts, styles, data, English learning resources and assets; preserve study data, offline behavior and a generated single-file HTML option.
+- Simplify the practice toolbar with one study-set icon, consistent study labels, a continuous daily goal bar and a solid hidden-answer line.
+- Keep the goal visible during short-screen scrolling and return to regular practice directly from the study directory.
+- Add quick links for weakest tenses, weak pairs, practice settings, the weakest grammar set and the last studied deck; use My Decks consistently.
+- Improve the practice-directory visual hierarchy and replace the archived-decks history checkbox with an accessible switch.
+- Correct the app version shown in Settings and exported rank data.
+
 ## 1.1.1
 - Choose Spanish-only, English-only or bilingual conjugation prompts; reveal both languages with the answer.
 - Import headerless flashcards and tab-separated spreadsheet text, with configurable field and card separators and visible preview/validation.

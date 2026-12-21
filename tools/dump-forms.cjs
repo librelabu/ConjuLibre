@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Export the actual rule-engine forms for an independent dataset comparison.
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const s=fs.readFileSync(path.join(__dirname,'../web/index.html'),'utf8').split('<script>')[1].split('</script>')[0];
-const end=s.indexOf('const WORDS='),data=s.match(/const WORDS=\[.*?\];/)[0],context=vm.createContext({});
-vm.runInContext(s.slice(0,end)+data+';globalThis.audit={WORDS,T,STUDY_T,form,raw,expected,isIrreg,info,PRON};',context);
+const {runScripts}=require('../scripts/lib/web-source.cjs');
+const context=vm.createContext({});
+runScripts(context,['data/verbs.js','data/pronominal.js','locales/en/reference.js','js/conjugation.js']);
+vm.runInContext('globalThis.audit={WORDS,T,STUDY_T,form,raw,expected,isIrreg,info,PRON};',context);
 const a=context.audit,out={};
 for(const [index,v] of a.WORDS.entries()){
  out[v]={rank:index+1,pronominal:a.PRON.has(v),irregular:a.isIrreg(v),

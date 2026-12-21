@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
-const html=fs.readFileSync(path.join(__dirname,'../web/index.html'),'utf8'),s=html.split('<script>')[1].split('</script>')[0];
+const {runScripts}=require('../scripts/lib/web-source.cjs');
 const context=vm.createContext({});
-const end=s.indexOf('const WORDS='),data=s.match(/const WORDS=\[.*?\];/)[0],glosses=s.match(/const GLOSSES=\{.*?\};/s)[0];
-vm.runInContext(s.slice(0,end)+data+glosses+';globalThis.audit={WORDS,GLOSSES,T,STUDY_T,form,raw,expected,isIrreg,info,PRON};',context);
+runScripts(context,['data/verbs.js','data/pronominal.js','locales/en/verb-glosses.js','locales/en/reference.js','js/conjugation.js']);
+vm.runInContext('globalThis.audit={WORDS,GLOSSES,T,STUDY_T,form,raw,expected,isIrreg,info,PRON};',context);
 const {WORDS,GLOSSES,T,STUDY_T,form,raw,expected,isIrreg,PRON}=context.audit;
 assert.equal(WORDS.length,2000);assert.equal(new Set(WORDS).size,2000);
 assert.equal(STUDY_T.length,11);assert.equal(WORDS.filter(v=>!GLOSSES[v]).length,0);

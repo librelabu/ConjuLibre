@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
-const html=fs.readFileSync(require('path').join(__dirname,'../web/index.html'),'utf8');
-const script=html.split('<script>')[1].split('</script>')[0];
+const {source:html,runScripts}=require('../scripts/lib/web-source.cjs');
 let nodes={},memory={};
 function node(id){return nodes[id]??={innerHTML:'',textContent:'',dataset:{},style:{},classList:{toggle(){}},focus(){},setAttribute(){}}}
 const navs=['study','verbs','reference','history','settings'].map(page=>({dataset:{page},setAttribute(){}}));
 const c=vm.createContext({console,localStorage:{getItem:k=>memory[k]||null,setItem:(k,v)=>memory[k]=v},sessionStorage:{getItem:()=>null,setItem(){}},document:{body:node('body'),documentElement:node('root'),getElementById:node,querySelector:node,querySelectorAll:s=>s==='.nav button'?navs:[],addEventListener(){}},window:{matchMedia:()=>({matches:true,addEventListener(){}}),scrollTo(){},addEventListener(){}},getComputedStyle:()=>({getPropertyValue:()=>''}),setInterval(){},navigator:{userAgent:'test'},location:{protocol:'file:'},confirm:()=>true});
-const run=s=>vm.runInContext(s,c);run(script);
+const run=s=>vm.runInContext(s,c);runScripts(c);
 const main=node('main');
 assert.equal(run('state.daily.count'),0);
 assert.deepEqual(JSON.parse(run('JSON.stringify(state.settings.people.map(i=>P[i]))')),['yo','tú','él','ella','usted','nosotros','vosotros','ellos','ellas','ustedes']);
@@ -20,7 +19,14 @@ run("state.settings.people=[...STUDY_PEOPLE];rebuild();next()");
 run("state.daily.count=18;card={...pairs.find(x=>x.key==='tener|pret'),person:1};revealed=false;renderStudy()");
 assert.equal(run('card.v'),'tener');assert.equal(run('card.t'),'pret');
 assert.equal(run('state.daily.count'),18);
-assert.equal((main.innerHTML.match(/class="goal-segment"/g)||[]).length,10);
+assert.equal((main.innerHTML.match(/class="goalfill"/g)||[]).length,1);
+assert(main.innerHTML.includes('style="width:36%"'));
+assert(!main.innerHTML.includes('goal-segment'));
+assert(run("goalBarHTML(0,50,'Test')").includes('width:0%'));
+assert(run("goalBarHTML(75,50,'Test')").includes('width:100%'));
+assert(run("goalBarHTML(75,50,'Test')").includes('aria-valuenow="50"'));
+assert(run("goalBarHTML(75,50,'Test')").includes('75 of 50 cards reviewed today'));
+assert.equal((main.innerHTML.match(/class="study-selector"/g)||[]).length,1);
 assert(main.innerHTML.indexOf('role="progressbar"')<main.innerHTML.indexOf('class="goalcount"'));
 assert(main.innerHTML.indexOf('class="goalcount"')<main.innerHTML.indexOf('class="focus-shell"'));
 
@@ -80,4 +86,4 @@ assert(main.innerHTML.includes('Add to Home Screen'));
 
 assert.equal(run('WORDS.length'),2000);
 assert(html.includes("STORE='conjulibre-es-v1'"));assert(!html.includes('conjulibre-visual-preview'));
-console.log('PASS: approved card, display order, independently selectable conjugation prompt languages, 10 goal segments, answer reveal, ratings, daily progress, all 11 tense colors, library and settings navigation, production storage. DOM mocked.');
+console.log('PASS: approved card, display order, independently selectable conjugation prompt languages, continuous goal bar, answer reveal, ratings, daily progress, all 11 tense colors, library and settings navigation, production storage. DOM mocked.');

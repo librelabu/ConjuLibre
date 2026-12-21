@@ -1,8 +1,42 @@
 
-// ConjuLibre. All conjugations, glosses and UI are bundled in the one HTML document.
-const CACHE = 'conjulibre-12d11f5ab71ddb9d';
+// ConjuLibre. All application files are bundled locally; only the explicit allowlist is cached.
+const CACHE = 'conjulibre-6023bf81e1b2477d';
 const ROOT = new URL('./', self.registration.scope).href;
-const ASSETS = ['./','./manifest.webmanifest','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-maskable.png'];
+const ASSETS = [
+  "./",
+  "./apple-touch-icon.png",
+  "./assets/fonts/nunito-400.woff",
+  "./assets/fonts/nunito-700.woff",
+  "./assets/tour/reference.png",
+  "./assets/tour/settings.png",
+  "./assets/tour/study.png",
+  "./assets/tour/verbs.png",
+  "./data/families.js",
+  "./data/licenses.js",
+  "./data/pronominal.js",
+  "./data/tour-images.js",
+  "./data/verbs.js",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-maskable.png",
+  "./js/conjugation.js",
+  "./js/deck-csv.js",
+  "./js/deck-history.js",
+  "./js/history.js",
+  "./js/navigation-and-practice.js",
+  "./js/offline.js",
+  "./js/reference-and-library.js",
+  "./js/regular-reference.js",
+  "./js/settings.js",
+  "./js/startup.js",
+  "./js/state-and-review.js",
+  "./js/study-sets.js",
+  "./js/tour.js",
+  "./locales/en/reference.js",
+  "./locales/en/verb-glosses.js",
+  "./manifest.webmanifest",
+  "./styles.css"
+];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
@@ -12,11 +46,17 @@ self.addEventListener('install', event => {
         const response = await fetch(url,{cache:'reload',credentials:'same-origin'});
         if(!response.ok||new URL(response.url||url).origin!==new URL(ROOT).origin) throw new Error('Could not cache '+asset);
         if(asset==='./' && !(await response.clone().text()).includes('data-conjulibre-pwa="1.0"')) throw new Error('App shell unavailable');
+        const contentType=response.headers.get('content-type')||'';
+        if(asset.endsWith('.js')&&!/(?:java|ecma)script/i.test(contentType)) throw new Error('Script unavailable');
+        if(asset.endsWith('.css')&&!contentType.includes('text/css')) throw new Error('Styles unavailable');
+        if(asset.endsWith('.woff')){const bytes=await response.clone().arrayBuffer();if(new DataView(bytes).byteLength<4||new DataView(bytes).getUint32(0)!==0x774f4646) throw new Error('Font unavailable');}
         if(asset.endsWith('.png') && !(response.headers.get('content-type')||'').includes('image/')) throw new Error('Icon unavailable');
         if(asset.endsWith('.webmanifest')) { const m = await response.clone().json(); if(m.short_name!=='ConjuLibre') throw new Error('Manifest unavailable'); }
         await cache.put(url,response);
       }
-      await self.skipWaiting();
+      // First install may take control immediately. On upgrades, wait for the
+      // old clients to close so one page cannot mix two sets of source files.
+      if(!self.registration.active) await self.skipWaiting();
     } catch (error) {
       await caches.delete(CACHE);
       throw error;
