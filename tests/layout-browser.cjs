@@ -41,6 +41,20 @@ const testScript=`(async function(){
     revealed=true;renderStudy();const after=measure();
     result.push({density,before,after});
   }
+  // Actual layout and screen-reader labels in each conjugation prompt mode.
+  for(const mode of ['spanish','english']){
+   setConjugationPrompt(mode);revealed=false;renderStudy();
+   const before=measure();
+   const spanish=document.querySelector('.focus-verb'),english=document.querySelector('.focus-english');
+   if(mode==='spanish'&&(!spanish||english)||mode==='english'&&(!english||spanish))throw Error('Incorrect prompt language visibility');
+   if(mode==='english'&&document.getElementById('flashcard').getAttribute('aria-label').includes('tener'))throw Error('Hidden Spanish leaks through accessibility label');
+   if(mode==='spanish'&&document.getElementById('flashcard').getAttribute('aria-label').includes('to have'))throw Error('Hidden English leaks through accessibility label');
+   revealed=true;renderStudy();
+   const after=measure();
+   if(!document.querySelector('.focus-verb')||!document.querySelector('.focus-english'))throw Error('Reveal did not restore both languages');
+   if(Math.abs(before.cardHeight-after.cardHeight)>1||Math.abs(before.cardTop-after.cardTop)>1)throw Error('Prompt mode changed card dimensions');
+  }
+  setConjugationPrompt('both');
   nav('history');
   openTenseReference('pret');
   const topic=document.querySelector('.ref-topic[open]');
@@ -64,8 +78,43 @@ const testScript=`(async function(){
   const genericRect=rect('.generic-card');flipGeneric();
   if(!document.querySelector('.generic-card .solution-word')||!document.querySelector('.focus-ratings'))throw Error('Generic card reveal failed');
   if(Math.abs(rect('.generic-card').height-genericRect.height)>1)throw Error('Generic reveal changed card size');
+  const originalGeneric=genericCard.id,expectedReverse=genericCard.back;
+  switchDirection();
+  if(genericCard.id!==originalGeneric||genericRevealed||document.querySelector('.generic-front').textContent!==expectedReverse)throw Error('Reverse study direction failed');
+  const direction=rect('.focus-direction'),reference=rect('.focus-reference');
+  if(direction.right>reference.left+1)throw Error('Direction control overlaps grammar reference');
+  switchDirection();
   studyView='hub';renderStudy();
   if(!document.querySelector('.study-directory-row')||main.scrollWidth>main.clientWidth+1)throw Error('Study directory overflows');
+  openStudyView('custom');openStudyView('import');
+  document.getElementById('csvName').value='Health';
+  document.getElementById('csvField').value='tab';csvOptionsChanged();
+  document.getElementById('csvText').value='la salud\\t'+'health\\n'+'la tos\\t'+'cough';
+  previewCsv();
+  if(!document.getElementById('csvPreview').textContent.includes('2 cards ready'))throw Error('Headerless spreadsheet paste did not preview');
+  const create=document.querySelector('#csvPreview .primary');
+  if(!create||create.getBoundingClientRect().top<0||create.getBoundingClientRect().bottom>rect('.nav').top+2)throw Error('Create deck button not brought into view');
+  document.getElementById('csvText').value='invalid';previewCsv();
+  if(!document.querySelector('#csvPreview [role="alert"]')||document.querySelector('#csvPreview .primary'))throw Error('Import validation missing');
+  document.getElementById('csvText').value='la salud\\t'+'health\\n'+'la tos\\t'+'cough';previewCsv();commitCsv();
+  for(let i=0;i<80&&studyView!=='custom';i++)await new Promise(resolve=>setTimeout(resolve,25));
+  if(studyView!=='custom')throw Error('Deck creation did not return to My flashcards');
+  const deck=state.study.decks.find(d=>d.name==='Health');if(!deck||deck.cards.length!==2)throw Error('Deck not saved');
+  const manage=document.querySelector('.custom-deck details');manage.open=true;openDeckExport(deck.id);
+  const exported=document.getElementById('export-'+deck.id);
+  if(!exported.textContent.includes('Save CSV')||!exported.textContent.includes('Copy CSV')||exported.textContent.includes('Share CSV')||parseCsv(deckCsv(deck.id)).cards[0].front!=='la salud')throw Error('Deck export unavailable or duplicate share action');
+  nav('history');setHistoryScope('custom');
+  if(!document.querySelector('#historyDeckRows .coverage-row')||document.getElementById('historyCardRows'))throw Error('Deck overview missing or card rankings clutter overview');
+  if(main.scrollWidth>main.clientWidth+1)throw Error('Deck overview overflows');
+  document.querySelector('#historyDeckRows .coverage-row').click();
+  if(!document.querySelector('#historyCardRows .deck-ranking-row')||!main.textContent.includes('Card rankings'))throw Error('Deck detail did not open');
+  document.querySelector('.deck-history-back').click();
+  for(let i=0;i<80&&historyDeck;i++)await new Promise(resolve=>setTimeout(resolve,25));
+  if(historyDeck||!document.querySelector('#historyDeckRows .coverage-row'))throw Error('Back did not restore deck overview');
+  setHistoryScope('grammar');
+  if(document.querySelectorAll('#historyDeckRows .coverage-row').length!==3||document.querySelector('.history-archive'))throw Error('Grammar overview failed');
+  document.querySelector('#historyDeckRows .coverage-row').click();
+  if(!document.querySelector('#historyCardRows .deck-ranking-row')||main.scrollWidth>main.clientWidth+1)throw Error('Grammar detail missing or overflowing');
   return result;
 })()`;
 

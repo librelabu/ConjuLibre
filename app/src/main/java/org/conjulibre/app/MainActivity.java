@@ -3,12 +3,16 @@ package org.conjulibre.app;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
+import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.OpenableColumns;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.Voice;
 import android.view.WindowInsets;
@@ -22,6 +26,7 @@ import android.widget.FrameLayout;
 import android.widget.Toast;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
@@ -32,7 +37,10 @@ import java.util.Set;
 public final class MainActivity extends Activity {
     private static final String APP_URL = "file:///android_asset/index.html";
     private static final int PICK_CSV = 41;
-    private static final int MAX_CSV_BYTES = 1024 * 1024;
+    private static final int EXPORT_CSV = 42;
+    private static final int MAX_CSV_BYTES = 4 * 1024 * 1024;
+    private static final int MAX_CLIPBOARD_BYTES = 128 * 1024;
+    private byte[] pendingCsvExport;
     private boolean pickingCsv;
     private WebView web;
     private volatile TextToSpeech tts;
@@ -92,17 +100,17 @@ public final class MainActivity extends Activity {
     /**
      * Only the system document picker can supply a file. No storage permission or
      * arbitrary path access is granted to the WebView; the chosen content URI is
-     * read once, capped at 1 MiB and decoded as strict UTF-8.
+     * read once, capped at 4 MiB and decoded as strict UTF-8. Export uses only a user-created document URI.
      */
     private final class LocalFiles {
         @JavascriptInterface public void pickCsv() {
             runOnUiThread(() -> {
-                if (pickingCsv || web == null || !APP_URL.equals(web.getUrl())) return;
+                if (pickingCsv || pendingCsvExport != null || web == null || !APP_URL.equals(web.getUrl())) return;
                 Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType("*/*");
                 intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{
-                        "text/csv", "text/plain", "application/csv",
+                        "text/csv", "text/plain", "text/tab-separated-values", "application/csv",
                         "application/vnd.ms-excel", "application/octet-stream"});
                 try {
                     pickingCsv = true;
@@ -113,6 +121,86 @@ public final class MainActivity extends Activity {
                 }
             });
         }
+        @JavascriptInterface public void exportCsv(String filename, String csv) {
+            if (csv == null || csv.length() > MAX_CSV_BYTES) {
+                runOnUiThread(() -> csvToast("CSV is too large to export."));
+                return;
+            }
+            byte[] bytes = csv.getBytes(StandardCharsets.UTF_8);
+            if (bytes.length > MAX_CSV_BYTES) {
+                runOnUiThread(() -> csvToast("CSV is too large to export."));
+                return;
+            }
+            runOnUiThread(() -> {
+                if (pickingCsv || pendingCsvExport != null || web == null || !APP_URL.equals(web.getUrl())) return;
+                Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("text/csv");
+                // EXTRA_TITLE is a display name only; no supplied path is opened by the app.
+                String title = filename == null || filename.length() > 100 || filename.contains("/") || filename.contains("\\")
+                        ? "flashcards.csv" : filename;
+                intent.putExtra(Intent.EXTRA_TITLE, title);
+                try {
+                    pendingCsvExport = bytes;
+                    startActivityForResult(intent, EXPORT_CSV);
+                } catch (ActivityNotFoundException | SecurityException ex) {
+                    pendingCsvExport = null;
+                    csvToast("Could not open the save dialog.");
+                }
+            });
+        }
+
+        // Clipboard write only, initiated by the deck's Copy CSV button.
+        @JavascriptInterface public void copyCsv(String csv) {
+            if (csv == null || csv.length() > MAX_CLIPBOARD_BYTES
+                    || csv.getBytes(StandardCharsets.UTF_8).length > MAX_CLIPBOARD_BYTES) {
+                runOnUiThread(() -> csvToast("Deck is too large to copy. Save the CSV instead."));
+                return;
+            }
+            runOnUiThread(() -> {
+                if (web == null || !APP_URL.equals(web.getUrl())) return;
+                ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                if (clipboard == null) {
+                    csvToast("Clipboard is unavailable. Save the CSV instead.");
+                    return;
+                }
+                try {
+                    clipboard.setPrimaryClip(ClipData.newPlainText("ConjuLibre flashcards", csv));
+                    csvToast("CSV copied");
+                } catch (RuntimeException ex) {
+                    csvToast("Could not copy. Save the CSV instead.");
+                }
+            });
+        }
+
+    }
+
+    private void csvToast(String message) {
+        if (web != null) Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    }
+
+    private void finishCsvExport(int resultCode, Intent data) {
+        byte[] bytes = pendingCsvExport;
+        pendingCsvExport = null;
+        if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
+        Uri uri = data.getData();
+        if (bytes == null || !"content".equals(uri.getScheme())) {
+            csvToast("Export interrupted. Please try again.");
+            return;
+        }
+        new Thread(() -> {
+            try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                if (out == null) throw new java.io.IOException("No output stream");
+                out.write(bytes);
+            } catch (Exception ex) {
+                runOnUiThread(() -> csvToast("Could not save CSV."));
+                return;
+            }
+            runOnUiThread(() -> {
+                if (web == null) return;
+                csvToast("CSV saved");
+            });
+        }, "conjulibre-csv-export").start();
     }
 
     private void csvError(String message) {
@@ -121,9 +209,26 @@ public final class MainActivity extends Activity {
         }
     }
 
+    private String importedCsvName(Uri uri) {
+        try (Cursor cursor = getContentResolver().query(uri,
+                new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                String name = cursor.getString(0);
+                if (name != null && !name.trim().isEmpty()) return name;
+            }
+        } catch (RuntimeException ignored) {
+            // Some document providers do not supply a display name.
+        }
+        return "Imported deck";
+    }
+
     @SuppressWarnings("deprecation")
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == EXPORT_CSV) {
+            finishCsvExport(resultCode, data);
+            return;
+        }
         if (requestCode != PICK_CSV) return;
         pickingCsv = false;
         if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
@@ -140,7 +245,7 @@ public final class MainActivity extends Activity {
                 int n;
                 while ((n = stream.read(buffer)) != -1) {
                     if (output.size() + n > MAX_CSV_BYTES) {
-                        runOnUiThread(() -> csvError("CSV must be no larger than 1 MB."));
+                        runOnUiThread(() -> csvError("Import text must be no larger than 4 MB."));
                         return;
                     }
                     output.write(buffer, 0, n);
@@ -149,10 +254,11 @@ public final class MainActivity extends Activity {
                         .onMalformedInput(CodingErrorAction.REPORT)
                         .onUnmappableCharacter(CodingErrorAction.REPORT)
                         .decode(ByteBuffer.wrap(output.toByteArray())).toString();
+                String filename = importedCsvName(uri);
                 runOnUiThread(() -> {
                     if (web != null && APP_URL.equals(web.getUrl())) {
                         web.evaluateJavascript("receiveNativeCsv(" + JSONObject.quote(text)
-                                + ",\"Imported deck\")", null);
+                                + "," + JSONObject.quote(filename) + ")", null);
                     }
                 });
             } catch (Exception ex) {
@@ -216,6 +322,7 @@ public final class MainActivity extends Activity {
         super.onPause();
     }
     @Override protected void onDestroy() {
+        pendingCsvExport = null;
         ttsReady = false;
         TextToSpeech engine = tts;
         tts = null;
