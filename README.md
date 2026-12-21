@@ -32,7 +32,7 @@ The interface and glosses are currently English; the target language is Spanish.
 
 ## Installation
 
-Use the [live web app](https://librelabu.github.io/ConjuLibre/) or install it as a PWA. For Android 7.0 or later, use the signed APK from GitHub Releases once published. See [installation and verification instructions](docs/INSTALL.md), including Obtainium and progress backups. F-Droid inclusion is planned, not confirmed.
+Use the [live web app](https://librelabu.github.io/ConjuLibre/) or install it as a PWA. For Android 7.0 or later, use the signed APK from GitHub Releases. See [installation and verification instructions](docs/INSTALL.md), including Obtainium and progress backups. F-Droid inclusion is planned, not confirmed.
 
 ## Web development
 

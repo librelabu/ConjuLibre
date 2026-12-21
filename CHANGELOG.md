@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 - Add 68 curated pronominal verb variants with separate review keys, meanings and verb-form filters; preserve the 2,000 base ranks and legacy keys.
 - Open the exact tense from the book icon and return to the same flashcard.
 - Add a persistent practice selector, startup preference, three grammar study groups, and independent deck history.
