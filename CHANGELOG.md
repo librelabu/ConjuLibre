@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+- Add 68 curated pronominal verb variants with separate review keys, meanings and verb-form filters; preserve the 2,000 base ranks and legacy keys.
+- Open the exact tense from the book icon and return to the same flashcard.
+- Add a persistent practice selector, startup preference, three grammar study groups, and independent deck history.
+- Import custom CSV decks with preview, search, archive, rename, delete, local backup and adaptive review.
+- Add a replayable, skippable first-launch introduction with offline screenshot illustrations.
+- Add category icons in Reference and theme-specific wordmark gradients, preserving Sunset Neon.
+
 ## 1.0.2
 - Clearly separate expanded Reference headings from explanations.
 - Add regular conjugation tables for all eleven practice tenses, with endings and example verbs, plus non-finite and compound-form guidance.
