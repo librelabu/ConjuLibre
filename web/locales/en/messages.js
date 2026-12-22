@@ -41,7 +41,7 @@ LOCALES.en={
   "error.save":"Could not save. Storage is full or unavailable; your previous decks were kept.",
   "error.deckName":"Enter a deck name of 1–100 characters.",
   "error.chooseVerb":"Select a verb from the library.",
-  "error.import":"Could not import this backup. Choose a valid ConjuLibre or Verbo JSON export and check available local storage.",
+  "error.import":"Could not import this backup. Choose a valid ConjuLibre JSON export and check available local storage.",
   "error.pasteBackup":"Paste a backup first.",
   "error.separator":"{name} must contain 1–16 characters, without quotes or line breaks.",
   "error.separatorOverlap":"Field and card separators must be different and cannot overlap.",

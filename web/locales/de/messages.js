@@ -49,7 +49,7 @@ LOCALES.de={
   "error.save":"Speichern nicht möglich. Der Speicher ist voll oder nicht verfügbar. Deine bisherigen Decks bleiben erhalten.",
   "error.deckName":"Gib einen Decknamen mit 1–100 Zeichen ein.",
   "error.chooseVerb":"Wähle ein Verb aus der Verbliste.",
-  "error.import":"Diese Sicherung konnte nicht importiert werden. Wähle einen gültigen JSON-Export aus ConjuLibre oder Verbo und prüfe den freien lokalen Speicher.",
+  "error.import":"Diese Sicherung konnte nicht importiert werden. Wähle einen gültigen JSON-Export aus ConjuLibre und prüfe den freien lokalen Speicher.",
   "error.pasteBackup":"Füge zuerst eine Sicherung ein.",
   "error.separator":"{name} muss 1–16 Zeichen lang sein, ohne Anführungszeichen oder Zeilenumbrüche.",
   "error.separatorOverlap":"Feld- und Kartentrennzeichen müssen verschieden sein und dürfen sich nicht überschneiden.",

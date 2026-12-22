@@ -49,7 +49,7 @@ LOCALES.fr={
   "error.save":"Enregistrement impossible. Le stockage est plein ou indisponible. Tes paquets précédents ont été conservés.",
   "error.deckName":"Saisis un nom de paquet de 1 à 100 caractères.",
   "error.chooseVerb":"Choisis un verbe de la liste.",
-  "error.import":"Impossible d’importer cette sauvegarde. Choisis un export JSON valide de ConjuLibre ou Verbo et vérifie l’espace de stockage local.",
+  "error.import":"Impossible d’importer cette sauvegarde. Choisis un export JSON valide de ConjuLibre et vérifie l’espace de stockage local.",
   "error.pasteBackup":"Colle d’abord une sauvegarde.",
   "error.separator":"{name} : il faut 1 à 16 caractères, sans guillemets ni retours à la ligne.",
   "error.separatorOverlap":"Les séparateurs de champs et de cartes doivent être différents et ne pas se chevaucher.",
