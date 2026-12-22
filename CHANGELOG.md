@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 - Store permanent IDs for built-in grammar topics and cards, identical to the existing ones, so text can be corrected or translated without losing study progress.
+- Add German (beta): interface, verb meanings, grammar cards, explanations and German-to-Spanish word patterns.
+- Choose the app language and card language separately in Settings. New users follow the device; existing users keep English. The tour ends by naming the languages in use.
+- Keep progress and topic choices for every card language when switching.
+- Ignore accents from other languages in search, while keeping ñ distinct from n.
+- Format numbers and dates in the app language.
 
 ## 1.1.2
 - Organize the web source into separate local scripts, styles, data, English learning resources and assets; preserve study data, offline behavior and a generated single-file HTML option.

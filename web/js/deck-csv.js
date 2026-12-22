@@ -4,64 +4,64 @@
 // quotes, CRLF and BOM. Values are always treated as plain text.
 const CSV_SEPARATORS=[',','\t',';','|'];
 function defaultCsvOptions(){return {field:'auto',row:'newline',header:'auto',customField:'',customRow:''}}
-function separatorLabel(s){return {',':'Comma','\t':'Tab',';':'Semicolon','|':'Pipe'}[s]||'Custom separator'}
+function separatorLabel(s){return {',':tr('csv.comma'),'\t':tr('csv.tab'),';':tr('csv.semicolon'),'|':tr('csv.pipe')}[s]||tr('csv.customSeparator')}
 function checkedSeparator(s,name){
- if(typeof s!=='string'||!s.length||s.length>16||/[\r\n"\u0000]/.test(s))throw Error(name+' must contain 1–16 characters, without quotes or line breaks.');
+ if(typeof s!=='string'||!s.length||s.length>16||/[\r\n"\u0000]/.test(s))throw Error(tr('error.separator',{name}));
  return s;
 }
 function csvRows(text,field,rowSep){
- if(rowSep!==null&&(field.startsWith(rowSep)||rowSep.startsWith(field)))throw Error('Field and card separators must be different and cannot overlap.');
+ if(rowSep!==null&&(field.startsWith(rowSep)||rowSep.startsWith(field)))throw Error(tr('error.separatorOverlap'));
  let rows=[],row=[],cell='',quoted=false,closed=false;
- function pushCell(){if(row.length>=4)throw Error('A card can have at most four columns. Check the field separator or quote text containing it.');row.push(cell);cell='';closed=false}
- function pushRow(){pushCell();if(row.some(v=>v.trim()))rows.push(row);row=[];if(rows.length>MAX_DECK_CARDS+1)throw Error('A deck can have at most '+MAX_DECK_CARDS+' cards.')}
+ function pushCell(){if(row.length>=4)throw Error(tr('error.columns'));row.push(cell);cell='';closed=false}
+ function pushRow(){pushCell();if(row.some(v=>v.trim()))rows.push(row);row=[];if(rows.length>MAX_DECK_CARDS+1)throw Error(tr('error.deckCards',{n:MAX_DECK_CARDS}))}
  for(let i=0;i<text.length;i++){
   const ch=text[i];
   if(quoted){if(ch==='"'){if(text[i+1]==='"'){cell+='"';i++}else{quoted=false;closed=true}}else cell+=ch;continue}
   if(text.startsWith(field,i)){pushCell();i+=field.length-1;continue}
   if(rowSep===null&&(ch==='\r'||ch==='\n')){if(ch==='\r'&&text[i+1]==='\n')i++;pushRow();continue}
   if(rowSep!==null&&text.startsWith(rowSep,i)){pushRow();i+=rowSep.length-1;continue}
-  if(closed)throw Error('Unexpected text after a quoted field.');
-  if(ch==='"'){if(cell.length)throw Error('Unexpected quote. Wrap fields containing quotes in double quotes, and double any literal quote.');quoted=true;continue}
+  if(closed)throw Error(tr('error.afterQuote'));
+  if(ch==='"'){if(cell.length)throw Error(tr('error.quote'));quoted=true;continue}
   cell+=ch;
  }
- if(quoted)throw Error('Unclosed quote in imported text.');
+ if(quoted)throw Error(tr('error.unclosed'));
  if(cell||row.length||closed)pushRow();
  return rows;
 }
 function csvCards(rows,headerMode,field){
- if(!rows.length)throw Error('Paste or choose at least one card.');
+ if(!rows.length)throw Error(tr('error.noCards'));
  const allowed=['front','back','hint','note'],first=rows[0].map(x=>x.trim().toLowerCase());
  let headers,hasHeader=headerMode==='yes'||headerMode==='auto'&&(first.includes('front')&&first.includes('back')||first.length>=2&&first.every(x=>allowed.includes(x)));
  if(hasHeader){
   headers=first;
-  if(new Set(headers).size!==headers.length||headers.some(x=>!allowed.includes(x))||!headers.includes('front')||!headers.includes('back'))throw Error('Header names must be front, back and optionally hint, note. If the first row is a card, choose No header.');
+  if(new Set(headers).size!==headers.length||headers.some(x=>!allowed.includes(x))||!headers.includes('front')||!headers.includes('back'))throw Error(tr('error.header'));
   rows=rows.slice(1);
  }else{
-  if(first.length<2||first.length>4)throw Error('Each card needs two to four fields: front, back, optional hint and note. Check the separators.');
+  if(first.length<2||first.length>4)throw Error(tr('error.fields'));
   headers=allowed.slice(0,first.length);
  }
- if(!rows.length)throw Error('Include at least one card after the header.');
- if(rows.length>MAX_DECK_CARDS)throw Error('A deck can have at most '+MAX_DECK_CARDS+' cards.');
+ if(!rows.length)throw Error(tr('error.headerOnly'));
+ if(rows.length>MAX_DECK_CARDS)throw Error(tr('error.deckCards',{n:MAX_DECK_CARDS}));
  let cards=[],seen=new Set(),duplicates=0;
  for(const [i,r] of rows.entries()){
   const line=i+(hasHeader?2:1);
-  if(r.length!==headers.length)throw Error('Card row '+line+' has '+r.length+' fields; expected '+headers.length+'. Check the separators or quote a field containing a separator.');
+  if(r.length!==headers.length)throw Error(tr('error.rowFields',{row:line,fields:r.length,expected:headers.length}));
   const value=k=>(r[headers.indexOf(k)]||'').trim();
   const front=value('front'),back=value('back'),hint=value('hint'),note=value('note');
-  if(!front||!back||[front,back,hint,note].some(s=>s.length>500))throw Error('Row '+line+': front and back are required; each cell must be at most 500 characters.');
+  if(!front||!back||[front,back,hint,note].some(s=>s.length>500))throw Error(tr('error.rowCell',{row:line}));
   const key=JSON.stringify([front,back,hint,note]);if(seen.has(key)){duplicates++;continue}seen.add(key);
   cards.push({id:'c-'+(cards.length+1),front,back,hint,note});
  }
  return {cards,duplicates,field,hasHeader};
 }
 function parseCsv(text,options={}){
- if(typeof text!=='string'||text.length>MAX_CSV_BYTES||new Blob([text]).size>MAX_CSV_BYTES)throw Error('Import text must be no larger than 4 MB.');
+ if(typeof text!=='string'||text.length>MAX_CSV_BYTES||new Blob([text]).size>MAX_CSV_BYTES)throw Error(tr('error.size'));
  text=text.replace(/^\uFEFF/,'');
  const o={...defaultCsvOptions(),...options};
- const rowSep=o.row==='newline'?null:checkedSeparator(o.row==='custom'?o.customRow:o.row,'Card separator');
- if(!['auto','yes','no'].includes(o.header))throw Error('Invalid header option.');
+ const rowSep=o.row==='newline'?null:checkedSeparator(o.row==='custom'?o.customRow:o.row,tr('csv.row'));
+ if(!['auto','yes','no'].includes(o.header))throw Error(tr('error.headerOption'));
  if(o.field!=='auto'){
-  const field=checkedSeparator(o.field==='custom'?o.customField:o.field==='tab'?'\t':o.field,'Field separator');
+  const field=checkedSeparator(o.field==='custom'?o.customField:o.field==='tab'?'\t':o.field,tr('csv.field'));
   return csvCards(csvRows(text,field,rowSep),o.header,field);
  }
  // Never silently guess when two formats both yield valid cards.
@@ -75,9 +75,9 @@ function parseCsv(text,options={}){
  if(valid.length>1){
   const withHeader=valid.filter(x=>x.hasHeader);
   if(o.header!=='no'&&withHeader.length===1)return withHeader[0];
-  throw Error('More than one field separator fits this text. Select the separator explicitly.');
+  throw Error(tr('error.ambiguous'));
  }
- throw Error(errors[0]?.message||'No field separator detected. Choose a separator and paste at least one front/back pair.');
+ throw Error(errors[0]?.message||tr('error.noSeparator'));
 }
 function csvSelect(id,label,choices,value){
  return '<label class="csv-option" for="'+id+'"><span>'+label+'</span><select id="'+id+'" onchange="csvOptionsChanged()">'+choices.map(([v,n])=>'<option value="'+H(v)+'" '+(v===value?'selected':'')+'>'+H(n)+'</option>').join('')+'</select></label>';
@@ -98,21 +98,21 @@ function invalidateCsvPreview(){
 }
 function renderCsvImport(){
  const o=importOptions;
- main.innerHTML=studyBack('My Decks')+'<h1>Import cards</h1><p class="muted">Paste text or choose a UTF-8 file. Headers are optional. Fields: front, back, optional hint and note. Up to 2,000 cards and 4 MB per import.</p><section class="panel"><label for="csvName">Deck name</label><input class="search" id="csvName" maxlength="100" placeholder="My vocabulary" oninput="invalidateCsvPreview()" value="'+H(importDraft?.name||'')+'"><div class="row"><button class="small" onclick="pickCsv()">Choose file</button><input id="csvFile" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" hidden onchange="readCsvFile(this.files[0])"></div><div class="csv-options">'+csvSelect('csvField','Field separator',[['auto','Auto detect'],[',','Comma'],['tab','Tab'],[';','Semicolon'],['|','Pipe'],['custom','Custom']],o.field)+csvSelect('csvRow','Card separator',[['newline','New line'],[';','Semicolon'],['|','Pipe'],['custom','Custom']],o.row)+'</div><label class="csv-option csv-custom" id="csvCustomFieldWrap" '+(o.field==='custom'?'':'hidden')+'>Custom field separator<input id="csvCustomField" class="search" maxlength="16" oninput="csvOptionsChanged()" value="'+H(o.customField)+'" placeholder="e.g. ::"></label><label class="csv-option csv-custom" id="csvCustomRowWrap" '+(o.row==='custom'?'':'hidden')+'>Custom card separator<input id="csvCustomRow" class="search" maxlength="16" oninput="csvOptionsChanged()" value="'+H(o.customRow)+'" placeholder="e.g. ||"></label>'+csvSelect('csvHeader','Header row',[['auto','Auto detect'],['yes','First row is header'],['no','No header']],o.header)+'<label for="csvText">Paste cards</label><textarea class="backuptext" id="csvText" aria-label="CSV content" oninput="invalidateCsvPreview()" placeholder="la salud,health&#10;la enfermedad,illness">'+H(importDraft?.source||'')+'</textarea><button class="small primary" onclick="previewCsv()">Preview cards</button></section><div id="csvPreview" role="status" aria-live="polite"></div>';
+ main.innerHTML=studyBack(tr('set.custom'))+'<h1>'+trh('csv.title')+'</h1><p class="muted">'+trh('csv.hint')+'</p><section class="panel"><label for="csvName">'+trh('deck.name')+'</label><input class="search" id="csvName" maxlength="100" placeholder="'+trh('csv.namePlaceholder')+'" oninput="invalidateCsvPreview()" value="'+H(importDraft?.name||'')+'"><div class="row"><button class="small" onclick="pickCsv()">'+trh('csv.chooseFile')+'</button><input id="csvFile" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" hidden onchange="readCsvFile(this.files[0])"></div><div class="csv-options">'+csvSelect('csvField',tr('csv.field'),[['auto',tr('csv.auto')],[',',tr('csv.comma')],['tab',tr('csv.tab')],[';',tr('csv.semicolon')],['|',tr('csv.pipe')],['custom',tr('csv.custom')]],o.field)+csvSelect('csvRow',tr('csv.row'),[['newline',tr('csv.newline')],[';',tr('csv.semicolon')],['|',tr('csv.pipe')],['custom',tr('csv.custom')]],o.row)+'</div><label class="csv-option csv-custom" id="csvCustomFieldWrap" '+(o.field==='custom'?'':'hidden')+'>'+trh('csv.customField')+'<input id="csvCustomField" class="search" maxlength="16" oninput="csvOptionsChanged()" value="'+H(o.customField)+'" placeholder="e.g. ::"></label><label class="csv-option csv-custom" id="csvCustomRowWrap" '+(o.row==='custom'?'':'hidden')+'>'+trh('csv.customRow')+'<input id="csvCustomRow" class="search" maxlength="16" oninput="csvOptionsChanged()" value="'+H(o.customRow)+'" placeholder="e.g. ||"></label>'+csvSelect('csvHeader',tr('csv.headerRow'),[['auto',tr('csv.auto')],['yes',tr('csv.headerYes')],['no',tr('csv.headerNo')]],o.header)+'<label for="csvText">'+trh('csv.paste')+'</label><textarea class="backuptext" id="csvText" aria-label="'+trh('csv.content')+'" oninput="invalidateCsvPreview()" placeholder="'+trh('csv.example')+'">'+H(importDraft?.source||'')+'</textarea><button class="small primary" onclick="previewCsv()">'+trh('csv.preview')+'</button></section><div id="csvPreview" role="status" aria-live="polite"></div>';
  if(importDraft||importError)renderCsvPreview();
 }
-function pickCsv(){if(isNativeAndroid()&&typeof window.ConjuLibreFiles?.pickCsv==='function')window.ConjuLibreFiles.pickCsv();else if(isNativeAndroid())alert('Paste text below instead. File picking is unavailable in this Android build.');else document.getElementById('csvFile').click()}
-async function readCsvFile(file){if(!file)return;if(file.size>MAX_CSV_BYTES){receiveCsvError('Import text must be no larger than 4 MB.');return}try{const bytes=await file.arrayBuffer();receiveNativeCsv(new TextDecoder('utf-8',{fatal:true}).decode(bytes),file.name)}catch(e){receiveCsvError('Could not read the file as UTF-8 text.')}}
+function pickCsv(){if(isNativeAndroid()&&typeof window.ConjuLibreFiles?.pickCsv==='function')window.ConjuLibreFiles.pickCsv();else if(isNativeAndroid())alert(tr('error.noPicker'));else document.getElementById('csvFile').click()}
+async function readCsvFile(file){if(!file)return;if(file.size>MAX_CSV_BYTES){receiveCsvError(tr('error.size'));return}try{const bytes=await file.arrayBuffer();receiveNativeCsv(new TextDecoder('utf-8',{fatal:true}).decode(bytes),file.name)}catch(e){receiveCsvError(tr('error.utf8'))}}
 function receiveCsvError(message){if(page!=='study'||studyView!=='import')return;importDraft=null;importError=String(message);renderCsvPreview(true)}
 function receiveNativeCsv(text,name=''){if(page!=='study'||studyView!=='import')return;let n=document.getElementById('csvName');if(!n.value&&name)n.value=String(name).replace(/\.(csv|tsv|txt)$/i,'').slice(0,100);document.getElementById('csvText').value=text;previewCsv()}
 function previewCsv(){
  importError='';let source=document.getElementById('csvText').value,name=document.getElementById('csvName').value.trim();importOptions=readCsvOptions();
- try{if(!name||name.length>100)throw Error('Enter a deck name of 1–100 characters.');importDraft={...parseCsv(source,importOptions),name,source,options:JSON.stringify(importOptions)}}catch(e){importDraft=null;importError=e.message}
+ try{if(!name||name.length>100)throw Error(tr('error.deckName'));importDraft={...parseCsv(source,importOptions),name,source,options:JSON.stringify(importOptions)}}catch(e){importDraft=null;importError=e.message}
  document.activeElement?.blur?.();renderCsvPreview(true);
 }
 function renderCsvPreview(scroll=false){
  const d=importDraft,box=document.getElementById('csvPreview');if(!box)return;
- box.innerHTML=importError?'<p class="panel csv-error" role="alert">'+H(importError)+'</p>':d?'<section class="panel"><div class="row"><h2>'+d.cards.length+' cards ready</h2><button class="primary" onclick="commitCsv()">Create deck</button></div><p class="muted">'+H(separatorLabel(d.field))+' · '+(d.hasHeader?'Header detected':'No header')+'</p>'+(d.duplicates?'<p class="muted">'+d.duplicates+' exact duplicate rows skipped.</p>':'')+d.cards.slice(0,5).map(c=>'<div class="csv-preview-row"><strong>'+H(c.front)+'</strong><span>'+H(c.back)+'</span></div>').join('')+(d.cards.length>5?'<p class="muted">Showing the first five cards.</p>':'')+'</section>':'';
+ box.innerHTML=importError?'<p class="panel csv-error" role="alert">'+H(importError)+'</p>':d?'<section class="panel"><div class="row"><h2>'+trh('csv.ready',{n:d.cards.length})+'</h2><button class="primary" onclick="commitCsv()">'+trh('csv.create')+'</button></div><p class="muted">'+H(separatorLabel(d.field))+' · '+(d.hasHeader?tr('csv.headerDetected'):tr('csv.headerNo'))+'</p>'+(d.duplicates?'<p class="muted">'+trh('csv.duplicates',{n:d.duplicates})+'</p>':'')+d.cards.slice(0,5).map(c=>'<div class="csv-preview-row"><strong>'+H(c.front)+'</strong><span>'+H(c.back)+'</span></div>').join('')+(d.cards.length>5?'<p class="muted">'+trh('csv.firstFive')+'</p>':'')+'</section>':'';
  if(scroll)box.scrollIntoView?.({block:'start',behavior:'auto'});
 }
 function commitCsv(){
@@ -134,24 +134,24 @@ function deckExportStatus(id,message){const el=document.getElementById('export-s
 function openDeckExport(id){
  const d=getCustom(id),box=document.getElementById('export-'+id);if(!d||!box)return;
  if(!box.hidden){box.hidden=true;return}
- box.hidden=false;box.innerHTML='<p class="muted">Export cards only. Progress and rankings stay on this device.</p><div class="deck-actions"><button class="small" onclick="saveDeckCsv(\''+id+'\')">Save CSV</button><button class="small" onclick="copyDeckCsv(\''+id+'\')">Copy CSV</button></div><p class="muted" role="status" id="export-status-'+id+'"></p><textarea class="backuptext csv-export-text" id="export-text-'+id+'" aria-label="Deck CSV text" readonly hidden></textarea>';
+ box.hidden=false;box.innerHTML='<p class="muted">'+trh('export.hint')+'</p><div class="deck-actions"><button class="small" onclick="saveDeckCsv(\''+id+'\')">'+trh('export.save')+'</button><button class="small" onclick="copyDeckCsv(\''+id+'\')">'+trh('export.copy')+'</button></div><p class="muted" role="status" id="export-status-'+id+'"></p><textarea class="backuptext csv-export-text" id="export-text-'+id+'" aria-label="'+trh('export.label')+'" readonly hidden></textarea>';
  box.scrollIntoView?.({block:'nearest'});
 }
 function selectDeckCsv(id,text){
  const el=document.getElementById('export-text-'+id);if(!el)return;
  el.hidden=false;el.value=text;el.focus();el.select();el.scrollIntoView?.({block:'nearest'});
- deckExportStatus(id,'Text selected. Use your device’s Copy command.');
+ deckExportStatus(id,tr('export.selected'));
 }
 async function copyDeckCsv(id){
  let text;try{text=deckCsv(id)}catch(e){return}
  if(isNativeAndroid()&&typeof window.ConjuLibreFiles?.copyCsv==='function'&&new Blob([text]).size<=128*1024){window.ConjuLibreFiles.copyCsv(text);return}
- try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(text);deckExportStatus(id,'Copied CSV.')}catch(e){selectDeckCsv(id,text)}
+ try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(text);deckExportStatus(id,tr('export.copied'))}catch(e){selectDeckCsv(id,text)}
 }
 async function saveDeckCsv(id){
  let text,name;try{text=deckCsv(id);name=deckCsvFilename(id)}catch(e){return}
  if(isNativeAndroid()){
   if(typeof window.ConjuLibreFiles?.exportCsv==='function'){window.ConjuLibreFiles.exportCsv(name,text);return}
-  selectDeckCsv(id,text);deckExportStatus(id,'File export is unavailable in this build. Copy the selected CSV text instead.');return;
+  selectDeckCsv(id,text);deckExportStatus(id,tr('export.unavailable'));return;
  }
  const blob=new Blob([text],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);

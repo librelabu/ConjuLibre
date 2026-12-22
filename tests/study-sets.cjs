@@ -16,7 +16,7 @@ run('advanceTour()');assert.equal(run('tourStep'),1);run('previousTour()');asser
 run('startTour();advanceTour();advanceTour();advanceTour();advanceTour()');assert.equal(run('tourActive'),false);
 // Existing base ranks remain intact. Added variants have truly distinct IDs and review keys.
 assert.equal(run('WORDS.length'),2000);assert(run('verbs.length>2000'));assert.equal(run('byVerb.quedar.rank'),run('byVerb.quedarse.rank'));
-assert.notEqual(run("english('quedar')"),run("english('quedarse')"));
+assert.notEqual(run("verbMeaning('quedar')"),run("verbMeaning('quedarse')"));
 assert.equal(run("Object.hasOwn(byVerb,'hablarse')"),false);
 for(const [v,t,i,a] of [
  ['quedar','pres',0,'quedo'],['quedarse','pres',0,'me quedo'],['quedarse','pret',1,'te quedaste'],

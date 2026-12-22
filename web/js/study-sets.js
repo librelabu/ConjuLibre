@@ -8,10 +8,10 @@ function grammarCards(group){
   const examples=t[2].map(ex=>ex[0]+' — '+ex[1]).join('\n');
   if(['connectors','patterns','affixes'].includes(section))return t[2].map(ex=>({
    id:topicId+':'+ex[2],topicId,topic:t[0],section,topicIndex:topic,
-   front:ex[1],back:ex[0],hint:section==='connectors'?'Recall a Spanish equivalent · '+t[0]:t[0],note:t[1]+(t[3]?'\n'+t[3]:'')
+   front:ex[1],back:ex[0],hint:section==='connectors'?tr('card.recallSpanish',{topic:t[0]}):t[0],note:t[1]+(t[3]?'\n'+t[3]:'')
   }));
   const fill=USAGE_CLOZE[topicId];
-  return [{id:topicId+':rule',topicId,topic:t[0],section,topicIndex:topic,front:fill?fill[0]:t[0],back:fill?fill[2]:t[1],hint:fill?fill[1]:'Recall the rule or construction',note:fill?t[1]+(t[3]?'\n'+t[3]:''):examples+(t[3]?'\n'+t[3]:'')}];
+  return [{id:topicId+':rule',topicId,topic:t[0],section,topicIndex:topic,front:fill?fill[0]:t[0],back:fill?fill[2]:t[1],hint:fill?fill[1]:tr('card.recallRule'),note:fill?t[1]+(t[3]?'\n'+t[3]:''):examples+(t[3]?'\n'+t[3]:'')}];
  }));
 }
 const BUILTIN_CARDS=Object.fromEntries(Object.entries(GRAMMAR_BY_ID).map(([id,g])=>[id,grammarCards(g)]));
@@ -19,30 +19,42 @@ const MAX_CSV_BYTES=4*1024*1024,MAX_DECKS=200,MAX_DECK_CARDS=2000,MAX_TOTAL_CARD
 const blankStudy=seen=>({primary:'verbs',tourSeen:!!seen,decks:[],progress:{},topics:{},directions:{}});
 function getCustom(id,data=state.study){return data.decks.find(d=>d.id===id)}
 function setExists(id,data=state.study,allowArchived=false){return id==='verbs'||Object.hasOwn(GRAMMAR_BY_ID,id)||!!getCustom(id,data)&& (allowArchived||!getCustom(id,data).archived)}
-function setName(id){return id==='verbs'?'Verb conjugation':GRAMMAR_BY_ID[id]?.name||getCustom(id)?.name||'My Decks'}
+function setName(id){return id==='verbs'?tr('set.verbs'):GRAMMAR_BY_ID[id]?.name||getCustom(id)?.name||tr('set.custom')}
 function allSetCards(id,data=state.study){return BUILTIN_CARDS[id]||getCustom(id,data)?.cards||[]}
-function setCards(id){let cards=allSetCards(id);return Object.hasOwn(GRAMMAR_BY_ID,id)&&Array.isArray(state.study.topics[id])?cards.filter(c=>state.study.topics[id].includes(c.topicId)):cards}
-function textField(x,max,required=false){if(typeof x!=='string'||x.length>max||required&&!x.trim())throw Error('Invalid card text or deck name.');return x}
+// A saved choice may predate this card language's own word patterns. Include them if patterns are in use at all.
+function chosenTopics(id,cards){
+ const chosen=state.study.topics[id],pattern=t=>t.startsWith('patterns:');
+ const own=[...new Set(cards.map(c=>c.topicId).filter(pattern))];
+ return chosen.some(pattern)&&!own.some(t=>chosen.includes(t))?[...chosen,...own]:chosen;
+}
+function setCards(id){
+ const cards=allSetCards(id);
+ if(!Object.hasOwn(GRAMMAR_BY_ID,id)||!Array.isArray(state.study.topics[id]))return cards;
+ const chosen=new Set(chosenTopics(id,cards));return cards.filter(c=>chosen.has(c.topicId));
+}
+function textField(x,max,required=false){if(typeof x!=='string'||x.length>max||required&&!x.trim())throw Error(tr('error.cardText'));return x}
+function builtInId(set,key,parts){const p=key?.split?.(':');return !!p&&p.length===parts&&GRAMMAR_BY_ID[set].sections.includes(p[0])&&p.slice(1).every(s=>/^[a-z0-9-]{1,40}$/.test(s))}
 function validateStudy(input,seen=true){
  if(input===undefined||input===null)return blankStudy(seen);
- if(typeof input!=='object'||!Array.isArray(input.decks)||input.decks.length>MAX_DECKS)throw Error('Invalid flashcard backup.');
+ if(typeof input!=='object'||!Array.isArray(input.decks)||input.decks.length>MAX_DECKS)throw Error(tr('error.backupCards'));
  let result=blankStudy(input.tourSeen!==false),ids=new Set(),total=0,chars=0;
  for(const d of input.decks){
-  if(!d||typeof d.id!=='string'||!/^custom:d-[a-z0-9-]{1,60}$/.test(d.id)||ids.has(d.id)||!Array.isArray(d.cards)||d.cards.length<1||d.cards.length>MAX_DECK_CARDS)throw Error('Invalid deck in backup.');
+  if(!d||typeof d.id!=='string'||!/^custom:d-[a-z0-9-]{1,60}$/.test(d.id)||ids.has(d.id)||!Array.isArray(d.cards)||d.cards.length<1||d.cards.length>MAX_DECK_CARDS)throw Error(tr('error.backupDeck'));
   ids.add(d.id);let cardIds=new Set(),name=textField(d.name,100,true);
   let cards=d.cards.map(c=>{
-   if(!c||typeof c.id!=='string'||!/^c-[0-9]{1,6}$/.test(c.id)||cardIds.has(c.id))throw Error('Invalid or duplicate card ID.');
+   if(!c||typeof c.id!=='string'||!/^c-[0-9]{1,6}$/.test(c.id)||cardIds.has(c.id))throw Error(tr('error.cardId'));
    cardIds.add(c.id);let front=textField(c.front,500,true),back=textField(c.back,500,true),hint=textField(c.hint??'',500),note=textField(c.note??'',500);chars+=front.length+back.length+hint.length+note.length;total++;return {id:c.id,front,back,hint,note};
   });
   result.decks.push({id:d.id,name,archived:!!d.archived,cards,created:Number.isFinite(d.created)&&d.created>=0?d.created:0});
  }
- if(total>MAX_TOTAL_CARDS||chars>MAX_TEXT_CHARS)throw Error('Custom decks exceed local storage limits.');
+ if(total>MAX_TOTAL_CARDS||chars>MAX_TEXT_CHARS)throw Error(tr('error.deckLimits'));
  for(const id of Object.keys(GRAMMAR_BY_ID)){
-  let a=input.topics?.[id];if(Array.isArray(a)){const valid=new Set(allSetCards(id,result).map(c=>c.topicId));result.topics[id]=[...new Set(a.filter(t=>valid.has(t)))]}
+  let a=input.topics?.[id];if(Array.isArray(a)){result.topics[id]=[...new Set(a.filter(t=>builtInId(id,t,2)))].slice(0,MAX_DECK_CARDS)}
  }
  for(const id of [...Object.keys(GRAMMAR_BY_ID),...ids]){
   let x=input.progress?.[id];if(!x||typeof x!=='object')continue;
-  const valid=new Set(allSetCards(id,result).map(c=>c.id)),cards={},days={};
+  // Word patterns differ by card language, so keep built-in IDs that are not currently displayed.
+  const valid=Object.hasOwn(GRAMMAR_BY_ID,id)?Object.keys(x.cards||{}).filter(k=>builtInId(id,k,3)).slice(0,MAX_DECK_CARDS):allSetCards(id,result).map(c=>c.id),cards={},days={};
   for(const key of valid){
    let h=x.cards?.[key];if(!h||!validCount(h.known)||!validCount(h.missed)||!Number.isFinite(h.priority)||h.priority<.15||h.priority>12)continue;
    cards[key]=normalizeReview({known:h.known,missed:h.missed,priority:h.priority,last:Number.isFinite(h.last)&&h.last>=0?h.last:0,streak:h.streak,dueAt:h.dueAt,intervalDays:h.intervalDays});
@@ -80,25 +92,25 @@ function chooseStudySet(id){
  if(page==='study'&&routeDepth===0)renderStudy();else goPractice();
 }
 function primaryOption(id){return '<option value="'+H(id)+'" '+(state.study.primary===id?'selected':'')+'>'+H(setName(id))+'</option>'}
-function launchSelect(){return '<label class="launch-choice"><span>Open on launch</span><select aria-label="Primary study set" onchange="setPrimary(this.value)">'+['verbs',...Object.keys(GRAMMAR_BY_ID),...(getCustom(state.study.primary)&&!getCustom(state.study.primary).archived?[state.study.primary]:[])].map(primaryOption).join('')+'</select></label><p class="muted">Set a custom deck as the startup set from its Manage deck menu.</p>'}
-function setPrimary(id){if(!setExists(id))return;let old=state.study.primary;state.study.primary=id;if(!save()){state.study.primary=old;alert('Could not save your preference. Local storage is full or unavailable.')}if(page==='settings')renderSettings();else renderStudy()}
+function launchSelect(){return '<label class="launch-choice"><span>'+trh('set.launch')+'</span><select aria-label="'+trh('set.primary')+'" onchange="setPrimary(this.value)">'+['verbs',...Object.keys(GRAMMAR_BY_ID),...(getCustom(state.study.primary)&&!getCustom(state.study.primary).archived?[state.study.primary]:[])].map(primaryOption).join('')+'</select></label><p class="muted">'+trh('set.launchHint')+'</p>'}
+function setPrimary(id){if(!setExists(id))return;let old=state.study.primary;state.study.primary=id;if(!save()){state.study.primary=old;alert(tr('error.preferenceStorage'))}if(page==='settings')renderSettings();else renderStudy()}
 function studySetLabel(id=activeSet){
  if(id==='verbs'){
   const mode=state.settings.deckMode;
-  return 'Verb conjugation'+(mode==='normal'?'':': '+(mode==='tenses'?'weakest':mode==='weak'?'weak pairs':mode==='saved'?'saved':activeDeckName()));
+  return mode==='normal'?tr('set.verbs'):tr('set.verbsMode',{mode:mode==='tenses'?tr('set.modeWeakest'):mode==='weak'?tr('set.modeWeak'):mode==='saved'?tr('set.modeSaved'):activeDeckName()});
  }
- return (Object.hasOwn(GRAMMAR_BY_ID,id)?'Grammar: ':'My Decks: ')+setName(id);
+ return tr(Object.hasOwn(GRAMMAR_BY_ID,id)?'set.grammarName':'set.customName',{name:setName(id)});
 }
 function studySelectorHTML(){
  const label=studySetLabel();
- return `<button class="study-selector" onclick="openStudyView('hub')" aria-label="Choose study set; current: ${H(label)}" title="${H(label)}"><span class="study-set-label">${H(label)}</span><span class="study-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg></span></button>`;
+ return `<button class="study-selector" onclick="openStudyView('hub')" aria-label="${trh('set.choose',{name:label})}" title="${H(label)}"><span class="study-set-label">${H(label)}</span><span class="study-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg></span></button>`;
 }
 function openStudyView(view){
  clearUndo();stopPronunciation();
  if(view==='import'){importDraft=null;importError='';importOptions=defaultCsvOptions()}
  navigateTo({page:'study',verb:null,studyView:view,grammarConfig:view==='topics'?grammarConfig:null,scroll:0});
 }
-function studyBack(label='Practice sets'){return '<button class="back" onclick="if(!goBack())chooseStudySet(activeSet)">‹ '+H(label)+'</button>'}
+function studyBack(label=tr('set.title')){return '<button class="back" onclick="if(!goBack())chooseStudySet(activeSet)">‹ '+H(label)+'</button>'}
 function studyRow(name,sub,action){return '<button class="ref-row study-directory-row" onclick="'+action+'"><span class="ref-row-label"><strong>'+H(name)+'</strong><small>'+H(sub)+'</small></span><span class="ref-chevron" aria-hidden="true">›</span></button>'}
 function openPracticeSettings(){
  nav('settings');
@@ -108,9 +120,9 @@ function verbQuickOptions(){
  const stats=tenseStats(),weakest=weakestTenses(stats).length>0,weak=Object.keys(state.history).some(weakPair);
  const enough=stats.some(t=>t.recent>=10);
  return `<div class="practice-shortcuts">
-  <button class="study-quick small" onclick="practiceWeakTenses()" ${weakest?'':'disabled'}>Weakest tenses${weakest?'':`<small>${enough?'No weak tenses yet':'More reviews needed'}</small>`}</button>
-  <button class="study-quick small" onclick="setDeckMode('weak',null,true)" ${weak?'':'disabled'}>Weak pairs${weak?'':'<small>No weak pairs yet</small>'}</button>
-  <button class="linkbutton practice-settings-link" onclick="openPracticeSettings()">Practice settings</button>
+  <button class="study-quick small" onclick="practiceWeakTenses()" ${weakest?'':'disabled'}>${trh('mode.tenses')}${weakest?'':`<small>${enough?tr('quick.noWeakTenses'):tr('quick.needReviews')}</small>`}</button>
+  <button class="study-quick small" onclick="setDeckMode('weak',null,true)" ${weak?'':'disabled'}>${trh('mode.weak')}${weak?'':'<small>'+trh('quick.noWeakPairs')+'</small>'}</button>
+  <button class="linkbutton practice-settings-link" onclick="openPracticeSettings()">${trh('set.settings')}</button>
  </div>`;
 }
 function weakestGrammarSet(){
@@ -128,29 +140,29 @@ function practiceLastStudiedDeck(){
 function grammarQuickOptions(){
  const id=weakestGrammarSet();
  const enough=Object.keys(GRAMMAR_BY_ID).some(id=>setCards(id).length&&genericDeckStats(id).recent>=10);
- return `<div class="practice-shortcuts single-shortcut"><button class="study-quick small" onclick="practiceWeakestGrammar()" ${id?'':'disabled'}>Weakest set<small>${id?H(setName(id)):enough?'No weak sets to review':'More reviews needed'}</small></button></div>`;
+ return `<div class="practice-shortcuts single-shortcut"><button class="study-quick small" onclick="practiceWeakestGrammar()" ${id?'':'disabled'}>${trh('quick.weakestSet')}<small>${id?H(setName(id)):enough?tr('quick.noWeakSets'):tr('quick.needReviews')}</small></button></div>`;
 }
 function customQuickOptions(){
  if(!state.study.decks.some(d=>!d.archived))return '';
  const id=lastStudiedDeck();
- return `<div class="practice-shortcuts single-shortcut"><button class="study-quick small" onclick="practiceLastStudiedDeck()" ${id?'':'disabled'}>Last studied deck<small>${id?H(setName(id)):'No decks studied yet'}</small></button></div>`;
+ return `<div class="practice-shortcuts single-shortcut"><button class="study-quick small" onclick="practiceLastStudiedDeck()" ${id?'':'disabled'}>${trh('quick.lastDeck')}<small>${id?H(setName(id)):tr('quick.noDecks')}</small></button></div>`;
 }
 function renderStudyDirectory(){
  main.dataset.hasCard='false';
  if(studyView==='hub'){
   const activeDecks=state.study.decks.filter(d=>!d.archived).length;
-  main.innerHTML=studyBack('Flashcards')+'<h1>Practice sets</h1><div class="list ref-list">'+
-   studyRow('Verb conjugation',state.settings.deckMode==='normal'?'2,000 base verbs · 11 tenses':'Return to regular practice',state.settings.deckMode==='normal'?"chooseStudySet('verbs')":"resumeNormal()")+
-   (['saved','family'].includes(state.settings.deckMode)?studyRow(studySetLabel('verbs'),'Continue current practice',"chooseStudySet('verbs')"):'')+
+  main.innerHTML=studyBack(tr('set.flashcards'))+'<h1>'+trh('set.title')+'</h1><div class="list ref-list">'+
+   studyRow(tr('set.verbs'),state.settings.deckMode==='normal'?tr('set.verbsHint'):tr('set.verbsReturn'),state.settings.deckMode==='normal'?"chooseStudySet('verbs')":"resumeNormal()")+
+   (['saved','family'].includes(state.settings.deckMode)?studyRow(studySetLabel('verbs'),tr('set.continue'),"chooseStudySet('verbs')"):'')+
    verbQuickOptions()+
-   studyRow('Grammar','Connectors, word formation and usage',"openStudyView('grammar')")+
+   studyRow(tr('set.grammar'),tr('set.grammarHint'),"openStudyView('grammar')")+
    grammarQuickOptions()+
-   studyRow('My Decks',activeDecks?activeDecks+(activeDecks===1?' deck':' decks'):state.study.decks.length?'No active decks':'Create your first deck',"openStudyView('custom')")+
+   studyRow(tr('set.custom'),activeDecks?tr('set.decks',{n:activeDecks}):state.study.decks.length?tr('set.noActive'):tr('set.firstDeck'),"openStudyView('custom')")+
    customQuickOptions()+'</div><section class="panel">'+launchSelect()+'</section>';
  }else if(studyView==='grammar'){
-  main.innerHTML=studyBack()+'<h1>Grammar practice</h1><div class="list ref-list">'+GRAMMAR_GROUPS.map(g=>{
+  main.innerHTML=studyBack()+'<h1>'+trh('grammar.title')+'</h1><div class="list ref-list">'+GRAMMAR_GROUPS.map(g=>{
    let id='grammar:'+g.id,cards=setCards(id);
-   return '<div class="grammar-set-row">'+studyRow(g.name,cards.length+' selected cards',"chooseStudySet('"+id+"')")+'<button class="small grammar-config" aria-label="Choose topics for '+H(g.name)+'" onclick="openGrammarConfig(\''+id+'\')">Topics</button></div>';
+   return '<div class="grammar-set-row">'+studyRow(g.name,tr('grammar.selected',{n:cards.length}),"chooseStudySet('"+id+"')")+'<button class="small grammar-config" aria-label="'+trh('grammar.topicsFor',{name:g.name})+'" onclick="openGrammarConfig(\''+id+'\')">'+trh('grammar.topics')+'</button></div>';
   }).join('')+'</div>';
  }else if(studyView==='topics')renderGrammarTopics();
  else if(studyView==='custom')renderCustomDirectory();
@@ -160,20 +172,25 @@ function openGrammarConfig(id){if(!Object.hasOwn(GRAMMAR_BY_ID,id))return;gramma
 function grammarTopics(id){let seen=new Set();return allSetCards(id).filter(c=>!seen.has(c.topicId)&&seen.add(c.topicId))}
 function renderGrammarTopics(){
  let id=grammarConfig,selectedIds=new Set(setCards(id).map(c=>c.topicId));
- main.innerHTML=studyBack('Grammar')+'<h1>'+H(setName(id))+'</h1><p class="muted">Choose topics to include in this practice set.</p><div class="row"><button class="linkbutton" onclick="setAllTopics(true)">All</button><button class="linkbutton" onclick="setAllTopics(false)">None</button></div>'+
- GRAMMAR_BY_ID[id].sections.map(section=>'<details class="panel" open><summary>'+H(refById[section][1])+'</summary>'+grammarTopics(id).filter(c=>c.section===section).map(c=>'<label class="checkrow"><input type="checkbox" '+(selectedIds.has(c.topicId)?'checked':'')+' onchange="toggleGrammarTopic(\''+c.topicId+'\',this.checked)"><span>'+H(c.topic)+'</span></label>').join('')+'</details>').join('')+'<button class="primary" onclick="chooseStudySet(\''+id+'\')">Start practice</button>';
+ main.innerHTML=studyBack(tr('set.grammar'))+'<h1>'+H(setName(id))+'</h1><p class="muted">'+trh('grammar.choose')+'</p><div class="row"><button class="linkbutton" onclick="setAllTopics(true)">'+trh('common.all')+'</button><button class="linkbutton" onclick="setAllTopics(false)">'+trh('common.none')+'</button></div>'+
+ GRAMMAR_BY_ID[id].sections.map(section=>'<details class="panel" open><summary>'+H(refById[section][1])+'</summary>'+grammarTopics(id).filter(c=>c.section===section).map(c=>'<label class="checkrow"><input type="checkbox" '+(selectedIds.has(c.topicId)?'checked':'')+' onchange="toggleGrammarTopic(\''+c.topicId+'\',this.checked)"><span>'+H(c.topic)+'</span></label>').join('')+'</details>').join('')+'<button class="primary" onclick="chooseStudySet(\''+id+'\')">'+trh('grammar.start')+'</button>';
 }
-function setAllTopics(on){state.study.topics[grammarConfig]=on?grammarTopics(grammarConfig).map(c=>c.topicId):[];save();genericCard=null;renderGrammarTopics()}
-function toggleGrammarTopic(topic,on){let id=grammarConfig,ids=new Set(setCards(id).map(c=>c.topicId));if(on)ids.add(topic);else ids.delete(topic);state.study.topics[id]=[...ids];genericCard=null;save()}
+// Keep choices made in other card languages, unless word patterns are now switched off altogether.
+function saveTopics(id,chosen){
+ const shown=new Set(grammarTopics(id).map(c=>c.topicId)),pattern=t=>t.startsWith('patterns:'),anyPattern=chosen.some(pattern);
+ state.study.topics[id]=[...chosen,...(state.study.topics[id]||[]).filter(t=>!shown.has(t)&&(anyPattern||!pattern(t)))];
+}
+function setAllTopics(on){saveTopics(grammarConfig,on?grammarTopics(grammarConfig).map(c=>c.topicId):[]);save();genericCard=null;renderGrammarTopics()}
+function toggleGrammarTopic(topic,on){let id=grammarConfig,ids=new Set(setCards(id).map(c=>c.topicId));if(on)ids.add(topic);else ids.delete(topic);saveTopics(id,[...ids]);genericCard=null;save()}
 function genericGoalHTML(){
  let today=track(activeSet).days[localDay()]||[0,0],n=today[0]+today[1],goal=state.settings.goal,done=n>=goal;
- return '<section class="goalpanel '+(done?'complete':'')+'" aria-label="Daily review goal">'+goalBarHTML(n,goal,'Cards reviewed in this set today')+'<div class="row"><b>Daily goal · this set</b><span class="goalcount">'+n+' <span>/ '+goal+'</span></span></div>'+studySelectorHTML()+'</section>';
+ return '<section class="goalpanel '+(done?'complete':'')+'" aria-label="'+trh('goal.label')+'">'+goalBarHTML(n,goal,tr('goal.reviewedSet'))+'<div class="row"><b>'+trh('goal.thisSet')+'</b><span class="goalcount">'+n+' <span>/ '+goal+'</span></span></div>'+studySelectorHTML()+'</section>';
 }
 function reversibleSet(id){return !!getCustom(id)||!!GRAMMAR_BY_ID[id]&&GRAMMAR_BY_ID[id].sections.every(x=>['connectors','patterns','affixes'].includes(x))}
 function reversedSet(id){return reversibleSet(id)&&state.study.directions[id]===true}
 function genericSides(c,id=activeSet){
  if(!reversedSet(id))return {front:c.front,back:c.back,hint:c.hint,note:c.note};
- return {front:c.back,back:c.front,hint:c.section==='connectors'?'Recall an English equivalent · '+c.topic:c.section?c.hint:'',note:c.note};
+ return {front:c.back,back:c.front,hint:c.section==='connectors'?tr('card.recall.'+cardLang,{topic:c.topic}):c.section?c.hint:'',note:c.note};
 }
 function switchDirection(){
  if(!reversibleSet(activeSet)||page!=='study'||studyView!=='card')return;
@@ -184,15 +201,15 @@ function switchDirection(){
 }
 function directionHTML(){
  if(!reversibleSet(activeSet))return '';
- const rev=reversedSet(activeSet),builtIn=!!GRAMMAR_BY_ID[activeSet],label=builtIn?(rev?'ES → EN':'EN → ES'):(rev?'Back → Front':'Front → Back');
- return '<button class="focus-direction" onclick="switchDirection()" aria-label="Switch study direction; current order '+H(label)+'" title="Switch study direction"><span aria-hidden="true">⇄</span> '+H(label)+'</button>';
+ const rev=reversedSet(activeSet),builtIn=!!GRAMMAR_BY_ID[activeSet],label=builtIn?(rev?'ES → '+cardLang.toUpperCase():cardLang.toUpperCase()+' → ES'):(rev?tr('direction.backFront'):tr('direction.frontBack'));
+ return '<button class="focus-direction" onclick="switchDirection()" aria-label="'+trh('direction.current',{order:label})+'" title="'+trh('direction.switch')+'"><span aria-hidden="true">⇄</span> '+H(label)+'</button>';
 }
 function renderGenericStudy(){
  if(genericSet!==activeSet||!genericCard||!setCards(activeSet).some(c=>c.id===genericCard.id))nextGeneric();
  main.dataset.hasCard=String(!!genericCard);let c=genericCard;
- if(!c){main.innerHTML=genericGoalHTML()+'<section class="panel"><h2>No cards selected</h2><p class="muted">Choose topics or a different practice set.</p><button class="small" onclick="openStudyView(\'hub\')">Choose study set</button></section>';return}
- const sides=genericSides(c);let ref=c.section?'<button class="focus-reference" aria-label="Open grammar reference" title="Open grammar reference" onclick="openReference(\''+c.section+'\','+c.topicIndex+')"> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg></button>':'';
- main.innerHTML=genericGoalHTML()+'<div class="focus-shell"><button class="focus-card generic-card'+(reversibleSet(activeSet)?' reversible-card':'')+'" id="flashcard" aria-expanded="'+genericRevealed+'" onclick="flipGeneric()"><div class="focus-prompt"><div class="generic-front">'+H(sides.front)+'</div>'+(sides.hint?'<div class="generic-hint">'+H(sides.hint)+'</div>':'')+'</div><div class="focus-answer"><div class="generic-answer">'+(genericRevealed?'<span class="solution-word">'+H(sides.back)+'</span>':'<span class="focus-blank" aria-hidden="true"></span><span class="focus-hint">Tap to show answer</span>')+(genericRevealed&&c.note?'<span class="generic-note">'+H(c.note)+'</span>':'')+'</div></div></button>'+directionHTML()+ref+'</div><div class="focus-controls">'+(genericRevealed?'<div class="focus-ratings"><button class="rate miss" onclick="rateGeneric(false)">✕ Didn’t know</button><button class="rate know" onclick="rateGeneric(true)">✓ Knew it</button></div>':'')+'</div>'+(storageOK?'':'<p class="muted" role="status">Local storage unavailable; progress may not persist.</p>')+undoHTML();
+ if(!c){main.innerHTML=genericGoalHTML()+'<section class="panel"><h2>'+trh('empty.cards')+'</h2><p class="muted">'+trh('empty.cardsHint')+'</p><button class="small" onclick="openStudyView(\'hub\')">'+trh('empty.choose')+'</button></section>';return}
+ const sides=genericSides(c);let ref=c.section?'<button class="focus-reference" aria-label="'+trh('card.openGrammar')+'" title="'+trh('card.openGrammar')+'" onclick="openReference(\''+c.section+'\','+c.topicIndex+')"> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg></button>':'';
+ main.innerHTML=genericGoalHTML()+'<div class="focus-shell"><button class="focus-card generic-card'+(reversibleSet(activeSet)?' reversible-card':'')+'" id="flashcard" aria-expanded="'+genericRevealed+'" onclick="flipGeneric()"><div class="focus-prompt"><div class="generic-front">'+H(sides.front)+'</div>'+(sides.hint?'<div class="generic-hint">'+H(sides.hint)+'</div>':'')+'</div><div class="focus-answer"><div class="generic-answer">'+(genericRevealed?'<span class="solution-word">'+H(sides.back)+'</span>':'<span class="focus-blank" aria-hidden="true"></span><span class="focus-hint">'+trh('card.tap')+'</span>')+(genericRevealed&&c.note?'<span class="generic-note">'+H(c.note)+'</span>':'')+'</div></div></button>'+directionHTML()+ref+'</div><div class="focus-controls">'+(genericRevealed?'<div class="focus-ratings"><button class="rate miss" onclick="rateGeneric(false)">✕ '+trh('card.missed')+'</button><button class="rate know" onclick="rateGeneric(true)">✓ '+trh('card.known')+'</button></div>':'')+'</div>'+(storageOK?'':'<p class="muted" role="status">'+trh('error.storage')+'</p>')+undoHTML();
 }
 function flipGeneric(){if(!genericCard)return;genericRevealed=!genericRevealed;renderGenericStudy();document.getElementById('flashcard')?.focus({preventScroll:true})}
 function rateGeneric(ok){
@@ -212,7 +229,7 @@ function undoGeneric(u){
  genericCard=u.card;genericRecent=u.recent;genericRevealed=true;save();renderGenericStudy()
 }
 function renderCustomDirectory(){
- main.innerHTML=studyBack()+'<div class="row"><h1>My Decks</h1><button class="small primary" onclick="openStudyView(\'import\')">+ Import CSV</button></div><input class="search" type="search" placeholder="Search decks…" aria-label="Search decks" value="'+H(customQuery)+'" oninput="customQuery=this.value;customVisible=30;customRows()"><div class="row"><label><input type="checkbox" '+(showArchived?'checked':'')+' onchange="showArchived=this.checked;customVisible=30;customRows()"> Archived decks</label><select aria-label="Sort decks" onchange="customSort=this.value;customRows()"><option value="recent" '+(customSort==='recent'?'selected':'')+'>Recently studied</option><option value="alpha" '+(customSort==='alpha'?'selected':'')+'>A–Z</option></select></div><div id="customRows"></div>';
+ main.innerHTML=studyBack()+'<div class="row"><h1>'+trh('set.custom')+'</h1><button class="small primary" onclick="openStudyView(\'import\')">'+trh('deck.import')+'</button></div><input class="search" type="search" placeholder="'+trh('deck.searchHint')+'" aria-label="'+trh('deck.search')+'" value="'+H(customQuery)+'" oninput="customQuery=this.value;customVisible=30;customRows()"><div class="row"><label><input type="checkbox" '+(showArchived?'checked':'')+' onchange="showArchived=this.checked;customVisible=30;customRows()"> '+trh('deck.archived')+'</label><select aria-label="'+trh('deck.sort')+'" onchange="customSort=this.value;customRows()"><option value="recent" '+(customSort==='recent'?'selected':'')+'>'+trh('deck.recent')+'</option><option value="alpha" '+(customSort==='alpha'?'selected':'')+'>A–Z</option></select></div><div id="customRows"></div>';
  customRows();
 }
 function customRows(){
@@ -220,16 +237,16 @@ function customRows(){
  decks.sort((a,b)=>customSort==='alpha'?a.name.localeCompare(b.name):track(b.id).last-track(a.id).last||b.created-a.created);
  document.getElementById('customRows').innerHTML=decks.slice(0,customVisible).map(d=>{
   let studied=Object.values(track(d.id).cards).filter(h=>h.known+h.missed>0).length;
-  return '<section class="panel custom-deck"><div class="row"><div><h2>'+H(d.name)+'</h2><span class="muted">'+d.cards.length+' cards · '+studied+' studied</span></div>'+(d.archived?'':'<button class="small primary" onclick="chooseStudySet(\''+d.id+'\')">Study</button>')+'</div><details><summary>Manage deck</summary><div class="deck-actions">'+(d.archived?'<button class="small" onclick="archiveDeck(\''+d.id+'\',false)">Restore</button>':'<button class="small" onclick="setPrimary(\''+d.id+'\')">'+(state.study.primary===d.id?'Default set':'Open on launch')+'</button><button class="small" onclick="archiveDeck(\''+d.id+'\',true)">Archive</button>')+'<button class="small" onclick="renameDeck(\''+d.id+'\')">Rename</button><button class="small" onclick="openDeckExport(\''+d.id+'\')">Export CSV</button><button class="small danger" onclick="deleteDeck(\''+d.id+'\')">Delete</button></div><div class="deck-export" id="export-'+d.id+'" hidden></div></details></section>';
- }).join('')+(decks.length>customVisible?'<button class="small" onclick="customVisible+=30;customRows()">Show more decks</button>':'')+(!decks.length?'<p class="muted">'+(showArchived?'No archived decks match your search.':'No decks match your search. Import a CSV to get started.')+'</p>':'');
+  return '<section class="panel custom-deck"><div class="row"><div><h2>'+H(d.name)+'</h2><span class="muted">'+trh('deck.summary',{n:d.cards.length,studied})+'</span></div>'+(d.archived?'':'<button class="small primary" onclick="chooseStudySet(\''+d.id+'\')">'+trh('deck.study')+'</button>')+'</div><details><summary>'+trh('deck.manage')+'</summary><div class="deck-actions">'+(d.archived?'<button class="small" onclick="archiveDeck(\''+d.id+'\',false)">'+trh('deck.restore')+'</button>':'<button class="small" onclick="setPrimary(\''+d.id+'\')">'+(state.study.primary===d.id?tr('deck.default'):tr('set.launch'))+'</button><button class="small" onclick="archiveDeck(\''+d.id+'\',true)">'+trh('deck.archive')+'</button>')+'<button class="small" onclick="renameDeck(\''+d.id+'\')">'+trh('deck.rename')+'</button><button class="small" onclick="openDeckExport(\''+d.id+'\')">'+trh('deck.export')+'</button><button class="small danger" onclick="deleteDeck(\''+d.id+'\')">'+trh('deck.delete')+'</button></div><div class="deck-export" id="export-'+d.id+'" hidden></div></details></section>';
+ }).join('')+(decks.length>customVisible?'<button class="small" onclick="customVisible+=30;customRows()">'+trh('deck.more')+'</button>':'')+(!decks.length?'<p class="muted">'+(showArchived?tr('deck.noArchived'):tr('deck.noMatch'))+'</p>':'');
 }
 function updateCustom(mutator){
  let before=state.study;state.study=JSON.parse(JSON.stringify(before));mutator(state.study);
  if(!setExists(state.study.primary))state.study.primary='verbs';
- if(!save()){state.study=before;alert('Could not save. Storage is full or unavailable; your previous decks were kept.');return false}
+ if(!save()){state.study=before;alert(tr('error.save'));return false}
  if(!setExists(activeSet)){activeSet='verbs';genericCard=null;genericSet=null}
  return true;
 }
 function archiveDeck(id,on){if(!getCustom(id))return;if(updateCustom(data=>{getCustom(id,data).archived=on}))renderCustomDirectory()}
-function renameDeck(id){let d=getCustom(id);if(!d)return;let name=prompt('Deck name',d.name);if(name===null)return;name=name.trim();if(!name||name.length>100){alert('Enter a deck name of 1–100 characters.');return}if(updateCustom(data=>{getCustom(id,data).name=name}))renderCustomDirectory()}
-function deleteDeck(id){let d=getCustom(id);if(!d||!confirm('Delete "'+d.name+'" and its review history? This cannot be undone without a backup.'))return;if(updateCustom(data=>{data.decks=data.decks.filter(d=>d.id!==id);delete data.progress[id];delete data.directions[id]}))renderCustomDirectory()}
+function renameDeck(id){let d=getCustom(id);if(!d)return;let name=prompt(tr('deck.name'),d.name);if(name===null)return;name=name.trim();if(!name||name.length>100){alert(tr('error.deckName'));return}if(updateCustom(data=>{getCustom(id,data).name=name}))renderCustomDirectory()}
+function deleteDeck(id){let d=getCustom(id);if(!d||!confirm(tr('confirm.deleteDeck',{name:d.name})))return;if(updateCustom(data=>{data.decks=data.decks.filter(d=>d.id!==id);delete data.progress[id];delete data.directions[id]}))renderCustomDirectory()}
