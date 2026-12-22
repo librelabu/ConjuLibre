@@ -528,3 +528,9 @@ body[data-page="study"] .focus-english.focus-english-only{font-family:Nunito,sys
 :root[data-density=comfortable] body[data-page="study"] main[data-has-card="true"]{
   --goal-row-height:26px;
 }
+/* Language choices in Settings. */
+#languageSettings .launch-choice{color:var(--ink);font-weight:600;margin:14px 0 0}
+#languageSettings .launch-choice select{min-height:44px}
+#languageSettings .muted{margin:4px 0 0}
+#languageSettings>.muted:last-child{margin-top:14px}
+@media(max-width:350px){#languageSettings .launch-choice{display:block}#languageSettings .launch-choice select{display:block;width:100%;max-width:100%;margin-top:4px}}

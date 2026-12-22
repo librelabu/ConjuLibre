@@ -2,6 +2,9 @@
 
 ## Unreleased
 - Store permanent IDs for built-in grammar topics and cards, identical to the existing ones, so text can be corrected or translated without losing study progress.
+- Move interface text into a message catalogue and prepare separate app and card languages, following the device for new users. The choices appear in Settings, with a note at the end of the tour, once a second language is available.
+- Ignore accents from other languages in search, while keeping ñ distinct from n.
+- Format numbers and dates in the app language.
 
 ## 1.1.2
 - Organize the web source into separate local scripts, styles, data, English learning resources and assets; preserve study data, offline behavior and a generated single-file HTML option.

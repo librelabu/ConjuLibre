@@ -146,6 +146,7 @@ const REFERENCE_DATA=[
 ];
 
 const REGULAR_RULES={
+ default:'Remove -ar, -er or -ir and add the ending.',
  fut:'Keep the full infinitive and add the ending.',
  cond:'Keep the full infinitive and add the ending.',
  subra:'For these regular verbs, remove -ar, -er or -ir and add the ending. The nosotros ending has a written accent.',
@@ -154,6 +155,12 @@ const REGULAR_RULES={
  cmd:'Remove -ar, -er or -ir and add the ending. There is no yo command.',
  neg:'Use no before the present subjunctive. Remove -ar, -er or -ir and add the ending. There is no yo command.'
 };
+
+// Non-tense topics: [title, rule, examples, note, Spanish name].
+const REGULAR_EXTRA=[
+ ['Gerunds and participles','Regular -ar verbs form gerunds with -ando and participles with -ado. Regular -er and -ir verbs use -iendo and -ido.',[['hablando / comiendo / viviendo','speaking / eating / living'],['hablado / comido / vivido','spoken / eaten / lived']],'Participles after haber do not change with gender or number. Some verbs have irregular non-finite forms.','Gerundio y participio'],
+ ['Compound and progressive forms','Conjugate haber + the past participle for perfect tenses, or estar + the gerund for actions in progress.',[['He hablado.','I have spoken.'],['Estoy comiendo.','I am eating.']],'See haber and estar in the verb library for their conjugations. These compound forms are not part of the flashcard set.','Tiempos compuestos y progresivos']
+];
 
 const GRAMMAR_GROUPS=[
  {id:'connectors',name:'Connectors & expressions',sections:['connectors']},
