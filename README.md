@@ -18,6 +18,8 @@
 
 ConjuLibre helps you learn the Spanish spoken in Spain, *vosotros* included. Reveal a card, say whether you knew it, and the app brings back what you find difficult more often. There are no ads, accounts or tracking, and everything works without a connection.
 
+> **Developed with AI.** This app was built with the help of AI tools, which wrote much of the code, documentation and translations. A human maintainer directs the project and approves every change and release. The app itself contains no AI and sends nothing to an AI service.
+
 ## What you can do
 
 **Practise conjugation**
@@ -48,8 +50,8 @@ You can set the language of the app and the language of your cards separately in
 | Language | Status |
 |---|---|
 | English | Complete |
-| German | Beta, needs review |
-| French | Beta, needs review |
+| German | Beta, translated with AI, needs review |
+| French | Beta, translated with AI, needs review |
 
 Do you speak German or French? [Corrections are very welcome](https://github.com/librelabu/ConjuLibre/issues). To add another language, see the [localization guide](docs/LOCALIZATION.md).
 
