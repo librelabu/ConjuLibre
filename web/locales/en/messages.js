@@ -215,6 +215,10 @@ LOCALES.en={
   "nav.label":"Main navigation",
   "nav.study":"Practice",
 
+  "short.settings":"Settings",
+  "short.regular":"Regular",
+  "short.irregular":"Irregular",
+
   "mastery.title":"Verb mastery",
   "mastery.label":"{n} of {total} verbs studied",
   "mastery.studied":"{n} / {total} verbs studied",

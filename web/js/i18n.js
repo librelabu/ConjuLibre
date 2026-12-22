@@ -24,6 +24,8 @@ function tr(key,vars){return message(key,vars).replace(/\{(\w+)\}/g,(_,name)=>me
 function trh(key,vars,html={}){
  return H(message(key,vars)).replace(/\{(\/?)(\w+)\}/g,(_,close,name)=>close?'</'+/^<(\w+)/.exec(html[name])[1]+'>':Object.hasOwn(html,name)?html[name]:H(messageValue(name,vars)));
 }
+// Abbreviated button text keeps the full word for screen readers.
+function fullLabel(shown,full){return full&&full!==shown?` aria-label="${H(full)}"`:''}
 function validLanguage(id){return id==='system'||Object.hasOwn(LOCALES,id)}
 function systemLanguage(){
  const wanted=navigator.languages?.length?navigator.languages:[navigator.language||'en'];
@@ -73,7 +75,7 @@ function applyLanguages(){
  sendNativeMessages();
  document.documentElement.lang=app;document.title=tr('app.title');
  document.querySelector('.nav')?.setAttribute('aria-label',tr('nav.label'));
- document.querySelectorAll('.nav button').forEach(b=>{if(b.lastChild)b.lastChild.textContent=tr('nav.'+b.dataset.page)});
+ document.querySelectorAll('.nav button').forEach(b=>{const full=tr('nav.'+b.dataset.page);if(b.lastChild)b.lastChild.textContent=b.dataset.page==='settings'?tr('short.settings'):full;b.setAttribute('aria-label',full)});
 }
 // The Android wrapper shows a few messages itself; it falls back to English without these.
 function sendNativeMessages(){

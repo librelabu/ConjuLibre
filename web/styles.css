@@ -534,6 +534,4 @@ body[data-page="study"] .focus-english.focus-english-only{font-family:Nunito,sys
 #languageSettings .muted{margin:4px 0 0}
 #languageSettings>.muted:last-child{margin-top:14px}
 @media(max-width:350px){#languageSettings .launch-choice{display:block}#languageSettings .launch-choice select{display:block;width:100%;max-width:100%;margin-top:4px}}
-@media(max-width:350px){:root:lang(de) .nav button{letter-spacing:-.35px;padding-left:0;padding-right:0}}
-:root[data-density=comfortable]:lang(de) .nav button{letter-spacing:-.35px}
 @media(max-width:350px){.study-history-tabs .opt,.verb-filters .opt{padding-left:3px;padding-right:3px}:root:lang(de) .study-history-tabs .opt{font-size:12px}.history-weak-pairs,.backuptext+.row{flex-wrap:wrap}}

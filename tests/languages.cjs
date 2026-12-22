@@ -118,6 +118,8 @@ for(const id of base.read('LANGUAGES').filter(id=>id!=='en')){
  for(const [key,t] of topics){assert.equal(l.topics[key][3].length,t[2].length,id+': examples in '+key);assert(l.topics[key][1]&&(!t[3]||l.topics[key][2]),id+': '+key)}
  for(const t of l.patterns)for(const own of [t[4],...t[2].map(e=>e[2])]){assert.match(own,new RegExp('^'+id+'-[0-9-]+$'));assert(!usedIds.has(own),'Reused ID '+own);usedIds.add(own)}
 }
+const german=boot({scripts,read,languages:['de']});german.run("finishTour();page='verbs';render()");
+assert.equal(german.labels[4].lastChild.textContent,'Einstell.');assert(german.node('main').innerHTML.includes('aria-label="Unregelmäßig"'));
 const native=boot({scripts,read,languages:['de-AT'],android:true});
 assert.deepEqual(langs(native),['de','de']);assert.equal(native.run("verbMeaning('ser')"),'sein (Wesen/Identität)');assert.equal(JSON.parse(native.run("window.sent")).copied,'CSV kopiert');
 console.log('PASS: no untranslated text on any screen, independent app/card languages, device defaults, tour language note, progress kept across switches, English fallback, accent-insensitive search and complete message catalogue.');
