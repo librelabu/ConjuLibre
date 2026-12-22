@@ -93,12 +93,7 @@ function updateThemes(change){
  change(s);if(save())return true;
  Object.assign(s,before);alert(tr('error.preference'));return false;
 }
-// Redraw Settings with the theme section open and the behaviour section as it was.
-function showThemes(){
- const behavior=!!document.getElementById('behaviorSettings')?.open;
- applyAppearance();renderSettings();
- for(const [id,open] of [['appearanceSettings',true],['themeSettings',true],['behaviorSettings',behavior]]){const section=document.getElementById(id);if(section)section.open=open}
-}
+function showThemes(){applyAppearance();renderSettings();const panel=document.getElementById('appearanceSettings');if(panel)panel.open=true}
 function askThemeName(current){
  const name=prompt(tr('custom.name'),current);if(name===null)return null;
  return themeName(name)||themeName(current);

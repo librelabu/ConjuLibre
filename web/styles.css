@@ -580,8 +580,6 @@ body[data-page="study"] .focus-english.focus-english-only{font-family:Nunito,sys
 .theme-remove span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:var(--paper);font-size:19px;line-height:1;border:2px solid var(--paper)}
 details.custom-theme>summary{padding:11px 0;cursor:pointer;font-weight:700;overflow-wrap:anywhere}
 /* Subsections inside a settings panel. */
-.settings-section{border-top:1px solid var(--line)}
-.settings-section:first-child{border-top:0}
-.settings-section>summary{padding:13px 0;cursor:pointer;font-weight:700}
+.settings-section+.settings-section{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.settings-section h2{margin-top:0}
 .settings-section h3{margin-top:16px}
-.appearance-content{padding-top:8px}
