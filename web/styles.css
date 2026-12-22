@@ -582,4 +582,4 @@ details.custom-theme>summary{padding:11px 0;cursor:pointer;font-weight:700;overf
 /* Subsections inside a settings panel. */
 .settings-section+.settings-section{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
 .settings-section h2{margin-top:0}
-.settings-section h3{margin-top:16px}
+.settings-section h3{margin-top:16px;font-size:.95em}
