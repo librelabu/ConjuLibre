@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0
 - Add Italian (beta): interface, verb meanings, grammar cards, explanations and Italian-to-Spanish word patterns, including false friends.
 - Add a last studied set shortcut to Grammar, matching My Decks.
 
