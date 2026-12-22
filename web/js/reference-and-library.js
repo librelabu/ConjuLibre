@@ -19,7 +19,9 @@ function referenceRows(){
  let q=refSearchNorm(refQuery),tokens=q.split(/ +/).filter(Boolean);
  if(!tokens.length){target.innerHTML=REFERENCE_DATA.map(c=>refRow(c[1],c[2],c[0])).join('');return}
  let matches=[];REFERENCE_DATA.forEach(c=>c[3].forEach((t,i)=>{
-   let title=refSearchNorm(t[0]),body=refSearchNorm(c[1]+' '+c[2]+' '+t.flat(3).join(' '));if(!tokens.every(x=>body.includes(x)))return;
+   // Search displayed text only, never internal IDs.
+   let words=c[0]==='regular'?t.flat(3):[t[0],t[1],...t[2].flatMap(ex=>ex.slice(0,2)),t[3]];
+   let title=refSearchNorm(t[0]),body=refSearchNorm(c[1]+' '+c[2]+' '+words.join(' '));if(!tokens.every(x=>body.includes(x)))return;
    let score=title===q?100: title.includes(q)?50:tokens.every(x=>title.includes(x))?25:0;
    matches.push({c,t,i,score});
  }));
