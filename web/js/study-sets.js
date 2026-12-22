@@ -8,7 +8,7 @@ function grammarCards(group){
   const examples=t[2].map(ex=>ex[0]+' — '+ex[1]).join('\n');
   if(['connectors','patterns','affixes'].includes(section))return t[2].map(ex=>({
    id:topicId+':'+ex[2],topicId,topic:t[0],section,topicIndex:topic,
-   front:ex[1],back:ex[0],hint:section==='connectors'?tr('card.recallSpanish',{topic:t[0]}):t[0],note:t[1]+(t[3]?'\n'+t[3]:'')
+   front:ex[1],back:ex[0],hint:'',note:t[1]+(t[3]?'\n'+t[3]:'')
   }));
   const fill=USAGE_CLOZE[topicId];
   return [{id:topicId+':rule',topicId,topic:t[0],section,topicIndex:topic,front:fill?fill[0]:t[0],back:fill?fill[2]:t[1],hint:fill?fill[1]:tr('card.recallRule'),note:fill?t[1]+(t[3]?'\n'+t[3]:''):examples+(t[3]?'\n'+t[3]:'')}];
@@ -142,23 +142,31 @@ function grammarQuickOptions(){
  const enough=Object.keys(GRAMMAR_BY_ID).some(id=>setCards(id).length&&genericDeckStats(id).recent>=10);
  return `<div class="practice-shortcuts single-shortcut"><button class="study-quick small" onclick="practiceWeakestGrammar()" ${id?'':'disabled'}>${trh('quick.weakestSet')}<small>${id?H(setName(id)):enough?tr('quick.noWeakSets'):tr('quick.needReviews')}</small></button></div>`;
 }
-function customQuickOptions(){
- if(!state.study.decks.some(d=>!d.archived))return '';
- const id=lastStudiedDeck();
- return `<div class="practice-shortcuts single-shortcut"><button class="study-quick small" onclick="practiceLastStudiedDeck()" ${id?'':'disabled'}>${trh('quick.lastDeck')}<small>${id?H(setName(id)):tr('quick.noDecks')}</small></button></div>`;
+function weakestDeck(){
+ return weakestGenericSets(state.study.decks.filter(d=>!d.archived).map(d=>genericDeckStats(d.id)))[0]?.id||'';
 }
+function practiceWeakestDeck(){
+ const id=weakestDeck();if(id)chooseStudySet(id);
+}
+function customQuickOptions(){
+ const active=state.study.decks.filter(d=>!d.archived);if(!active.length)return '';
+ const last=lastStudiedDeck(),weak=weakestDeck(),enough=active.some(d=>genericDeckStats(d.id).recent>=10);
+ return `<div class="practice-shortcuts"><button class="study-quick small" onclick="practiceLastStudiedDeck()" ${last?'':'disabled'}>${trh('quick.lastDeck')}<small>${last?H(setName(last)):trh('quick.noDecks')}</small></button><button class="study-quick small" onclick="practiceWeakestDeck()" ${weak?'':'disabled'}>${trh('quick.weakestDeck')}<small>${weak?H(setName(weak)):trh(enough?'quick.noWeakDecks':'quick.needReviews')}</small></button></div>`;
+}
+// One card per category, with its shortcuts nested inside.
+function studyGroup(html){return '<section class="study-group">'+html+'</section>'}
 function renderStudyDirectory(){
  main.dataset.hasCard='false';
  if(studyView==='hub'){
   const activeDecks=state.study.decks.filter(d=>!d.archived).length;
-  main.innerHTML=studyBack(tr('set.flashcards'))+'<h1>'+trh('set.title')+'</h1><div class="list ref-list">'+
+  main.innerHTML=studyBack(tr('set.flashcards'))+'<h1>'+trh('set.title')+'</h1>'+studyGroup(
    studyRow(tr('set.verbs'),state.settings.deckMode==='normal'?tr('set.verbsHint'):tr('set.verbsReturn'),state.settings.deckMode==='normal'?"chooseStudySet('verbs')":"resumeNormal()")+
    (['saved','family'].includes(state.settings.deckMode)?studyRow(studySetLabel('verbs'),tr('set.continue'),"chooseStudySet('verbs')"):'')+
-   verbQuickOptions()+
+   verbQuickOptions())+studyGroup(
    studyRow(tr('set.grammar'),tr('set.grammarHint'),"openStudyView('grammar')")+
-   grammarQuickOptions()+
+   grammarQuickOptions())+studyGroup(
    studyRow(tr('set.custom'),activeDecks?tr('set.decks',{n:activeDecks}):state.study.decks.length?tr('set.noActive'):tr('set.firstDeck'),"openStudyView('custom')")+
-   customQuickOptions()+'</div><section class="panel">'+launchSelect()+'</section>';
+   customQuickOptions())+'<section class="panel">'+launchSelect()+'</section>';
  }else if(studyView==='grammar'){
   main.innerHTML=studyBack()+'<h1>'+trh('grammar.title')+'</h1><div class="list ref-list">'+GRAMMAR_GROUPS.map(g=>{
    let id='grammar:'+g.id,cards=setCards(id);
@@ -190,7 +198,7 @@ function reversibleSet(id){return !!getCustom(id)||!!GRAMMAR_BY_ID[id]&&GRAMMAR_
 function reversedSet(id){return reversibleSet(id)&&state.study.directions[id]===true}
 function genericSides(c,id=activeSet){
  if(!reversedSet(id))return {front:c.front,back:c.back,hint:c.hint,note:c.note};
- return {front:c.back,back:c.front,hint:c.section==='connectors'?tr('card.recall.'+cardLang,{topic:c.topic}):c.section?c.hint:'',note:c.note};
+ return {front:c.back,back:c.front,hint:'',note:c.note};
 }
 function switchDirection(){
  if(!reversibleSet(activeSet)||page!=='study'||studyView!=='card')return;
@@ -208,8 +216,21 @@ function renderGenericStudy(){
  if(genericSet!==activeSet||!genericCard||!setCards(activeSet).some(c=>c.id===genericCard.id))nextGeneric();
  main.dataset.hasCard=String(!!genericCard);let c=genericCard;
  if(!c){main.innerHTML=genericGoalHTML()+'<section class="panel"><h2>'+trh('empty.cards')+'</h2><p class="muted">'+trh('empty.cardsHint')+'</p><button class="small" onclick="openStudyView(\'hub\')">'+trh('empty.choose')+'</button></section>';return}
- const sides=genericSides(c);let ref=c.section?'<button class="focus-reference" aria-label="'+trh('card.openGrammar')+'" title="'+trh('card.openGrammar')+'" onclick="openReference(\''+c.section+'\','+c.topicIndex+')"> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg></button>':'';
- main.innerHTML=genericGoalHTML()+'<div class="focus-shell"><button class="focus-card generic-card'+(reversibleSet(activeSet)?' reversible-card':'')+'" id="flashcard" aria-expanded="'+genericRevealed+'" onclick="flipGeneric()"><div class="focus-prompt"><div class="generic-front">'+H(sides.front)+'</div>'+(sides.hint?'<div class="generic-hint">'+H(sides.hint)+'</div>':'')+'</div><div class="focus-answer"><div class="generic-answer">'+(genericRevealed?'<span class="solution-word">'+H(sides.back)+'</span>':'<span class="focus-blank" aria-hidden="true"></span><span class="focus-hint">'+trh('card.tap')+'</span>')+(genericRevealed&&c.note?'<span class="generic-note">'+H(c.note)+'</span>':'')+'</div></div></button>'+directionHTML()+ref+'</div><div class="focus-controls">'+(genericRevealed?'<div class="focus-ratings"><button class="rate miss" onclick="rateGeneric(false)">✕ '+trh('card.missed')+'</button><button class="rate know" onclick="rateGeneric(true)">✓ '+trh('card.known')+'</button></div>':'')+'</div>'+(storageOK?'':'<p class="muted" role="status">'+trh('error.storage')+'</p>')+undoHTML();
+ const sides=genericSides(c),reversed=reversedSet(activeSet),builtIn=!!c.section,spanishFront=builtIn&&reversed;
+ const gap=builtIn&&c.hint.includes('___');
+ const frontLang=builtIn?` lang="${spanishFront?'es':cardLang}"`:'',backLang=builtIn?` lang="${spanishFront?cardLang:'es'}"`:'';
+ const ref=builtIn?`<button class="focus-reference" aria-label="${trh('card.openGrammar')}" title="${trh('card.openGrammar')}" onclick="openReference('${c.section}',${c.topicIndex})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg></button>`:'';
+ const answer=genericRevealed
+  ?`<span class="solution-word ${textSize(sides.back)}"${backLang}>${gap?filledGapHTML(c.hint,sides.back):H(sides.back)}</span>${sides.note?`<span class="generic-note">${sides.note.split('\n').map(line=>`<span>${H(line).replace(/(^|[\s(])-(?=\p{L})/gu,'$1-\u2060')}</span>`).join('')}</span>`:''}`
+  :`${gap?`<span class="generic-gap ${textSize(sides.back)}" lang="es">${H(c.hint).replace('___','<span class="gap-line"></span>')}</span>`:'<span class="focus-blank" aria-hidden="true"></span>'}<span class="focus-hint">${trh('card.tap')}</span>`;
+ main.innerHTML=genericGoalHTML()+`<div class="focus-shell"><button class="focus-card generic-card" id="flashcard" aria-expanded="${genericRevealed}" onclick="flipGeneric()"><div class="focus-prompt"><div class="generic-front ${textSize(sides.front)}"${frontLang}>${H(sides.front)}</div>${sides.hint&&!gap?`<div class="generic-hint">${H(sides.hint)}</div>`:''}</div><div class="focus-answer"><div class="generic-answer">${answer}</div></div></button>${directionHTML()}${ref}</div><div class="focus-controls">${genericRevealed?ratingsHTML('rateGeneric'):''}</div>${storageOK?'':`<p class="muted" role="status">${trh('error.storage')}</p>`}${undoHTML()}`;
+}
+function textSize(text){const n=text.length,word=Math.max(...text.split(/\s+/).map(w=>w.length));return 'text-'+(n<=16&&word<=13?'xl':n<=40&&word<=17?'l':n<=60?'m':'s')}
+// Highlight the words that fill the gap, when the answer repeats the rest of the sentence.
+function filledGapHTML(prompt,answer){
+ const [before,after]=prompt.split('___');
+ if(!answer.startsWith(before)||!answer.endsWith(after)||answer.length<=before.length+after.length)return H(answer);
+ return H(before)+'<mark class="gap-fill">'+H(answer.slice(before.length,answer.length-after.length))+'</mark>'+H(after);
 }
 function flipGeneric(){if(!genericCard)return;genericRevealed=!genericRevealed;renderGenericStudy();document.getElementById('flashcard')?.focus({preventScroll:true})}
 function rateGeneric(ok){

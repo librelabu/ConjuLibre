@@ -4,7 +4,7 @@ const vm=require('node:vm');
 const DAY=86400000,NOW=Date.UTC(2026,11,22,11);
 function boot({scripts,read,saved,languages=['en'],inject,android=false}){
  const memory=saved?{'conjulibre-es-v1':JSON.stringify(saved)}:{},nodes={},dialogs=[];let seed=7,failWrites=false;
- const node=id=>nodes[id]??={innerHTML:'',textContent:'',value:'',dataset:{},style:{},hidden:false,classList:{toggle(){}},focus(){},select(){},click(){},scrollIntoView(){},setAttribute(k,v){this[k]=v},closest:()=>node('closest')};
+ const node=id=>nodes[id]??={innerHTML:'',textContent:'',value:'',dataset:{},style:{setProperty(k,v){this[k]=v},removeProperty(k){delete this[k]}},hidden:false,classList:{toggle(){}},focus(){},select(){},click(){},scrollIntoView(){},setAttribute(k,v){this[k]=v},closest:()=>node('closest')};
  class FixedDate extends Date{constructor(...a){super(...(a.length?a:[NOW]))}static now(){return NOW}}
  const math=Object.create(Math);math.random=()=>(seed=seed*16807%2147483647)/2147483647;
  const window={matchMedia:()=>({matches:true,addEventListener(){}}),scrollTo(){},addEventListener(){}};
@@ -34,7 +34,9 @@ function visit(fresh,sets){
  show('card revealed',"page='study';flip()");show('rated','rate(true)');show('missed','flip();rate(false)');
  for(const m of ['both','spanish','english'])show('prompt '+m,`setConjugationPrompt('${m}')`);
  for(const m of ['saved','weak','family','normal']){show('mode '+m,`setDeckMode('${m}','tener')`);show('settings '+m,"page='settings';renderSettings()");show('hub '+m,"page='study';studyView='hub';renderStudy()");show('card '+m,"studyView='card';renderStudy()")}
- show('weak tenses','practiceWeakTenses()');show('weak tense settings',"page='settings';renderSettings()");
+ show('custom theme',"page='settings';setAppearance('theme','custom');saveCustomTheme({...state.settings.customTheme,ink:state.settings.customTheme.paper});renderSettings()");
+ show('saved theme',"state.settings.savedThemes=[{id:'my-1',name:'2026',...CUSTOM_DEFAULT}];setAppearance('theme','my-1')");show('manage themes','toggleManageThemes()');app.run('toggleManageThemes();deleteTheme("my-1")');
+ show('weak tenses',"setAppearance('theme','system');page='study';practiceWeakTenses()");show('weak tense settings',"page='settings';renderSettings()");
  for(const m of ['saved','weak','family','normal'])show('empty '+m,`page='study';studyView='card';state.settings.deckMode='${m}';state.settings.tenses=[];rebuild();card=null;next();renderStudy()`);
  app=fresh();show('empty hub',"page='study';state.history={};state.activity.days={};state.study=blankStudy(true);studyView='hub';renderStudy()");
  show('empty decks',"studyView='custom';renderStudy()");for(const s of ['verbs','grammar','custom'])show('empty history '+s,`page='history';historyScope='${s}';renderHistory()`);

@@ -1,6 +1,6 @@
 # Language data and attribution
 
-ConjuLibre's rule-based conjugator, English study glosses, grammar explanations and UI originated in the Verbo personal study project. The conjugator is not imported from another app. The original catalogue contains 2,000 unique base infinitives (a legacy source-derived 1,000 plus 1,000 curated additions). We preserve this selection so existing learners can import their Verbo review history and continue studying familiar verbs. The new ranking independently reorders the same selection; it is **not** a definitive list of Spain's 2,000 most frequent verbs.
+ConjuLibre's rule-based conjugator, English study glosses, grammar explanations and UI are original work of this project. The conjugator is not imported from another app. The original catalogue contains 2,000 unique base infinitives (a legacy source-derived 1,000 plus 1,000 curated additions). We preserve this selection so existing learners keep their review history and continue studying familiar verbs. The new ranking independently reorders the same selection; it is **not** a definitive list of Spain's 2,000 most frequent verbs.
 
 ## Catalogue and frequency table
 

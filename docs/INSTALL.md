@@ -32,7 +32,7 @@ Add https://github.com/librelabu/ConjuLibre in [Obtainium](https://github.com/Im
 
 ## Backups and switching distributions
 
-In Settings → Progress & data, export a backup or generate a text backup and save it outside the app. Import it on the destination installation. Browser origins, devices and native Android installations have separate local progress. Clearing site/app data or uninstalling may erase progress. Back up before switching from Verbo or between web and native apps. Differently signed Android distributions may require uninstalling before switching; back up first.
+In Settings → Progress & data, export a backup or generate a text backup and save it outside the app. Import it on the destination installation. Browser origins, devices and native Android installations have separate local progress. Clearing site/app data or uninstalling may erase progress. Back up before switching between the web and Android apps. Differently signed Android distributions may require uninstalling before switching; back up first.
 
 ## Source and licences
 

@@ -9,7 +9,7 @@ const inject=`{
  const fake=c=>s=>String(s).replace(/\\{\\/?\\w+\\}|\\p{L}/gu,x=>x[0]==='{'?x:c);
  const every=(o,f)=>typeof o==='string'?f(o):Array.isArray(o)?o.map(x=>every(x,f)):Object.fromEntries(Object.entries(o).map(([k,v])=>[k,every(v,f)]));
  const topics=f=>Object.fromEntries(REFERENCE_DATA.flatMap(([id,,,list])=>list.map(t=>[id+':'+t[4],[f(t[0]),f(t[1]),f(t[3]),t[2].map(e=>f(e[1]))]])));
- const make=c=>{const f=fake(c);return {name:f('Name'),tag:'de-DE',infinitive:'{meaning}',messages:{...every(LOCALES.en.messages,f),'language.xx':f('lang'),'language.yy':f('lang'),'card.recall.xx':f('Recall')+' {topic}','card.recall.yy':f('Recall')+' {topic}'},
+ const make=c=>{const f=fake(c);return {name:f('Name'),tag:'de-DE',infinitive:'{meaning}',messages:{...every(LOCALES.en.messages,f),'language.xx':f('lang'),'language.yy':f('lang')},
   tenses:Object.fromEntries(T.map(t=>[t[0],f(t[1])])),moods:Object.fromEntries(T.map(t=>[t[3],f(t[3])])),tour:TOUR.map(t=>[f(t[0]),f(t[1]),f('alt')]),groups:Object.fromEntries(GRAMMAR_GROUPS.map(g=>[g.id,f(g.name)])),families:Object.fromEntries(FAMILIES.map(x=>[x.id,f(x.title)])),familyNotes:Object.fromEntries(FAMILIES.map(x=>[x.id,f(x.note)])),
   sections:Object.fromEntries(REFERENCE_DATA.map(s=>[s[0],[f(s[1]),f(s[2])]])),topics:topics(f),notes:Object.fromEntries(Object.entries(NOTES).map(([k,n])=>[k,[f(n[0]),f(n[2])]])),regularRules:every(REGULAR_RULES,f),regularExtra:REGULAR_EXTRA.map(t=>[f(t[0]),f(t[1]),f(t[3]),t[2].map(e=>f(e[1]))]),cloze:Object.fromEntries(Object.entries(USAGE_CLOZE).map(([k,v])=>[k,f(v[0])])),
   glosses:every(GLOSSES,f),pronominal:every(PRON_FORMS,f),patterns:[[f('Pattern'),f('Rule'),[['normalmente',f('normal'),c==='ж'?'xx-1':'yy-1']],'',c==='ж'?'xx-p':'yy-p']]}};
@@ -21,7 +21,7 @@ const visible=html=>html.replace(/^#.*$/gm,' ').replace(/<span class="(?:diff|so
 // 1. No English left on any screen or in any dialog. English-only words come from the source text itself.
 const base=boot({scripts,read});
 const spanish=new Set(base.run("[...verbs.map(v=>v.v),...P,...PL,...REGULAR_PEOPLE,...T.map(t=>t[2]),...REGULAR_EXTRA.map(t=>t[4]),...REFERENCE_DATA.flatMap(s=>s[3].flatMap(t=>t[2].map(e=>e[0]))),...Object.values(NOTES).map(n=>n[1]),...Object.values(USAGE_CLOZE).flatMap(v=>[v[1],v[2]])].join(' ')").toLowerCase().match(/\p{L}+/gu));
-const allowed=new Set(['conjulibre','english','deutsch','beta','han']); // product name, language name, a Spanish form read aloud
+const allowed=new Set(['conjulibre','english','deutsch','français','beta','han']); // product name, language name, a Spanish form read aloud
 for(let d=1;d<8;d++)for(const o of [{weekday:'long'},{month:'long'}])allowed.add(new Date(2026,11,d).toLocaleDateString('de-DE',o).toLowerCase());
 const found=new Map();
 for(const android of [false,true])for(const [label,html] of visit(()=>start('xx','yy',{android}),sets)){
@@ -55,6 +55,13 @@ assert.deepEqual(langs(boot({scripts,read,inject,saved:JSON.parse(app.memory['co
 // With one language there is nothing to choose.
 app=boot({scripts:scripts.filter(name=>!/^locales\/(?!en\/)/.test(name)),read});assert(!last(app).includes('tourLanguage'));app.run('finishTour()');app.run("page='settings';render()");assert(!app.node('main').innerHTML.includes('languageSettings'));
 app=start('en','en');app.run("page='settings';render()");assert(app.node('main').innerHTML.includes('languageSettings'));
+// Each info button explains its own language; a second tap closes it.
+{
+ const hint=app.node('languageHint'),tap=id=>app.run(`toggleLanguageHint('${id}')`);hint.hidden=true;
+ tap('appLanguage');assert.equal(hint.hidden,false);const about=hint.textContent;assert(about);
+ tap('cardLanguage');assert.equal(hint.hidden,false);assert.notEqual(hint.textContent,about);
+ tap('cardLanguage');assert.equal(hint.hidden,true);
+}
 
 // 5. Switching back and forth restores English exactly and never loses progress or the current card.
 const saved=profile(ids);saved.study.topics={'grammar:words':['patterns:j1e6h5','affixes:'+ids['grammar:words'].find(i=>i.startsWith('affixes:')).split(':')[1]]};
@@ -99,7 +106,7 @@ for(const [key,m] of Object.entries(messages)){assert(!/[<>]/.test(forms(m).join
 for(const id of base.read('LANGUAGES')){
  const l=base.read('LOCALES['+JSON.stringify(id)+']');
  for(const [key,m] of Object.entries(l.messages)){assert(Object.hasOwn(messages,key),id+': unknown message '+key);assert.deepEqual(tokens(m),tokens(messages[key]),id+': placeholders in '+key)}
- for(const key of ['language.'+id,'card.recall.'+id])assert(Object.hasOwn(messages,key),'Missing '+key);
+ for(const key of ['language.'+id])assert(Object.hasOwn(messages,key),'Missing '+key);
 }
 
 // 9. Every shipped translation is complete and well formed, with permanent IDs of its own.
@@ -122,4 +129,5 @@ const german=boot({scripts,read,languages:['de']});german.run("finishTour();page
 assert.equal(german.labels[4].lastChild.textContent,'Einstell.');assert(german.node('main').innerHTML.includes('aria-label="Unregelmäßig"'));
 const native=boot({scripts,read,languages:['de-AT'],android:true});
 assert.deepEqual(langs(native),['de','de']);assert.equal(native.run("verbMeaning('ser')"),'sein (Wesen/Identität)');assert.equal(JSON.parse(native.run("window.sent")).copied,'CSV kopiert');
+const french=boot({scripts,read,languages:['fr-CA']});assert.deepEqual(langs(french),['fr','fr']);assert.equal(french.run("verbMeaning('tener')"),'avoir\u00a0; posséder');assert(french.run("byVerb.tener.search.includes('; posséder')"));
 console.log('PASS: no untranslated text on any screen, independent app/card languages, device defaults, tour language note, progress kept across switches, English fallback, accent-insensitive search and complete message catalogue.');

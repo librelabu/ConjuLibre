@@ -1,10 +1,14 @@
-Free, open-source Spanish conjugation study focused on European Spanish.
+Learn to conjugate the Spanish spoken in Spain, vosotros included. Free, offline and open source.
 
-• Adaptive flashcards with self-rated recall, tense colours and optional local pronunciation.
-• Search 2,000 Spanish verbs in Spanish or English; review irregular forms, conjugations and tense usage.
-• Customize tenses, pronouns, verb groups, frequency ranges and daily goals.
-• Review your seven-day activity, verb mastery and weakest tenses.
-• Grammar and word-pattern reference, compact or comfortable layouts, dark and light themes.
-• Offline study, no accounts, ads or tracking. Export and import local progress backups.
+• Practise 2,000 verbs in eleven tenses. Cards you find difficult come back more often.
+• Choose your tenses, pronouns, verb groups and daily goal, or go straight to your weakest tenses.
+• Practise connectors, word formation and grammar, including fill-in sentences.
+• Import your own vocabulary decks from CSV files or pasted text.
+• Look up every conjugation, with notes on when to use each tense, and a searchable grammar guide.
+• Follow your progress with a seven-day overview and mastery stars.
+• Use the app in English, German (beta) or French (beta), and choose the card language separately.
+• Light, dark and colourful themes, a custom theme and two text sizes.
 
-Voice pronunciation uses an installed offline Spanish (Spain) text-to-speech voice when available. The app does not require network permission. Accuracy can be improved through community contributions.
+No accounts, ads or tracking, and no internet permission. Your progress stays on your device, and you can export a backup at any time.
+
+Pronunciation uses a Spanish (Spain) voice installed on your device. Corrections and translations are welcome on GitHub.

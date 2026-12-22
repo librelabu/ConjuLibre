@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0
+- A more varied theme set: new Princess Pink and High Contrast themes and a neutral Dark theme. Catppuccin, Gruvbox, Azulejo and Terracotta are no longer built in; anyone using one keeps its colours as a saved theme.
+- Create a custom theme from your own colours, starting from any built-in theme, with a contrast check. Save as many as 30 named themes, and rename or delete them.
+- Simpler language settings, with a button for the app and one for the cards. Themes and behaviour now have their own sections under Appearance & behaviour.
+- Remove built-in themes you do not use and restore them at any time. System, Light and Dark always stay.
+- Rewrite the README, add a development guide and refresh the store screenshots.
+- Add French (beta): interface, verb meanings, grammar cards, explanations and French-to-Spanish word patterns.
+- Show each practice category as its own card with its shortcuts inside, and add a weakest deck shortcut to My Decks.
+- Redesign grammar and My Decks cards to match the verb card: larger balanced text, fill-in sentences with the answer highlighted, and matching rating buttons.
+
 ## 1.2.0
 - Store permanent IDs for built-in grammar topics and cards, identical to the existing ones, so text can be corrected or translated without losing study progress.
 - Add German (beta): interface, verb meanings, grammar cards, explanations and German-to-Spanish word patterns.
@@ -41,12 +51,12 @@
 - Update installation and release documentation.
 
 ## 1.0.0 — first open-source release
-- Rename Verbo to ConjuLibre, new Android package identifier and GPL-3.0-only licensing.
+- Release ConjuLibre under GPL-3.0-only, with the Android package identifier org.conjulibre.app.
 - Single higher-positioned flashcard, Nunito typography, angular tense labels and a segmented daily goal track above its caption at the top of the study screen.
 - Hide browser installation instructions and redundant Android backup caption in the native Android build; retain web guidance.
 - Study nosotros and vosotros once each; migrate the equivalent old feminine-plural preferences without changing stored review history.
 - Retain 2,000 verbs; reorder using an independent licensed corpus-frequency snapshot, correct confirmed morphological errors and document source licences.
 - Adaptive study, saved/family/weak-tense practice, collapsible references, bilingual search, local study history and mastery.
-- Offline-capable web build, native Android source project, local pronunciation and previous Verbo backup import.
+- Offline-capable web build, native Android source project, local pronunciation and backup import.
 - GitHub CI, live GitHub Pages, protected production signing and draft release automation. Native build, signed release verification and physical-device tests passed. F-Droid submission remains pending.
 - Correct frequency explanations in the library and Settings; include complete offline licence notices and source access.

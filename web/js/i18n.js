@@ -38,8 +38,8 @@ function verbSense(id){
  const base=baseVerb(id),pick=(l,g)=>g.pronominal?.[base]?.[id===base?0:1]||(id===base||!PRONOMINAL_VARIANTS.has(base)?g.glosses?.[base]:undefined);
  const own=cardLang==='en'?undefined:pick(cardLang,LOCALES[cardLang]);
  const gloss=own||pick('en',{glosses:GLOSSES,pronominal:PRON_FORMS})||'',pattern=(own?LOCALES[cardLang]:LOCALES.en).infinitive;
- const write=g=>pattern.replace('{meaning}',()=>g);
- return {meaning:write(gloss),search:gloss.split('; ').map(write).join('; ')};
+ const separator=own&&LOCALES[cardLang].separator||'; ',write=g=>pattern.replace('{meaning}',()=>g);
+ return {meaning:write(gloss.split('; ').join(separator)),search:gloss.split('; ').map(write).join('; ')};
 }
 function verbMeaning(v){return byVerb[v]?.meaning||verbSense(v).meaning}
 
@@ -90,11 +90,17 @@ function setLanguage(setting,value){
  applyLanguages();render();
  document.getElementById(setting)?.focus?.({preventScroll:true});
 }
+// Each button shows the language in use. The real select lies invisibly on top, so a tap opens the device's own list.
 function languageFieldsHTML(){
  const system=LOCALES[systemLanguage()].name;
- return [['appLanguage','language.app','language.appHint'],['cardLanguage','language.cards','language.cardsHint']].map(([id,label,hint])=>`<label class="launch-choice" for="${id}"><span>${trh(label)}</span><select id="${id}" aria-describedby="${id}-hint" onchange="setLanguage('${id}',this.value)">${['system',...LANGUAGES].map(l=>`<option value="${l}" ${state.settings[id]===l?'selected':''}>${l==='system'?trh('language.system',{name:system}):H(LOCALES[l].name+(LOCALES[l].beta?' (Beta)':''))}</option>`).join('')}</select></label><p class="muted" id="${id}-hint">${trh(hint)}</p>`).join('');
+ return [['appLanguage','app'],['cardLanguage','cards']].map(([id,name])=>`<div class="language-field"><div class="language-label"><label for="${id}">${trh('language.'+name+'Short')}</label><button class="info-button" id="${id}-info" aria-expanded="false" aria-controls="languageHint" aria-label="${trh('language.info',{name:tr('language.'+name)})}" onclick="toggleLanguageHint('${id}')"><span aria-hidden="true">i</span></button></div><div class="language-button"><span aria-hidden="true">${H(LOCALES[resolveLanguage(state.settings[id])].name)}</span><select id="${id}" aria-label="${trh('language.'+name)}" onchange="setLanguage('${id}',this.value)">${['system',...LANGUAGES].map(l=>`<option value="${l}" ${state.settings[id]===l?'selected':''}>${l==='system'?trh('language.system',{name:system}):H(LOCALES[l].name+(LOCALES[l].beta?' (Beta)':''))}</option>`).join('')}</select></div></div>`).join('');
 }
-function languagePanelHTML(){return LANGUAGES.length>1?`<section class="panel" id="languageSettings"><h2>${trh('language.title')}</h2>${languageFieldsHTML()}<p class="muted">${trh('language.spanish')}${LOCALES[appLang].beta||LOCALES[cardLang].beta?' '+trh('language.beta',{},{repo:'<a href="https://github.com/librelabu/ConjuLibre/issues">'}):''}</p></section>`:''}
+function toggleLanguageHint(id){
+ const hint=document.getElementById('languageHint'),open=hint.hidden||hint.dataset.about!==id;
+ hint.dataset.about=id;hint.hidden=!open;hint.textContent=open?tr(id==='appLanguage'?'language.appHint':'language.cardsHint'):'';
+ for(const other of ['appLanguage','cardLanguage'])document.getElementById(other+'-info').setAttribute('aria-expanded',String(open&&other===id));
+}
+function languagePanelHTML(){return LANGUAGES.length>1?`<section class="panel" id="languageSettings"><h2>${trh('language.title')}</h2><div class="language-fields">${languageFieldsHTML()}</div><p class="muted" id="languageHint" role="status" hidden></p>${LOCALES[appLang].beta||LOCALES[cardLang].beta?`<p class="muted">${trh('language.beta',{},{repo:'<a href="https://github.com/librelabu/ConjuLibre/issues">'})}</p>`:''}</section>`:''}
 // Closing line of the tour: which languages are in use and where to change them.
 function languageNoteHTML(){
  if(LANGUAGES.length<2)return '';
