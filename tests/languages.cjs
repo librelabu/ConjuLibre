@@ -55,6 +55,13 @@ assert.deepEqual(langs(boot({scripts,read,inject,saved:JSON.parse(app.memory['co
 // With one language there is nothing to choose.
 app=boot({scripts:scripts.filter(name=>!/^locales\/(?!en\/)/.test(name)),read});assert(!last(app).includes('tourLanguage'));app.run('finishTour()');app.run("page='settings';render()");assert(!app.node('main').innerHTML.includes('languageSettings'));
 app=start('en','en');app.run("page='settings';render()");assert(app.node('main').innerHTML.includes('languageSettings'));
+// Each info button explains its own language; a second tap closes it.
+{
+ const hint=app.node('languageHint'),tap=id=>app.run(`toggleLanguageHint('${id}')`);hint.hidden=true;
+ tap('appLanguage');assert.equal(hint.hidden,false);const about=hint.textContent;assert(about);
+ tap('cardLanguage');assert.equal(hint.hidden,false);assert.notEqual(hint.textContent,about);
+ tap('cardLanguage');assert.equal(hint.hidden,true);
+}
 
 // 5. Switching back and forth restores English exactly and never loses progress or the current card.
 const saved=profile(ids);saved.study.topics={'grammar:words':['patterns:j1e6h5','affixes:'+ids['grammar:words'].find(i=>i.startsWith('affixes:')).split(':')[1]]};
