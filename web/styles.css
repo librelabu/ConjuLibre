@@ -565,3 +565,10 @@ body[data-page="study"] .focus-english.focus-english-only{font-family:Nunito,sys
 @media(max-width:350px){.custom-color{gap:7px}.custom-hex{width:78px;padding:4px 5px;font-size:12px}.themechoice .themename{font-size:12.5px}}
 /* High Contrast has black lines, so empty tracks need a lighter fill to not look full. */
 :root[data-theme=high-contrast] :is(.bar,.goaltrack,.week-bar.empty-day,.history-track,.mastery-distribution,.mastery-level-0,.archive-switch-track,.tour-dots i:not(.current)){background:#d4d4d4}
+/* Saving, removing and restoring themes. */
+.theme-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.theme-managed{position:relative;display:flex;min-width:0}
+.theme-managed .themechoice{flex:1}
+.theme-remove{position:absolute;top:0;right:0;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+.theme-remove span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:var(--paper);font-size:19px;line-height:1;border:2px solid var(--paper)}
+details.custom-theme>summary{padding:11px 0;cursor:pointer;font-weight:700;overflow-wrap:anywhere}

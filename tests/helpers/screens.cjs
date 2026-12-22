@@ -35,6 +35,7 @@ function visit(fresh,sets){
  for(const m of ['both','spanish','english'])show('prompt '+m,`setConjugationPrompt('${m}')`);
  for(const m of ['saved','weak','family','normal']){show('mode '+m,`setDeckMode('${m}','tener')`);show('settings '+m,"page='settings';renderSettings()");show('hub '+m,"page='study';studyView='hub';renderStudy()");show('card '+m,"studyView='card';renderStudy()")}
  show('custom theme',"page='settings';setAppearance('theme','custom');saveCustomTheme({...state.settings.customTheme,ink:state.settings.customTheme.paper});renderSettings()");
+ show('saved theme',"state.settings.savedThemes=[{id:'my-1',name:'2026',...CUSTOM_DEFAULT}];setAppearance('theme','my-1')");show('manage themes','toggleManageThemes()');app.run('toggleManageThemes();deleteTheme("my-1")');
  show('weak tenses',"setAppearance('theme','system');page='study';practiceWeakTenses()");show('weak tense settings',"page='settings';renderSettings()");
  for(const m of ['saved','weak','family','normal'])show('empty '+m,`page='study';studyView='card';state.settings.deckMode='${m}';state.settings.tenses=[];rebuild();card=null;next();renderStudy()`);
  app=fresh();show('empty hub',"page='study';state.history={};state.activity.days={};state.study=blankStudy(true);studyView='hub';renderStudy()");

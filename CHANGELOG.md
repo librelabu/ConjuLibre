@@ -1,8 +1,9 @@
 # Changelog
 
 ## Unreleased
-- A more varied theme set: new Princess Pink and High Contrast themes and a neutral Dark theme. Catppuccin, Gruvbox, Azulejo and Terracotta are no longer built in; anyone using one keeps its colours as their custom theme.
-- Create a custom theme from your own colours, starting from any built-in theme, with a contrast check.
+- A more varied theme set: new Princess Pink and High Contrast themes and a neutral Dark theme. Catppuccin, Gruvbox, Azulejo and Terracotta are no longer built in; anyone using one keeps its colours as a saved theme.
+- Create a custom theme from your own colours, starting from any built-in theme, with a contrast check. Save as many as 30 named themes, and rename or delete them.
+- Remove built-in themes you do not use and restore them at any time. System, Light and Dark always stay.
 - Rewrite the README, add a development guide and refresh the store screenshots.
 - Add French (beta): interface, verb meanings, grammar cards, explanations and French-to-Spanish word patterns.
 - Show each practice category as its own card with its shortcuts inside, and add a weakest deck shortcut to My Decks.

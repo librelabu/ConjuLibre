@@ -29,11 +29,37 @@ run("setAppearance('theme','custom')");assert.deepEqual(theme(),mine);
 const saved=JSON.parse(app.memory['conjulibre-es-v1']),again=boot({scripts,read,saved});assert.equal(again.node('root').dataset.theme,'custom');assert.equal(again.node('root').style['--ui'],mine.ui);
 saved.settings.customTheme.ui='red;}body{display:none';const broken=boot({scripts,read,saved});assert.equal(broken.run('state.settings.customTheme'),null);assert.equal(broken.run('state.settings.theme'),'system');
 assert.equal(boot({scripts,read,saved:profile()}).run('state.settings.customTheme'),null);
-// Retired themes keep their colours as the custom theme, without replacing colours already chosen.
+// Retired themes become a saved theme with the same name; the unsaved custom colours are untouched.
 for(const id of Object.keys(app.read('RETIRED_THEMES'))){
- const old=profile();old.settings={...old.settings,theme:id};delete old.settings.customTheme;
- const moved=boot({scripts,read,saved:old});assert.equal(moved.run('state.settings.theme'),'custom');assert.deepEqual(moved.read('state.settings.customTheme'),app.read('RETIRED_THEMES')[id]);
- old.settings.customTheme=mine;assert.deepEqual(boot({scripts,read,saved:old}).read('state.settings.customTheme'),mine);
+ const old=profile();old.settings={...old.settings,theme:id,customTheme:mine};
+ const moved=boot({scripts,read,saved:old});assert.equal(moved.run('state.settings.theme'),'my-1');assert.deepEqual(moved.read('state.settings.savedThemes'),[{id:'my-1',...app.read('RETIRED_THEMES')[id]}]);
+ assert.deepEqual(moved.read('state.settings.customTheme'),mine);assert.equal(moved.node('root').dataset.theme,'custom');
+}
+// Save, edit, rename and delete named themes.
+{
+ const a=boot({scripts,read,saved:profile()}),names=()=>a.read('state.settings.savedThemes').map(t=>t.name),current=()=>a.run('state.settings.theme');
+ a.run("page='settings';setAppearance('theme','custom');setCustomColor('ui','#2255aa');prompt=()=>'  <b>Blue</b> ';saveAsTheme()");
+ assert.equal(current(),'my-1');assert.deepEqual(names(),['<b>Blue</b>']);assert(!a.node('main').innerHTML.includes('<b>Blue'));assert(a.node('main').innerHTML.includes('&lt;b&gt;Blue'));
+ a.run("setCustomColor('ui','#aa2255')");assert.equal(a.run('savedTheme().ui'),'#aa2255');assert.equal(a.run('state.settings.customTheme.ui'),'#2255aa','Editing a saved theme leaves the draft alone');
+ a.run("prompt=()=>'Berry';renameTheme();prompt=()=>null;renameTheme();setAppearance('theme','custom');saveAsTheme()");assert.deepEqual(names(),['Berry'],'Cancelling changes nothing');
+ a.run("prompt=()=>'   ';saveAsTheme()");assert.deepEqual(names(),['Berry','My theme 2'],'An empty name uses the suggestion');
+ a.run("confirm=()=>false;deleteTheme('my-2')");assert.equal(names().length,2);a.run("confirm=()=>true;deleteTheme('my-2')");assert.deepEqual(names(),['Berry']);assert.equal(current(),'system');
+ // Built-in themes can be removed and restored, except System, Light, Dark and the Custom tile.
+ for(const id of ['system','light','dark','custom','nope','constructor'])a.run(`deleteTheme('${id}')`);assert.deepEqual(a.read('state.settings.hiddenThemes'),[]);
+ a.run("toggleManageThemes()");for(const id of ['system','light','dark','custom'])assert(!a.node('main').innerHTML.includes(`deleteTheme('${id}')`),id+' cannot be removed');assert(a.node('main').innerHTML.includes("deleteTheme('nord')"));
+ a.run("setAppearance('theme','nord');deleteTheme('nord');deleteTheme('dracula')");assert.equal(current(),'system');assert(!a.node('main').innerHTML.includes("'nord'"));
+ const kept=boot({scripts,read,saved:JSON.parse(a.memory['conjulibre-es-v1'])});assert.deepEqual(kept.read('state.settings.hiddenThemes'),['nord','dracula']);assert.equal(kept.read('state.settings.savedThemes').length,1);
+ a.run('restoreDefaultThemes()');assert.deepEqual(a.read('state.settings.hiddenThemes'),[]);assert.deepEqual(names(),['Berry'],'Restoring keeps saved themes');assert(a.node('main').innerHTML.includes("'nord'"));
+ a.run("prompt=()=>'x';for(let i=0;i<40;i++){setAppearance('theme','custom');saveAsTheme()}");assert.equal(names().length,30);
+ const bad=JSON.parse(a.memory['conjulibre-es-v1']);bad.settings.theme="my-9');alert(1)//";bad.settings.hiddenThemes=['light','nope','nord','nord'];
+ bad.settings.savedThemes=[null,5,{id:"my-1');alert(1)//",name:'x',...mine},{id:'my-3',name:'',...mine},{id:'my-4',name:'ok',...mine,bg:'red'},{id:'my-5',name:'n'.repeat(99),...mine},{id:'my-5',name:'twice',...mine}];
+ const clean=boot({scripts,read,saved:bad});assert.deepEqual(clean.read('state.settings.savedThemes').map(t=>[t.id,t.name.length]),[['my-5',40]]);assert.deepEqual(clean.read('state.settings.hiddenThemes'),['nord']);assert.equal(clean.run('state.settings.theme'),'system');
+}
+// Whatever cannot be found becomes System, both in the settings and on screen.
+for(const theme of ['nope','',null,undefined,5,{},'my-7','custom','constructor','__proto__']){
+ const lost=profile();lost.settings={...lost.settings,theme};delete lost.settings.customTheme;
+ const a=boot({scripts,read,saved:lost});assert.equal(a.run('state.settings.theme'),'system',String(theme));assert.equal(a.node('root').dataset.theme,a.run("mediaTheme.matches?'dark':'light'"));
+ a.run("page='settings';renderSettings()");assert(a.node('main').innerHTML.includes(`aria-pressed="true" onclick="setAppearance('theme','system')"`));
 }
 // Built-in themes: at most twelve choices with System and Custom, readable everywhere, and clearly different from each other.
 const css=read('styles.css'),builtIn=app.read('THEMES').filter(t=>t.id!=='system');assert(app.read('THEMES').length+1<=12);
