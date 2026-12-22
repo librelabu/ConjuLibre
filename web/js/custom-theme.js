@@ -2,6 +2,13 @@
 // A personal theme: seven chosen colours; borders, tints and secondary text are derived from them.
 const CUSTOM_COLORS=['bg','paper','ink','ui','accent','green','red'];
 const CUSTOM_DEFAULT={bg:'#f5f4ef',paper:'#ffffff',ink:'#192b28',ui:'#176c55',accent:'#a64232',green:'#176c55',red:'#a2383d'};
+// Themes that are no longer offered. Anyone using one keeps its colours as their custom theme.
+const RETIRED_THEMES={
+ catppuccin:{bg:'#181825',paper:'#1e1e2e',ink:'#cdd6f4',ui:'#cba6f7',accent:'#fab387',green:'#a6e3a1',red:'#f38ba8'},
+ gruvbox:{bg:'#1d2021',paper:'#282828',ink:'#ebdbb2',ui:'#fabd2f',accent:'#fe8019',green:'#b8bb26',red:'#fb8376'},
+ terracotta:{bg:'#211916',paper:'#30231f',ink:'#fff1e8',ui:'#f4be96',accent:'#f7a37e',green:'#a6d6ad',red:'#ffaba2'},
+ azulejo:{bg:'#edf4f6',paper:'#ffffff',ink:'#193f50',ui:'#176481',accent:'#a45a20',green:'#1c7659',red:'#a33840'}
+};
 const HEX_COLOR=/^#[0-9a-f]{6}$/i;
 function normalizeCustomTheme(theme){
  return theme&&typeof theme==='object'&&CUSTOM_COLORS.every(k=>HEX_COLOR.test(theme[k]))?Object.fromEntries(CUSTOM_COLORS.map(k=>[k,theme[k].toLowerCase()])):null;

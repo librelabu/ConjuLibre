@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- A more varied theme set: new Princess Pink and High Contrast themes and a neutral Dark theme. Catppuccin, Gruvbox, Azulejo and Terracotta are no longer built in; anyone using one keeps its colours as their custom theme.
 - Create a custom theme from your own colours, starting from any built-in theme, with a contrast check.
 - Rewrite the README, add a development guide and refresh the store screenshots.
 - Add French (beta): interface, verb meanings, grammar cards, explanations and French-to-Spanish word patterns.

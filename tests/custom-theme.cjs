@@ -29,4 +29,22 @@ run("setAppearance('theme','custom')");assert.deepEqual(theme(),mine);
 const saved=JSON.parse(app.memory['conjulibre-es-v1']),again=boot({scripts,read,saved});assert.equal(again.node('root').dataset.theme,'custom');assert.equal(again.node('root').style['--ui'],mine.ui);
 saved.settings.customTheme.ui='red;}body{display:none';const broken=boot({scripts,read,saved});assert.equal(broken.run('state.settings.customTheme'),null);assert.equal(broken.run('state.settings.theme'),'system');
 assert.equal(boot({scripts,read,saved:profile()}).run('state.settings.customTheme'),null);
+// Retired themes keep their colours as the custom theme, without replacing colours already chosen.
+for(const id of Object.keys(app.read('RETIRED_THEMES'))){
+ const old=profile();old.settings={...old.settings,theme:id};delete old.settings.customTheme;
+ const moved=boot({scripts,read,saved:old});assert.equal(moved.run('state.settings.theme'),'custom');assert.deepEqual(moved.read('state.settings.customTheme'),app.read('RETIRED_THEMES')[id]);
+ old.settings.customTheme=mine;assert.deepEqual(boot({scripts,read,saved:old}).read('state.settings.customTheme'),mine);
+}
+// Built-in themes: at most twelve choices with System and Custom, readable everywhere, and clearly different from each other.
+const css=read('styles.css'),builtIn=app.read('THEMES').filter(t=>t.id!=='system');assert(app.read('THEMES').length+1<=12);
+const tokens=builtIn.map(t=>{const rule=css.match(new RegExp(':root\\[data-theme="'+t.id+'"\\]\\{([^}]+)\\}'))[1];const v=Object.fromEntries([...rule.matchAll(/--([a-z-]+):(#[0-9a-f]{3,6})/g)].map(m=>[m[1],m[2].length===4?'#'+[...m[2].slice(1)].map(c=>c+c).join(''):m[2]]));
+ assert.deepEqual(t.colors,[v.bg,v.paper,v.ui,v.accent,v.green],t.id+' preview');return {id:t.id,...v}});
+const ratio=(a,b)=>run(`contrast('${a}','${b}')`);
+for(const t of tokens){
+ for(const [fg,...on] of [['ink','bg','paper','selected'],['sub','bg','paper'],['ui','bg','paper','selected'],['accent','paper'],['green','paper','greenbg'],['red','paper','redbg'],['primary-ink','ui']])for(const b of on)assert(ratio(t[fg],t[b])>=4.5,`${t.id}: ${fg} on ${b} is ${ratio(t[fg],t[b]).toFixed(2)}`);
+ if(t.id==='high-contrast')for(const k of ['ink','sub','ui','accent','green','red'])assert(ratio(t[k],t.paper)>=7,k);
+}
+const lab=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4),f=x=>x>.008856?Math.cbrt(x):7.787*x+16/116,[x,y,z]=[f((.4124*r+.3576*g+.1805*b)/.9505),f(.2126*r+.7152*g+.0722*b),f((.0193*r+.1192*g+.9505*b)/1.089)];return [116*y-16,500*(x-y),200*(y-z)]};
+const apart=(a,b)=>Math.hypot(...lab(a).map((v,i)=>v-lab(b)[i]));
+for(const [i,a] of tokens.entries())for(const b of tokens.slice(i+1)){const d=apart(a.bg,b.bg)+apart(a.paper,b.paper)+apart(a.ui,b.ui);assert(d>=35,`${a.id} and ${b.id} look alike (${d.toFixed(0)})`)}
 console.log('PASS: custom colours, short hex codes, contrast repair on 400 random palettes, theme switching, persistence and rejection of invalid saved colours.');
