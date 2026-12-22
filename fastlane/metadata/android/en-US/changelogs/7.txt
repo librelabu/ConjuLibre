@@ -1,0 +1,1 @@
+ConjuLibre is now available in German (beta). Choose the app language and card language separately in Settings; new users start in their device language. Search ignores accents, and your existing progress is kept.
