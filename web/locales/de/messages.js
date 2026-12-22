@@ -119,6 +119,8 @@ LOCALES.de={
   "quick.noWeakTenses":"Noch keine",
   "quick.needReviews":"Mehr Wdh. nötig",
   "quick.noWeakPairs":"Noch keine",
+  "quick.lastSet":"Letztes Set",
+  "quick.noSets":"Noch keins",
   "quick.weakestSet":"Schwächstes Set",
   "quick.noWeakSets":"Keine schwachen Sets",
   "quick.lastDeck":"Letztes Deck",
@@ -582,6 +584,7 @@ LOCALES.de={
   "language.en":"Englisch",
   "language.de":"Deutsch",
   "language.fr":"Französisch",
+  "language.it":"Italienisch",
 
   "app.title":"ConjuLibre – Spanische Verben konjugieren"
  }

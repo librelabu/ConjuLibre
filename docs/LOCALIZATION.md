@@ -1,12 +1,12 @@
 # Localization roadmap
 
-ConjuLibre ships in English, German (beta) and French (beta). European Spanish is the fixed study language. The app language and card language can be chosen separately in Settings.
+ConjuLibre ships in English, German (beta), French (beta) and Italian (beta). European Spanish is the fixed study language. The app language and card language can be chosen separately in Settings.
 
 ## Separate language concerns
 
 - **Study language**: Spanish (Spain). The Spanish infinitives, conjugated forms, pronouns and example sentences remain Spanish.
 - **Interface language**: Navigation, settings, feedback, accessibility labels and explanatory text. A device locale may choose a sensible default; the user should be able to override it.
-- **Learning language**: English definitions, grammar explanations and example translations can be replaced by French, German, Portuguese, Catalan, Italian or other languages. Bilingual search should use Spanish plus the selected learning language. This is the *card language* in Settings; the interface language is the *app language*.
+- **Learning language**: English definitions, grammar explanations and example translations can be replaced by Portuguese, Catalan or other languages. Bilingual search should use Spanish plus the selected learning language. This is the *card language* in Settings; the interface language is the *app language*.
 - **Pronunciation**: The Spanish answer voice remains es-ES.
 
 ## Source organization

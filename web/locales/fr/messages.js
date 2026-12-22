@@ -119,6 +119,8 @@ LOCALES.fr={
   "quick.noWeakTenses":"Aucun pour l’instant",
   "quick.needReviews":"Révise encore un peu",
   "quick.noWeakPairs":"Aucune pour l’instant",
+  "quick.lastSet":"Dernière série",
+  "quick.noSets":"Aucune pour l’instant",
   "quick.weakestSet":"Série la plus difficile",
   "quick.noWeakSets":"Aucune à revoir",
   "quick.lastDeck":"Dernier paquet",
@@ -582,6 +584,7 @@ LOCALES.fr={
   "language.en":"anglais",
   "language.de":"allemand",
   "language.fr":"français",
+  "language.it":"italien",
 
   "app.title":"ConjuLibre – Conjuguer les verbes espagnols"
  }

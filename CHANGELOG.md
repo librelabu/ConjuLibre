@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+- Add Italian (beta): interface, verb meanings, grammar cards, explanations and Italian-to-Spanish word patterns, including false friends.
+- Add a last studied set shortcut to Grammar, matching My Decks.
+
 ## 1.3.0
 - A more varied theme set: new Princess Pink and High Contrast themes and a neutral Dark theme. Catppuccin, Gruvbox, Azulejo and Terracotta are no longer built in; anyone using one keeps its colours as a saved theme.
 - Create a custom theme from your own colours, starting from any built-in theme, with a contrast check. Save as many as 30 named themes, and rename or delete them.
