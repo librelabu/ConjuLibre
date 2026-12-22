@@ -2,7 +2,9 @@
 
 ## Unreleased
 - Store permanent IDs for built-in grammar topics and cards, identical to the existing ones, so text can be corrected or translated without losing study progress.
-- Move interface text into a message catalogue and prepare separate app and card languages, following the device for new users. The choices appear in Settings, with a note at the end of the tour, once a second language is available.
+- Add German (beta): interface, verb meanings, grammar cards, explanations and German-to-Spanish word patterns.
+- Choose the app language and card language separately in Settings. New users follow the device; existing users keep English. The tour ends by naming the languages in use.
+- Keep progress and topic choices for every card language when switching.
 - Ignore accents from other languages in search, while keeping ñ distinct from n.
 - Format numbers and dates in the app language.
 

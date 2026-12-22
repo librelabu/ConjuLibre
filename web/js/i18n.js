@@ -70,9 +70,15 @@ function applyLanguages(){
  const app=resolveLanguage(state.settings.appLanguage),cards=resolveLanguage(state.settings.cardLanguage);
  if(app===appLang&&cards===cardLang)return;
  appLang=app;cardLang=cards;localizeContent();
+ sendNativeMessages();
  document.documentElement.lang=app;document.title=tr('app.title');
  document.querySelector('.nav')?.setAttribute('aria-label',tr('nav.label'));
  document.querySelectorAll('.nav button').forEach(b=>{if(b.lastChild)b.lastChild.textContent=tr('nav.'+b.dataset.page)});
+}
+// The Android wrapper shows a few messages itself; it falls back to English without these.
+function sendNativeMessages(){
+ const texts=Object.fromEntries(Object.keys(LOCALES.en.messages).filter(k=>k.startsWith('native.')).map(k=>[k.slice(7),tr(k)]));
+ window.ConjuLibreFiles?.setMessages?.(JSON.stringify({...texts,importSize:tr('error.size')}));
 }
 function setLanguage(setting,value){
  if(!['appLanguage','cardLanguage'].includes(setting)||!validLanguage(value))return;
@@ -84,9 +90,9 @@ function setLanguage(setting,value){
 }
 function languageFieldsHTML(){
  const system=LOCALES[systemLanguage()].name;
- return [['appLanguage','language.app','language.appHint'],['cardLanguage','language.cards','language.cardsHint']].map(([id,label,hint])=>`<label class="launch-choice" for="${id}"><span>${trh(label)}</span><select id="${id}" aria-describedby="${id}-hint" onchange="setLanguage('${id}',this.value)">${['system',...LANGUAGES].map(l=>`<option value="${l}" ${state.settings[id]===l?'selected':''}>${l==='system'?trh('language.system',{name:system}):H(LOCALES[l].name)}</option>`).join('')}</select></label><p class="muted" id="${id}-hint">${trh(hint)}</p>`).join('');
+ return [['appLanguage','language.app','language.appHint'],['cardLanguage','language.cards','language.cardsHint']].map(([id,label,hint])=>`<label class="launch-choice" for="${id}"><span>${trh(label)}</span><select id="${id}" aria-describedby="${id}-hint" onchange="setLanguage('${id}',this.value)">${['system',...LANGUAGES].map(l=>`<option value="${l}" ${state.settings[id]===l?'selected':''}>${l==='system'?trh('language.system',{name:system}):H(LOCALES[l].name+(LOCALES[l].beta?' (Beta)':''))}</option>`).join('')}</select></label><p class="muted" id="${id}-hint">${trh(hint)}</p>`).join('');
 }
-function languagePanelHTML(){return LANGUAGES.length>1?`<section class="panel" id="languageSettings"><h2>${trh('language.title')}</h2>${languageFieldsHTML()}<p class="muted">${trh('language.spanish')}</p></section>`:''}
+function languagePanelHTML(){return LANGUAGES.length>1?`<section class="panel" id="languageSettings"><h2>${trh('language.title')}</h2>${languageFieldsHTML()}<p class="muted">${trh('language.spanish')}${LOCALES[appLang].beta||LOCALES[cardLang].beta?' '+trh('language.beta',{},{repo:'<a href="https://github.com/librelabu/ConjuLibre/issues">'}):''}</p></section>`:''}
 // Closing line of the tour: which languages are in use and where to change them.
 function languageNoteHTML(){
  if(LANGUAGES.length<2)return '';

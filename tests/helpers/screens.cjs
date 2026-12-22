@@ -8,7 +8,7 @@ function boot({scripts,read,saved,languages=['en'],inject,android=false}){
  class FixedDate extends Date{constructor(...a){super(...(a.length?a:[NOW]))}static now(){return NOW}}
  const math=Object.create(Math);math.random=()=>(seed=seed*16807%2147483647)/2147483647;
  const window={matchMedia:()=>({matches:true,addEventListener(){}}),scrollTo(){},addEventListener(){}};
- if(android)window.ConjuLibreSpeech={speakSpanish:()=>false,stopSpeech(){}};
+ if(android){window.ConjuLibreSpeech={speakSpanish:()=>false,stopSpeech(){}};window.ConjuLibreFiles={setMessages(json){window.sent=json}}}
  const labels=['study','verbs','reference','history','settings'].map(page=>({dataset:{page},setAttribute(){},lastChild:{textContent:''}}));
  const c=vm.createContext({console,Blob,Date:FixedDate,Math:math,localStorage:{getItem:k=>memory[k]||null,setItem:(k,v)=>{if(failWrites)throw Error('quota');memory[k]=v}},document:{body:node('body'),documentElement:node('root'),getElementById:node,querySelector:node,querySelectorAll:s=>s==='.nav button'?labels:[],addEventListener(){}},window,getComputedStyle:()=>({getPropertyValue:()=>''}),setInterval(){},navigator:{userAgent:android?'ConjuLibreAndroid/1.0':'test',languages},location:{protocol:'file:'},confirm:m=>{dialogs.push(m);return false},prompt:m=>{dialogs.push(m);return ''},alert:m=>dialogs.push(m)});
  const run=s=>vm.runInContext(s,c);

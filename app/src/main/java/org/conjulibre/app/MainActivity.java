@@ -30,6 +30,7 @@ import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
+import org.json.JSONException;
 import org.json.JSONObject;
 import java.util.Locale;
 import java.util.Set;
@@ -40,8 +41,10 @@ public final class MainActivity extends Activity {
     private static final int EXPORT_CSV = 42;
     private static final int MAX_CSV_BYTES = 4 * 1024 * 1024;
     private static final int MAX_CLIPBOARD_BYTES = 128 * 1024;
+    private static final int MAX_MESSAGES_LENGTH = 16 * 1024;
     private byte[] pendingCsvExport;
     private boolean pickingCsv;
+    private volatile JSONObject messages = new JSONObject();
     private WebView web;
     private volatile TextToSpeech tts;
     private volatile boolean ttsReady;
@@ -103,6 +106,15 @@ public final class MainActivity extends Activity {
      * read once, capped at 4 MiB and decoded as strict UTF-8. Export uses only a user-created document URI.
      */
     private final class LocalFiles {
+        // Display text only, in the language chosen in the app.
+        @JavascriptInterface public void setMessages(String json) {
+            if (json == null || json.length() > MAX_MESSAGES_LENGTH) return;
+            try {
+                messages = new JSONObject(json);
+            } catch (JSONException ignored) {
+                // Keep the previous or built-in English text.
+            }
+        }
         @JavascriptInterface public void pickCsv() {
             runOnUiThread(() -> {
                 if (pickingCsv || pendingCsvExport != null || web == null || !APP_URL.equals(web.getUrl())) return;
@@ -117,18 +129,18 @@ public final class MainActivity extends Activity {
                     startActivityForResult(intent, PICK_CSV);
                 } catch (ActivityNotFoundException ex) {
                     pickingCsv = false;
-                    csvError("No file picker available. Paste CSV text instead.");
+                    csvError(message("noPicker", "No file picker available. Paste CSV text instead."));
                 }
             });
         }
         @JavascriptInterface public void exportCsv(String filename, String csv) {
             if (csv == null || csv.length() > MAX_CSV_BYTES) {
-                runOnUiThread(() -> csvToast("CSV is too large to export."));
+                runOnUiThread(() -> csvToast(message("exportSize", "CSV is too large to export.")));
                 return;
             }
             byte[] bytes = csv.getBytes(StandardCharsets.UTF_8);
             if (bytes.length > MAX_CSV_BYTES) {
-                runOnUiThread(() -> csvToast("CSV is too large to export."));
+                runOnUiThread(() -> csvToast(message("exportSize", "CSV is too large to export.")));
                 return;
             }
             runOnUiThread(() -> {
@@ -145,7 +157,7 @@ public final class MainActivity extends Activity {
                     startActivityForResult(intent, EXPORT_CSV);
                 } catch (ActivityNotFoundException | SecurityException ex) {
                     pendingCsvExport = null;
-                    csvToast("Could not open the save dialog.");
+                    csvToast(message("saveDialog", "Could not open the save dialog."));
                 }
             });
         }
@@ -154,25 +166,29 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public void copyCsv(String csv) {
             if (csv == null || csv.length() > MAX_CLIPBOARD_BYTES
                     || csv.getBytes(StandardCharsets.UTF_8).length > MAX_CLIPBOARD_BYTES) {
-                runOnUiThread(() -> csvToast("Deck is too large to copy. Save the CSV instead."));
+                runOnUiThread(() -> csvToast(message("copySize", "Deck is too large to copy. Save the CSV instead.")));
                 return;
             }
             runOnUiThread(() -> {
                 if (web == null || !APP_URL.equals(web.getUrl())) return;
                 ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
                 if (clipboard == null) {
-                    csvToast("Clipboard is unavailable. Save the CSV instead.");
+                    csvToast(message("clipboard", "Clipboard is unavailable. Save the CSV instead."));
                     return;
                 }
                 try {
                     clipboard.setPrimaryClip(ClipData.newPlainText("ConjuLibre flashcards", csv));
-                    csvToast("CSV copied");
+                    csvToast(message("copied", "CSV copied"));
                 } catch (RuntimeException ex) {
-                    csvToast("Could not copy. Save the CSV instead.");
+                    csvToast(message("copyFailed", "Could not copy. Save the CSV instead."));
                 }
             });
         }
 
+    }
+
+    private String message(String key, String english) {
+        return messages.optString(key, english);
     }
 
     private void csvToast(String message) {
@@ -185,7 +201,7 @@ public final class MainActivity extends Activity {
         if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
         Uri uri = data.getData();
         if (bytes == null || !"content".equals(uri.getScheme())) {
-            csvToast("Export interrupted. Please try again.");
+            csvToast(message("interrupted", "Export interrupted. Please try again."));
             return;
         }
         new Thread(() -> {
@@ -193,12 +209,12 @@ public final class MainActivity extends Activity {
                 if (out == null) throw new java.io.IOException("No output stream");
                 out.write(bytes);
             } catch (Exception ex) {
-                runOnUiThread(() -> csvToast("Could not save CSV."));
+                runOnUiThread(() -> csvToast(message("saveFailed", "Could not save CSV.")));
                 return;
             }
             runOnUiThread(() -> {
                 if (web == null) return;
-                csvToast("CSV saved");
+                csvToast(message("saved", "CSV saved"));
             });
         }, "conjulibre-csv-export").start();
     }
@@ -219,7 +235,7 @@ public final class MainActivity extends Activity {
         } catch (RuntimeException ignored) {
             // Some document providers do not supply a display name.
         }
-        return "Imported deck";
+        return message("deckName", "Imported deck");
     }
 
     @SuppressWarnings("deprecation")
@@ -234,7 +250,7 @@ public final class MainActivity extends Activity {
         if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
         Uri uri = data.getData();
         if (!"content".equals(uri.getScheme())) {
-            csvError("Choose a CSV through the system file picker.");
+            csvError(message("usePicker", "Choose a CSV through the system file picker."));
             return;
         }
         new Thread(() -> {
@@ -245,7 +261,7 @@ public final class MainActivity extends Activity {
                 int n;
                 while ((n = stream.read(buffer)) != -1) {
                     if (output.size() + n > MAX_CSV_BYTES) {
-                        runOnUiThread(() -> csvError("Import text must be no larger than 4 MB."));
+                        runOnUiThread(() -> csvError(message("importSize", "Import text must be no larger than 4 MB.")));
                         return;
                     }
                     output.write(buffer, 0, n);
@@ -262,7 +278,7 @@ public final class MainActivity extends Activity {
                     }
                 });
             } catch (Exception ex) {
-                runOnUiThread(() -> csvError("Could not read the file as UTF-8 CSV."));
+                runOnUiThread(() -> csvError(message("utf8", "Could not read the file as UTF-8 CSV.")));
             }
         }, "conjulibre-csv").start();
     }
@@ -274,7 +290,7 @@ public final class MainActivity extends Activity {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, uri));
             } catch (ActivityNotFoundException ex) {
-                Toast.makeText(this, "No browser available", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, message("browser", "No browser available"), Toast.LENGTH_SHORT).show();
             }
         }
         return true;

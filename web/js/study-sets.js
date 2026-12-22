@@ -21,7 +21,17 @@ function getCustom(id,data=state.study){return data.decks.find(d=>d.id===id)}
 function setExists(id,data=state.study,allowArchived=false){return id==='verbs'||Object.hasOwn(GRAMMAR_BY_ID,id)||!!getCustom(id,data)&& (allowArchived||!getCustom(id,data).archived)}
 function setName(id){return id==='verbs'?tr('set.verbs'):GRAMMAR_BY_ID[id]?.name||getCustom(id)?.name||tr('set.custom')}
 function allSetCards(id,data=state.study){return BUILTIN_CARDS[id]||getCustom(id,data)?.cards||[]}
-function setCards(id){let cards=allSetCards(id);return Object.hasOwn(GRAMMAR_BY_ID,id)&&Array.isArray(state.study.topics[id])?cards.filter(c=>state.study.topics[id].includes(c.topicId)):cards}
+// A saved choice may predate this card language's own word patterns. Include them if patterns are in use at all.
+function chosenTopics(id,cards){
+ const chosen=state.study.topics[id],pattern=t=>t.startsWith('patterns:');
+ const own=[...new Set(cards.map(c=>c.topicId).filter(pattern))];
+ return chosen.some(pattern)&&!own.some(t=>chosen.includes(t))?[...chosen,...own]:chosen;
+}
+function setCards(id){
+ const cards=allSetCards(id);
+ if(!Object.hasOwn(GRAMMAR_BY_ID,id)||!Array.isArray(state.study.topics[id]))return cards;
+ const chosen=new Set(chosenTopics(id,cards));return cards.filter(c=>chosen.has(c.topicId));
+}
 function textField(x,max,required=false){if(typeof x!=='string'||x.length>max||required&&!x.trim())throw Error(tr('error.cardText'));return x}
 function builtInId(set,key,parts){const p=key?.split?.(':');return !!p&&p.length===parts&&GRAMMAR_BY_ID[set].sections.includes(p[0])&&p.slice(1).every(s=>/^[a-z0-9-]{1,40}$/.test(s))}
 function validateStudy(input,seen=true){
@@ -165,9 +175,13 @@ function renderGrammarTopics(){
  main.innerHTML=studyBack(tr('set.grammar'))+'<h1>'+H(setName(id))+'</h1><p class="muted">'+trh('grammar.choose')+'</p><div class="row"><button class="linkbutton" onclick="setAllTopics(true)">'+trh('common.all')+'</button><button class="linkbutton" onclick="setAllTopics(false)">'+trh('common.none')+'</button></div>'+
  GRAMMAR_BY_ID[id].sections.map(section=>'<details class="panel" open><summary>'+H(refById[section][1])+'</summary>'+grammarTopics(id).filter(c=>c.section===section).map(c=>'<label class="checkrow"><input type="checkbox" '+(selectedIds.has(c.topicId)?'checked':'')+' onchange="toggleGrammarTopic(\''+c.topicId+'\',this.checked)"><span>'+H(c.topic)+'</span></label>').join('')+'</details>').join('')+'<button class="primary" onclick="chooseStudySet(\''+id+'\')">'+trh('grammar.start')+'</button>';
 }
-function otherTopics(id){const shown=new Set(grammarTopics(id).map(c=>c.topicId));return (state.study.topics[id]||[]).filter(t=>!shown.has(t))}
-function setAllTopics(on){state.study.topics[grammarConfig]=[...(on?grammarTopics(grammarConfig).map(c=>c.topicId):[]),...otherTopics(grammarConfig)];save();genericCard=null;renderGrammarTopics()}
-function toggleGrammarTopic(topic,on){let id=grammarConfig,ids=new Set(setCards(id).map(c=>c.topicId));if(on)ids.add(topic);else ids.delete(topic);state.study.topics[id]=[...ids,...otherTopics(id)];genericCard=null;save()}
+// Keep choices made in other card languages, unless word patterns are now switched off altogether.
+function saveTopics(id,chosen){
+ const shown=new Set(grammarTopics(id).map(c=>c.topicId)),pattern=t=>t.startsWith('patterns:'),anyPattern=chosen.some(pattern);
+ state.study.topics[id]=[...chosen,...(state.study.topics[id]||[]).filter(t=>!shown.has(t)&&(anyPattern||!pattern(t)))];
+}
+function setAllTopics(on){saveTopics(grammarConfig,on?grammarTopics(grammarConfig).map(c=>c.topicId):[]);save();genericCard=null;renderGrammarTopics()}
+function toggleGrammarTopic(topic,on){let id=grammarConfig,ids=new Set(setCards(id).map(c=>c.topicId));if(on)ids.add(topic);else ids.delete(topic);saveTopics(id,[...ids]);genericCard=null;save()}
 function genericGoalHTML(){
  let today=track(activeSet).days[localDay()]||[0,0],n=today[0]+today[1],goal=state.settings.goal,done=n>=goal;
  return '<section class="goalpanel '+(done?'complete':'')+'" aria-label="'+trh('goal.label')+'">'+goalBarHTML(n,goal,tr('goal.reviewedSet'))+'<div class="row"><b>'+trh('goal.thisSet')+'</b><span class="goalcount">'+n+' <span>/ '+goal+'</span></span></div>'+studySelectorHTML()+'</section>';

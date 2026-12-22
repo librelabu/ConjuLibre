@@ -21,7 +21,7 @@ const visible=html=>html.replace(/^#.*$/gm,' ').replace(/<span class="(?:diff|so
 // 1. No English left on any screen or in any dialog. English-only words come from the source text itself.
 const base=boot({scripts,read});
 const spanish=new Set(base.run("[...verbs.map(v=>v.v),...P,...PL,...REGULAR_PEOPLE,...T.map(t=>t[2]),...REGULAR_EXTRA.map(t=>t[4]),...REFERENCE_DATA.flatMap(s=>s[3].flatMap(t=>t[2].map(e=>e[0]))),...Object.values(NOTES).map(n=>n[1]),...Object.values(USAGE_CLOZE).flatMap(v=>[v[1],v[2]])].join(' ')").toLowerCase().match(/\p{L}+/gu));
-const allowed=new Set(['conjulibre','english','han']); // product name, language name, a Spanish form read aloud
+const allowed=new Set(['conjulibre','english','deutsch','beta','han']); // product name, language name, a Spanish form read aloud
 for(let d=1;d<8;d++)for(const o of [{weekday:'long'},{month:'long'}])allowed.add(new Date(2026,11,d).toLocaleDateString('de-DE',o).toLowerCase());
 const found=new Map();
 for(const android of [false,true])for(const [label,html] of visit(()=>start('xx','yy',{android}),sets)){
@@ -53,7 +53,7 @@ assert.match(last(app),/Your app language is English and your card language is /
 app.run("finishTour();setLanguage('appLanguage','xx')");assert.deepEqual(langs(app),['xx','yy']);assert.match(app.node('main').innerHTML,/<h1>ж/);
 assert.deepEqual(langs(boot({scripts,read,inject,saved:JSON.parse(app.memory['conjulibre-es-v1'])})),['xx','yy']);
 // With one language there is nothing to choose.
-app=boot({scripts,read});assert(!last(app).includes('tourLanguage'));app.run('finishTour()');app.run("page='settings';render()");assert(!app.node('main').innerHTML.includes('languageSettings'));
+app=boot({scripts:scripts.filter(name=>!/^locales\/(?!en\/)/.test(name)),read});assert(!last(app).includes('tourLanguage'));app.run('finishTour()');app.run("page='settings';render()");assert(!app.node('main').innerHTML.includes('languageSettings'));
 app=start('en','en');app.run("page='settings';render()");assert(app.node('main').innerHTML.includes('languageSettings'));
 
 // 5. Switching back and forth restores English exactly and never loses progress or the current card.
@@ -66,7 +66,7 @@ app.run("setLanguage('cardLanguage','yy');setLanguage('appLanguage','xx')");
 assert.equal(app.run('genericCard.id'),cardId);assert.match(app.run('genericCard.front'),/ω/);
 assert.deepEqual(app.read("BUILTIN_CARDS['grammar:words'].filter(c=>c.section==='patterns').map(c=>c.id)"),['patterns:yy-p:yy-1']);
 app.run("chooseStudySet('grammar:words');genericCard=setCards('grammar:words')[0];genericRevealed=true;rateGeneric(true)");
-app.run("grammarConfig='grammar:words';toggleGrammarTopic('patterns:yy-p',true);setAllTopics(false);setAllTopics(true)");
+app.run("grammarConfig='grammar:words';toggleGrammarTopic('patterns:yy-p',true);setAllTopics(true)");
 const stored=JSON.parse(app.memory['conjulibre-es-v1']);
 assert(stored.study.topics['grammar:words'].includes('patterns:j1e6h5'),'Topic choice for another language was dropped');
 const again=boot({scripts,read,inject,saved:stored});again.run("setLanguage('cardLanguage','en');setLanguage('appLanguage','en')");
@@ -74,6 +74,12 @@ assert.deepEqual(again.read(content),before);
 for(const id of ['grammar:connectors','grammar:usage'])assert.deepEqual(again.read('state.study.progress')[id],progress.progress[id]);
 for(const [id,h] of Object.entries(progress.progress['grammar:words'].cards))if(id.startsWith('patterns:'))assert.deepEqual(again.read("state.study.progress['grammar:words'].cards")[id],h);
 assert.deepEqual(again.read('state.history'),app.read('state.history'));
+
+// Choosing topics in one language includes the other language's word patterns until they are switched off.
+app=start('en','yy');app.run("state.study.topics['grammar:words']=['patterns:j1e6h5']");
+assert.deepEqual(app.read("[...new Set(setCards('grammar:words').map(c=>c.topicId))]"),['patterns:yy-p']);
+app.run("grammarConfig='grammar:words';toggleGrammarTopic('patterns:yy-p',false)");assert.deepEqual(app.read("state.study.topics['grammar:words']"),[]);
+app.run("setLanguage('cardLanguage','en')");assert.equal(app.run("setCards('grammar:words').length"),0);
 
 // 6. Partial translations fall back to English, including the infinitive style.
 app=boot({scripts,read,inject:"LOCALES.zz={name:'Zz',tag:'de-DE',infinitive:'{meaning}',messages:{'goal.title':'Ziel','set.decks':{one:'{n} A',other:'{n} B'}},glosses:{ser:'sein'}}",saved:{...profile(ids),settings:{...profile(ids).settings,appLanguage:'zz',cardLanguage:'zz'}}});
@@ -95,4 +101,23 @@ for(const id of base.read('LANGUAGES')){
  for(const [key,m] of Object.entries(l.messages)){assert(Object.hasOwn(messages,key),id+': unknown message '+key);assert.deepEqual(tokens(m),tokens(messages[key]),id+': placeholders in '+key)}
  for(const key of ['language.'+id,'card.recall.'+id])assert(Object.hasOwn(messages,key),'Missing '+key);
 }
+
+// 9. Every shipped translation is complete and well formed, with permanent IDs of its own.
+const original=base.read('ENGLISH'),same=(a,b,what)=>assert.deepEqual(Object.keys(a).sort(),[...b].sort(),what);
+const usedIds=new Set(original.REFERENCE_DATA.flatMap(s=>s[3].flatMap(t=>[t[4],...t[2].map(e=>e[2]).filter(Boolean)])));
+for(const id of base.read('LANGUAGES').filter(id=>id!=='en')){
+ const l=base.read('LOCALES.'+id),keepsName=/^theme\.[\w-]+$/;
+ assert.deepEqual(Object.keys(messages).filter(k=>!(k in l.messages)&&!keepsName.test(k)),[],id+': missing messages');
+ for(const [key,m] of Object.entries(l.messages)){assert(!/[<>]/.test(forms(m).join())&&forms(m).every(x=>x.trim()),id+': '+key);if(!/^(confirm|error)\./.test(key))assert(!forms(m).join().includes('"'),id+': quotes in '+key)}
+ same(l.glosses,base.read('WORDS'),id+' glosses');same(l.pronominal,base.read('Object.keys(PRON_FORMS)'),id+' pronominal');
+ for(const g of [...Object.values(l.glosses),...Object.values(l.pronominal).flat()])assert(g.trim()===g&&g&&!/;\S|;$| \/ \S+;|\|/.test(g),id+': '+g);
+ same(l.tenses,original.T.map(t=>t[0]),id+' tenses');same(l.notes,Object.keys(original.NOTES),id+' notes');same(l.regularRules,Object.keys(original.REGULAR_RULES),id+' rules');same(l.cloze,Object.keys(original.USAGE_CLOZE),id+' prompts');
+ same(l.families,original.FAMILIES.map(f=>f.id),id+' families');same(l.familyNotes,original.FAMILIES.map(f=>f.id),id+' family notes');same(l.groups,original.GRAMMAR_GROUPS.map(g=>g.id),id+' groups');assert.equal(l.tour.length,original.TOUR.length);
+ const topics=original.REFERENCE_DATA.filter(s=>s[0]!=='patterns').flatMap(s=>s[3].map(t=>[s[0]+':'+t[4],t]));
+ same(l.topics,topics.map(t=>t[0]),id+' topics');
+ for(const [key,t] of topics){assert.equal(l.topics[key][3].length,t[2].length,id+': examples in '+key);assert(l.topics[key][1]&&(!t[3]||l.topics[key][2]),id+': '+key)}
+ for(const t of l.patterns)for(const own of [t[4],...t[2].map(e=>e[2])]){assert.match(own,new RegExp('^'+id+'-[0-9-]+$'));assert(!usedIds.has(own),'Reused ID '+own);usedIds.add(own)}
+}
+const native=boot({scripts,read,languages:['de-AT'],android:true});
+assert.deepEqual(langs(native),['de','de']);assert.equal(native.run("verbMeaning('ser')"),'sein (Wesen/Identität)');assert.equal(JSON.parse(native.run("window.sent")).copied,'CSV kopiert');
 console.log('PASS: no untranslated text on any screen, independent app/card languages, device defaults, tour language note, progress kept across switches, English fallback, accent-insensitive search and complete message catalogue.');

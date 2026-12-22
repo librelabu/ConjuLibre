@@ -1,6 +1,6 @@
 # Localization roadmap
 
-ConjuLibre is prepared for several languages but currently ships only English. European Spanish is the fixed study language. The app language and card language can be chosen separately once a second language is registered; until then the language settings and the language note at the end of the tour stay hidden.
+ConjuLibre ships in English and German (beta). European Spanish is the fixed study language. The app language and card language can be chosen separately in Settings.
 
 ## Separate language concerns
 
@@ -29,6 +29,6 @@ New users follow the device language when it is available. Existing users keep E
 6. Add `language.<id>` and `card.recall.<id>` to the English messages.
 7. Have a fluent speaker review the text. Contributions are under GPL-3.0-only or a separately documented compatible licence.
 
-`tests/languages.cjs` checks for untranslated text, placeholders, switching without losing progress, and accent-insensitive search. Text shown by the Android wrapper itself is not translated yet.
+`tests/languages.cjs` checks for untranslated text, placeholders, switching without losing progress, and accent-insensitive search. Messages shown by the Android wrapper come from the same catalogue (`native.*`). Set `beta:true` until a fluent speaker has reviewed the translation. `web/locales/de/` is a complete example.
 
 Early candidate languages can be chosen by contributor interest, rather than promising unsupported locales.

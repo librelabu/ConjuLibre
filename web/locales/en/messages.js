@@ -85,6 +85,7 @@ LOCALES.en={
   "card.recallRule":"Recall the rule or construction",
   "card.openGrammar":"Open grammar reference",
   "card.recall.en":"Recall an English equivalent · {topic}",
+  "card.recall.de":"Recall a German equivalent · {topic}",
 
   "set.verbs":"Verb conjugation",
   "set.custom":"My Decks",
@@ -490,6 +491,21 @@ LOCALES.en={
   "export.copied":"Copied CSV.",
   "export.unavailable":"File export is unavailable in this build. Copy the selected CSV text instead.",
 
+  "native.noPicker":"No file picker available. Paste CSV text instead.",
+  "native.usePicker":"Choose a CSV through the system file picker.",
+  "native.utf8":"Could not read the file as UTF-8 CSV.",
+  "native.exportSize":"CSV is too large to export.",
+  "native.saveDialog":"Could not open the save dialog.",
+  "native.copySize":"Deck is too large to copy. Save the CSV instead.",
+  "native.clipboard":"Clipboard is unavailable. Save the CSV instead.",
+  "native.copied":"CSV copied",
+  "native.copyFailed":"Could not copy. Save the CSV instead.",
+  "native.interrupted":"Export interrupted. Please try again.",
+  "native.saveFailed":"Could not save CSV.",
+  "native.saved":"CSV saved",
+  "native.deckName":"Imported deck",
+  "native.browser":"No browser available",
+
   "strength.0":"Off",
   "strength.1":"Gentle",
   "strength.2":"Moderate",
@@ -533,7 +549,9 @@ LOCALES.en={
   "language.noteSame":"Your app and card language is {name}. You can change this in Settings.",
   "language.noteDifferent":"Your app language is {app} and your card language is {cards}. You can change this in Settings.",
   "language.spanish":"Spanish verbs, forms and examples always stay in Spanish.",
+  "language.beta":"This translation is in beta. Corrections are welcome on {repo}GitHub{/repo}.",
   "language.en":"English",
+  "language.de":"German",
 
   "app.title":"ConjuLibre — Spanish conjugation trainer"
  }
