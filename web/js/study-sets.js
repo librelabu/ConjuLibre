@@ -132,15 +132,23 @@ function practiceWeakestGrammar(){
  const id=weakestGrammarSet();if(id)chooseStudySet(id);
 }
 function lastStudiedDeck(){
- return state.study.decks.filter(d=>!d.archived&&track(d.id).last>0).sort((a,b)=>track(b.id).last-track(a.id).last)[0]?.id||'';
+ return lastStudied(state.study.decks.filter(d=>!d.archived).map(d=>d.id));
 }
 function practiceLastStudiedDeck(){
  const id=lastStudiedDeck();if(id)chooseStudySet(id);
 }
+// The most recently studied set among the given IDs, or '' if none has been studied.
+function lastStudied(ids){
+ return ids.filter(id=>track(id).last>0).sort((a,b)=>track(b).last-track(a).last)[0]||'';
+}
+function lastStudiedGrammar(){return lastStudied(Object.keys(GRAMMAR_BY_ID).filter(id=>setCards(id).length>0))}
+function practiceLastStudiedGrammar(){
+ const id=lastStudiedGrammar();if(id)chooseStudySet(id);
+}
+function quickButton(action,label,id,empty){return `<button class="study-quick small" onclick="${action}()" ${id?'':'disabled'}>${trh(label)}<small>${id?H(setName(id)):trh(empty)}</small></button>`}
 function grammarQuickOptions(){
- const id=weakestGrammarSet();
  const enough=Object.keys(GRAMMAR_BY_ID).some(id=>setCards(id).length&&genericDeckStats(id).recent>=10);
- return `<div class="practice-shortcuts single-shortcut"><button class="study-quick small" onclick="practiceWeakestGrammar()" ${id?'':'disabled'}>${trh('quick.weakestSet')}<small>${id?H(setName(id)):enough?tr('quick.noWeakSets'):tr('quick.needReviews')}</small></button></div>`;
+ return `<div class="practice-shortcuts">${quickButton('practiceLastStudiedGrammar','quick.lastSet',lastStudiedGrammar(),'quick.noSets')}${quickButton('practiceWeakestGrammar','quick.weakestSet',weakestGrammarSet(),enough?'quick.noWeakSets':'quick.needReviews')}</div>`;
 }
 function weakestDeck(){
  return weakestGenericSets(state.study.decks.filter(d=>!d.archived).map(d=>genericDeckStats(d.id)))[0]?.id||'';
@@ -150,8 +158,8 @@ function practiceWeakestDeck(){
 }
 function customQuickOptions(){
  const active=state.study.decks.filter(d=>!d.archived);if(!active.length)return '';
- const last=lastStudiedDeck(),weak=weakestDeck(),enough=active.some(d=>genericDeckStats(d.id).recent>=10);
- return `<div class="practice-shortcuts"><button class="study-quick small" onclick="practiceLastStudiedDeck()" ${last?'':'disabled'}>${trh('quick.lastDeck')}<small>${last?H(setName(last)):trh('quick.noDecks')}</small></button><button class="study-quick small" onclick="practiceWeakestDeck()" ${weak?'':'disabled'}>${trh('quick.weakestDeck')}<small>${weak?H(setName(weak)):trh(enough?'quick.noWeakDecks':'quick.needReviews')}</small></button></div>`;
+ const enough=active.some(d=>genericDeckStats(d.id).recent>=10);
+ return `<div class="practice-shortcuts">${quickButton('practiceLastStudiedDeck','quick.lastDeck',lastStudiedDeck(),'quick.noDecks')}${quickButton('practiceWeakestDeck','quick.weakestDeck',weakestDeck(),enough?'quick.noWeakDecks':'quick.needReviews')}</div>`;
 }
 // One card per category, with its shortcuts nested inside.
 function studyGroup(html){return '<section class="study-group">'+html+'</section>'}

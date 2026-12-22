@@ -111,6 +111,8 @@ LOCALES.en={
   "quick.noWeakTenses":"No weak tenses yet",
   "quick.needReviews":"More reviews needed",
   "quick.noWeakPairs":"No weak pairs yet",
+  "quick.lastSet":"Last studied set",
+  "quick.noSets":"No sets studied yet",
   "quick.weakestSet":"Weakest set",
   "quick.noWeakSets":"No weak sets to review",
   "quick.lastDeck":"Last studied deck",
@@ -579,6 +581,7 @@ LOCALES.en={
   "language.en":"English",
   "language.de":"German",
   "language.fr":"French",
+  "language.it":"Italian",
 
   "app.title":"ConjuLibre — Spanish conjugation trainer"
  }

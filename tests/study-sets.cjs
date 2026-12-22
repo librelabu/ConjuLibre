@@ -45,7 +45,12 @@ assert.equal(run('weakestGrammarSet()'),'');assert(run('grammarQuickOptions().in
 assert.equal(run('lastStudiedDeck()'),'');assert.equal(run('customQuickOptions()'),'');assert(node('main').innerHTML.includes('Create your first deck'));assert(!node('main').innerHTML.includes('Import CSV'));
 run("track('grammar:usage',true).days[localDay()]=[1,9]");
 assert.equal(run('weakestGrammarSet()'),'grammar:usage');
-assert(!run('grammarQuickOptions().includes("disabled")'));
+// Last studied set: empty until something is studied, then the most recent one; decks never count.
+assert.equal(run('lastStudiedGrammar()'),'');assert(run('grammarQuickOptions().includes("No sets studied yet")'));
+run("track('grammar:words',true).last=5;track('grammar:usage',true).last=9");assert.equal(run('lastStudiedGrammar()'),'grammar:usage');
+run("track('grammar:words').last=12;track('custom:d-x',true).last=99");assert.equal(run('lastStudiedGrammar()'),'grammar:words');
+assert(!run('grammarQuickOptions().includes("disabled")'));assert(run('grammarQuickOptions().includes("Last studied set")'));
+run('practiceLastStudiedGrammar()');assert.equal(run('activeSet'),'grammar:words');assert.equal(run('studyView'),'card');run("delete state.study.progress['grammar:words'];delete state.study.progress['custom:d-x']");
 run('practiceWeakestGrammar()');assert.equal(run('activeSet'),'grammar:usage');assert.equal(run('studyView'),'card');
 run("delete state.study.progress['grammar:usage'];chooseStudySet('verbs');openStudyView('hub')");
 run('openPracticeSettings()');assert.equal(run('page'),'settings');assert(node('main').innerHTML.includes('id="practiceSettings"'));assert(node('practiceSettings').scrolled);

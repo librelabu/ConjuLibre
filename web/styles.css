@@ -534,7 +534,6 @@ body[data-page="study"] .focus-english.focus-english-only{font-family:Nunito,sys
 .study-quick:disabled{opacity:1;color:var(--sub);background:var(--paper)}
 .practice-settings-link{grid-column:1/-1;justify-self:start;min-height:44px;margin-bottom:-6px;text-align:left;padding:5px 2px;color:var(--sub);font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 #practiceSettings{scroll-margin-top:12px}
-.practice-shortcuts.single-shortcut{grid-template-columns:1fr}
 
 /* Reserve additional goal space for comfortable typography. */
 :root[data-density=comfortable] body[data-page="study"] main[data-has-card="true"]{
