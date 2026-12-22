@@ -39,7 +39,7 @@ ConjuLibre helps you learn the Spanish spoken in Spain, *vosotros* included. Rev
 - Backups that you control. Your progress never leaves your device unless you export it.
 
 **Make it yours**
-- Twelve light and dark themes, two text sizes and a choice of what opens at launch.
+- Twelve light and dark themes, or one with your own colours, plus two text sizes and a choice of what opens at launch.
 
 ## Languages
 

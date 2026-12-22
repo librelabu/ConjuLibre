@@ -549,3 +549,19 @@ body[data-page="study"] .focus-english.focus-english-only{font-family:Nunito,sys
 #languageSettings>.muted:last-child{margin-top:14px}
 @media(max-width:350px){#languageSettings .launch-choice{display:block}#languageSettings .launch-choice select{display:block;width:100%;max-width:100%;margin-top:4px}}
 @media(max-width:350px){.study-history-tabs .opt,.verb-filters .opt{padding-left:3px;padding-right:3px}:root:not(:lang(en)) .study-history-tabs .opt{font-size:12px}#weightChoice{min-width:0;flex:1}.history-weak-pairs,.backuptext+.row{flex-wrap:wrap}}
+/* Custom theme editor. */
+.custom-theme{margin-top:12px;padding:4px 12px;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
+.custom-theme .launch-choice{margin:8px 0}
+.custom-color{display:flex;align-items:center;gap:10px;min-height:52px;border-top:1px solid var(--line)}
+.custom-color label{flex:1;min-width:0;overflow-wrap:anywhere;hyphens:auto;line-height:1.25}
+.themechoice .themename{overflow-wrap:anywhere}
+.custom-hex{width:88px;min-height:36px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:13px ui-monospace,Menlo,Consolas,monospace}
+.custom-color input[type=color]{width:44px;height:44px;flex:none;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer}
+.custom-color input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.custom-color input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
+.custom-contrast{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px;padding:10px 12px;border-radius:10px;background:#fff3cd;color:#3d2f00;font-size:13px}
+/* Fixed colours: this must stay readable when the chosen ones are not. */
+.custom-contrast button{background:#3d2f00;color:#fff;border-color:#3d2f00}
+.custom-contrast[hidden]{display:none}
+.custom-contrast button{flex:none}
+@media(max-width:350px){.custom-color{gap:7px}.custom-hex{width:78px;padding:4px 5px;font-size:12px}.themechoice .themename{font-size:12.5px}}

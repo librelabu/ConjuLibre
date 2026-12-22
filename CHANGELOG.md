@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Create a custom theme from your own colours, starting from any built-in theme, with a contrast check.
 - Rewrite the README, add a development guide and refresh the store screenshots.
 - Add French (beta): interface, verb meanings, grammar cards, explanations and French-to-Spanish word patterns.
 - Show each practice category as its own card with its shortcuts inside, and add a weakest deck shortcut to My Decks.
