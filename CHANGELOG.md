@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Store permanent IDs for built-in grammar topics and cards, identical to the existing ones, so text can be corrected or translated without losing study progress.
+
 ## 1.1.2
 - Organize the web source into separate local scripts, styles, data, English learning resources and assets; preserve study data, offline behavior and a generated single-file HTML option.
 - Simplify the practice toolbar with one study-set icon, consistent study labels, a continuous daily goal bar and a solid hidden-answer line.

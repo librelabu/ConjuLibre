@@ -13,7 +13,7 @@ ConjuLibre currently uses English as the interface, translation and explanation 
 
 The ranked verb catalogue is in `web/data/verbs.js`; the curated pronominal entry keys are in `web/data/pronominal.js`. English definitions are in `web/locales/en/verb-glosses.js` and reference, tense and grammar content in `web/locales/en/reference.js`. The conjugation engine and application logic are in `web/js/`. This is a source refactor only: no locale switch or translated interface has been added.
 
-**Keep review identifiers independent of translations.** Existing grammar IDs are derived from English headings and examples. Before introducing a second learning language, assign immutable explicit topic/card IDs equal to the existing English IDs, and map translations to those IDs. Test migration and topic selection against existing backups; never hash translated strings to create new IDs for existing cards.
+**Keep review identifiers independent of translations.** Every built-in grammar topic and card has a permanent ID stored in `web/locales/en/reference.js`, equal to the ID used by earlier releases, so existing progress and backups keep working. Displayed text can be reworded or translated freely. Never change, reuse or remove a released ID; give new topics and examples new unique IDs. Map translations to these IDs. `tests/grammar-ids.cjs` checks every released ID, progress, topic selections and backup restore.
 
 ## Proposed implementation
 

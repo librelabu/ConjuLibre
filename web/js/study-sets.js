@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Grammar/custom practice, validation, deck management and adaptive scheduling.
 const GRAMMAR_BY_ID=Object.fromEntries(GRAMMAR_GROUPS.map(g=>['grammar:'+g.id,g]));
-function stableCardId(s){let h=2166136261;for(const ch of s){h=Math.imul(h^ch.codePointAt(0),16777619)}return (h>>>0).toString(36)}
+// Card and topic IDs come from permanent IDs in the reference data, never from displayed text.
 function grammarCards(group){
  return group.sections.flatMap(section=>refById[section][3].flatMap((t,topic)=>{
-  const topicId=section+':'+stableCardId(t[0]);
-  const examples=t[2].map(ex=>ex.join(' — ')).join('\n');
+  const topicId=section+':'+t[4];
+  const examples=t[2].map(ex=>ex[0]+' — '+ex[1]).join('\n');
   if(['connectors','patterns','affixes'].includes(section))return t[2].map(ex=>({
-   id:topicId+':'+stableCardId(ex[0]+'\n'+ex[1]),topicId,topic:t[0],section,topicIndex:topic,
+   id:topicId+':'+ex[2],topicId,topic:t[0],section,topicIndex:topic,
    front:ex[1],back:ex[0],hint:section==='connectors'?'Recall a Spanish equivalent · '+t[0]:t[0],note:t[1]+(t[3]?'\n'+t[3]:'')
   }));
-  const fill=USAGE_CLOZE[section+':'+t[0]];
+  const fill=USAGE_CLOZE[topicId];
   return [{id:topicId+':rule',topicId,topic:t[0],section,topicIndex:topic,front:fill?fill[0]:t[0],back:fill?fill[2]:t[1],hint:fill?fill[1]:'Recall the rule or construction',note:fill?t[1]+(t[3]?'\n'+t[3]:''):examples+(t[3]?'\n'+t[3]:'')}];
  }));
 }
