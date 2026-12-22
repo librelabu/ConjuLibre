@@ -115,6 +115,8 @@ LOCALES.en={
   "quick.noWeakSets":"No weak sets to review",
   "quick.lastDeck":"Last studied deck",
   "quick.noDecks":"No decks studied yet",
+  "quick.weakestDeck":"Weakest deck",
+  "quick.noWeakDecks":"No weak decks to review",
 
   "grammar.title":"Grammar practice",
   "grammar.topicsFor":"Choose topics for {name}",
@@ -553,6 +555,7 @@ LOCALES.en={
   "language.beta":"This translation is in beta. Corrections are welcome on {repo}GitHub{/repo}.",
   "language.en":"English",
   "language.de":"German",
+  "language.fr":"French",
 
   "app.title":"ConjuLibre — Spanish conjugation trainer"
  }

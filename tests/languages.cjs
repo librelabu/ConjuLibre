@@ -21,7 +21,7 @@ const visible=html=>html.replace(/^#.*$/gm,' ').replace(/<span class="(?:diff|so
 // 1. No English left on any screen or in any dialog. English-only words come from the source text itself.
 const base=boot({scripts,read});
 const spanish=new Set(base.run("[...verbs.map(v=>v.v),...P,...PL,...REGULAR_PEOPLE,...T.map(t=>t[2]),...REGULAR_EXTRA.map(t=>t[4]),...REFERENCE_DATA.flatMap(s=>s[3].flatMap(t=>t[2].map(e=>e[0]))),...Object.values(NOTES).map(n=>n[1]),...Object.values(USAGE_CLOZE).flatMap(v=>[v[1],v[2]])].join(' ')").toLowerCase().match(/\p{L}+/gu));
-const allowed=new Set(['conjulibre','english','deutsch','beta','han']); // product name, language name, a Spanish form read aloud
+const allowed=new Set(['conjulibre','english','deutsch','français','beta','han']); // product name, language name, a Spanish form read aloud
 for(let d=1;d<8;d++)for(const o of [{weekday:'long'},{month:'long'}])allowed.add(new Date(2026,11,d).toLocaleDateString('de-DE',o).toLowerCase());
 const found=new Map();
 for(const android of [false,true])for(const [label,html] of visit(()=>start('xx','yy',{android}),sets)){
@@ -122,4 +122,5 @@ const german=boot({scripts,read,languages:['de']});german.run("finishTour();page
 assert.equal(german.labels[4].lastChild.textContent,'Einstell.');assert(german.node('main').innerHTML.includes('aria-label="Unregelmäßig"'));
 const native=boot({scripts,read,languages:['de-AT'],android:true});
 assert.deepEqual(langs(native),['de','de']);assert.equal(native.run("verbMeaning('ser')"),'sein (Wesen/Identität)');assert.equal(JSON.parse(native.run("window.sent")).copied,'CSV kopiert');
+const french=boot({scripts,read,languages:['fr-CA']});assert.deepEqual(langs(french),['fr','fr']);assert.equal(french.run("verbMeaning('tener')"),'avoir\u00a0; posséder');assert(french.run("byVerb.tener.search.includes('; posséder')"));
 console.log('PASS: no untranslated text on any screen, independent app/card languages, device defaults, tour language note, progress kept across switches, English fallback, accent-insensitive search and complete message catalogue.');

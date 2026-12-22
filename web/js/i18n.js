@@ -38,8 +38,8 @@ function verbSense(id){
  const base=baseVerb(id),pick=(l,g)=>g.pronominal?.[base]?.[id===base?0:1]||(id===base||!PRONOMINAL_VARIANTS.has(base)?g.glosses?.[base]:undefined);
  const own=cardLang==='en'?undefined:pick(cardLang,LOCALES[cardLang]);
  const gloss=own||pick('en',{glosses:GLOSSES,pronominal:PRON_FORMS})||'',pattern=(own?LOCALES[cardLang]:LOCALES.en).infinitive;
- const write=g=>pattern.replace('{meaning}',()=>g);
- return {meaning:write(gloss),search:gloss.split('; ').map(write).join('; ')};
+ const separator=own&&LOCALES[cardLang].separator||'; ',write=g=>pattern.replace('{meaning}',()=>g);
+ return {meaning:write(gloss.split('; ').join(separator)),search:gloss.split('; ').map(write).join('; ')};
 }
 function verbMeaning(v){return byVerb[v]?.meaning||verbSense(v).meaning}
 

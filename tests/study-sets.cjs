@@ -119,7 +119,10 @@ run("chooseStudySet('grammar:usage')");assert(!node('main').innerHTML.includes('
 assert(run("reversibleSet('grammar:words')"));
 run('chooseStudySet(deck)');assert(node('main').innerHTML.includes('My Decks: Test &lt;deck&gt;'));
 run('flipGeneric();rateGeneric(true)');assert.equal(run('Object.values(track(deck).cards)[0].known'),1);assert.equal(run('JSON.stringify(state.history)'),baseHistory);
-assert.equal(run('lastStudiedDeck()'),id);assert(run('customQuickOptions().includes("Last studied deck")'));assert(!run('customQuickOptions().includes("Import CSV")'));
+assert.equal(run('lastStudiedDeck()'),id);
+// The weakest deck needs enough recent answers and at least one miss; archived decks never count.
+const realProgress=run('JSON.stringify(state.study.progress)');run(`state.study.progress['${id}'].days={[localDay()]:[4,4]}`);assert.equal(run('weakestDeck()'),'');assert(run('customQuickOptions().includes("More reviews needed")'));run(`state.study.progress['${id}'].days={[localDay()]:[4,8]}`);assert.equal(run('weakestDeck()'),id);run(`getCustom('${id}').archived=true`);assert.equal(run('weakestDeck()'),'');run(`getCustom('${id}').archived=false;state.study.progress=${realProgress}`);
+assert(run('customQuickOptions().includes("Last studied deck")'));assert(!run('customQuickOptions().includes("Import CSV")'));
 run('openStudyView("hub");practiceLastStudiedDeck()');assert.equal(run('activeSet'),id);assert.equal(run('studyView'),'card');
 run('setPrimary(deck);nav("history");setHistoryScope("custom")');
 assert(node('main').innerHTML.includes('Test &lt;deck&gt;'));assert(node('main').innerHTML.includes('Deck breakdown'));assert(!node('main').innerHTML.includes('Card rankings'));

@@ -28,7 +28,7 @@ ConjuLibre is the open-source successor to the personal Verbo study app. The stu
 - Dark/light themes, compact/comfortable typography, back navigation and optional local Spanish pronunciation.
 - No ads, accounts, analytics or Android internet permission.
 
-The interface and card translations are available in English and German (beta), chosen separately in Settings; the target language is Spanish. See the [localization guide](docs/LOCALIZATION.md) to correct a translation or add a language.
+The interface and card translations are available in English, German (beta) and French (beta), chosen separately in Settings; the target language is Spanish. See the [localization guide](docs/LOCALIZATION.md) to correct a translation or add a language.
 
 ## Installation
 
@@ -54,7 +54,7 @@ The browser/PWA and Android WebView use the same local files. There is no JavaSc
 - `web/styles.css` and `web/assets/` — themes, Nunito fonts and tour screenshots.
 - `web/js/conjugation.js` — European Spanish conjugation rules.
 - `web/data/` — licensed ranked catalogue, stable pronominal keys, family definitions, offline notices and screenshot metadata.
-- `web/locales/en/` and `web/locales/de/` — interface text, verb meanings, tense labels and grammar/reference content in English and German.
+- `web/locales/en/`, `web/locales/de/` and `web/locales/fr/` — interface text, verb meanings, tense labels and grammar/reference content in each language.
 - `web/js/` — state, review logic, library, navigation, settings, CSV decks, history and startup.
 
 After changing a bundled web asset, run `node scripts/update-web-cache.cjs` to refresh the explicit offline allowlist and cache key. The offline test verifies both. Existing PWA clients can finish using the previous version before an updated worker becomes active; close and reopen all app windows to receive the new version.

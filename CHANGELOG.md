@@ -1,7 +1,9 @@
 # Changelog
 
 ## Unreleased
-- Redesign grammar and My Decks cards to match the verb card: larger balanced text, topic tag on the divider, fill-in sentences with the answer highlighted, and matching rating buttons.
+- Add French (beta): interface, verb meanings, grammar cards, explanations and French-to-Spanish word patterns.
+- Show each practice category as its own card with its shortcuts inside, and add a weakest deck shortcut to My Decks.
+- Redesign grammar and My Decks cards to match the verb card: larger balanced text, fill-in sentences with the answer highlighted, and matching rating buttons.
 
 ## 1.2.0
 - Store permanent IDs for built-in grammar topics and cards, identical to the existing ones, so text can be corrected or translated without losing study progress.

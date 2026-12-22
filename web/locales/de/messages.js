@@ -121,8 +121,10 @@ LOCALES.de={
   "quick.noWeakPairs":"Noch keine",
   "quick.weakestSet":"Schwächstes Set",
   "quick.noWeakSets":"Keine schwachen Sets",
-  "quick.lastDeck":"Zuletzt gelerntes Deck",
-  "quick.noDecks":"Noch kein Deck gelernt",
+  "quick.lastDeck":"Letztes Deck",
+  "quick.noDecks":"Noch keins",
+  "quick.weakestDeck":"Schwächstes Deck",
+  "quick.noWeakDecks":"Keine schwachen",
 
   "grammar.title":"Grammatik üben",
   "grammar.topicsFor":"Themen für {name} wählen",
@@ -552,6 +554,7 @@ LOCALES.de={
   "language.beta":"Diese Übersetzung ist noch in der Beta-Phase. Korrekturen sind auf {repo}GitHub{/repo} willkommen.",
   "language.en":"Englisch",
   "language.de":"Deutsch",
+  "language.fr":"Französisch",
 
   "app.title":"ConjuLibre – Spanische Verben konjugieren"
  }

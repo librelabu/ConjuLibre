@@ -468,7 +468,7 @@ body[data-page="history"] .history-ranking-title{overflow-wrap:anywhere}
 body[data-page="study"] .focus-verb,body[data-page="study"] .focus-solution{overflow-wrap:anywhere;max-width:100%}
 .csv-preview-row{display:flex;flex-direction:column;gap:4px;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-wrap}
 .csv-preview-row:last-of-type{margin-bottom:10px}
-/* Grammar and custom cards share the verb card's proportions: prompt above, tag on the divider, answer below. */
+/* Grammar and custom cards share the verb card's proportions: prompt above the divider, answer below. */
 body[data-page="study"] .generic-card .focus-prompt{justify-content:safe center;overflow:auto;padding:48px 20px 26px;gap:8px}
 .generic-front,.generic-answer,.generic-hint,.generic-note{white-space:pre-wrap;overflow-wrap:anywhere}
 .generic-front,.generic-hint{flex:none;max-width:100%}
@@ -482,8 +482,6 @@ body[data-page="study"] .generic-card .focus-answer{min-height:0;overflow:visibl
 .gap-line{display:inline-block;width:2.1em;height:2px;margin:0 .12em;vertical-align:-.08em;background:var(--ui)}
 .gap-fill{background:none;color:var(--ui)}
 .generic-note{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:400;line-height:1.42;color:var(--sub);text-wrap:pretty}
-.generic-tag{--tense:var(--ui)}
-.generic-tag .tense-label{max-width:min(100%,270px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .text-xl{font-size:clamp(32px,9.2vw,48px)}.text-l{font-size:clamp(25px,7vw,36px)}.text-m{font-size:clamp(20px,5.4vw,27px)}.text-s{font-size:clamp(17px,4.6vw,21px)}
 .generic-answer .text-xl{font-size:clamp(29px,8.2vw,43px)}.generic-answer .text-l{font-size:clamp(23px,6.4vw,32px)}.generic-answer .text-m{font-size:clamp(19px,5vw,25px)}
 body[data-page="study"] .generic-card[aria-expanded=true] .focus-answer::after{display:none}
@@ -527,13 +525,16 @@ body[data-page="study"] .focus-english.focus-english-only{font-family:Nunito,sys
 /* Primary study categories read as headings; shortcuts remain subordinate. */
 .study-directory-row .ref-row-label strong{font-size:18px;font-weight:700;line-height:1.28}
 :root[data-density=comfortable] .study-directory-row .ref-row-label strong{font-size:20px}
-.practice-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--paper)}
-.practice-shortcuts:last-child{border-bottom:0}
+/* Each category is one card. Its shortcuts hang from the heading on a guide line. */
+.study-group{margin:0 0 12px;border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden}
+.study-group .ref-row{border-bottom:0}
+.study-group .ref-row+.ref-row{border-top:1px solid var(--line)}
+.practice-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 13px 13px 15px;padding:2px 0 2px 13px;border-left:2px solid color-mix(in srgb,var(--ui) 35%,var(--line))}
 .study-quick{min-height:44px;background:var(--bg);font-size:12px;font-weight:600;padding:8px 5px}
 :root[data-density=comfortable] .study-quick{font-size:14px}
 .study-quick small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;color:var(--sub);font-size:11px;font-weight:400}
 .study-quick:disabled{opacity:1;color:var(--sub);background:var(--paper)}
-.practice-settings-link{grid-column:1/-1;min-height:44px;text-align:left;padding:5px 2px;color:var(--sub);font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.practice-settings-link{grid-column:1/-1;justify-self:start;min-height:44px;margin-bottom:-6px;text-align:left;padding:5px 2px;color:var(--sub);font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 #practiceSettings{scroll-margin-top:12px}
 .practice-shortcuts.single-shortcut{grid-template-columns:1fr}
 
@@ -547,4 +548,4 @@ body[data-page="study"] .focus-english.focus-english-only{font-family:Nunito,sys
 #languageSettings .muted{margin:4px 0 0}
 #languageSettings>.muted:last-child{margin-top:14px}
 @media(max-width:350px){#languageSettings .launch-choice{display:block}#languageSettings .launch-choice select{display:block;width:100%;max-width:100%;margin-top:4px}}
-@media(max-width:350px){.study-history-tabs .opt,.verb-filters .opt{padding-left:3px;padding-right:3px}:root:lang(de) .study-history-tabs .opt{font-size:12px}.history-weak-pairs,.backuptext+.row{flex-wrap:wrap}}
+@media(max-width:350px){.study-history-tabs .opt,.verb-filters .opt{padding-left:3px;padding-right:3px}:root:not(:lang(en)) .study-history-tabs .opt{font-size:12px}#weightChoice{min-width:0;flex:1}.history-weak-pairs,.backuptext+.row{flex-wrap:wrap}}
