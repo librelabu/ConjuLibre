@@ -81,11 +81,8 @@ LOCALES.en={
   "card.tap":"Tap to show answer",
   "card.missed":"Didn't know",
   "card.known":"Knew it",
-  "card.recallSpanish":"Recall a Spanish equivalent · {topic}",
   "card.recallRule":"Recall the rule or construction",
   "card.openGrammar":"Open grammar reference",
-  "card.recall.en":"Recall an English equivalent · {topic}",
-  "card.recall.de":"Recall a German equivalent · {topic}",
 
   "set.verbs":"Verb conjugation",
   "set.custom":"My Decks",

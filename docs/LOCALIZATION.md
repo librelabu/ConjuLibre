@@ -26,7 +26,7 @@ New users follow the device language when it is available. Existing users keep E
 3. App-language content: `tenses`, `moods`, `groups`, `families`, `sections` and `tour`.
 4. Card-language content: `glosses` and `pronominal` by infinitive, `notes`, `regularRules`, `regularExtra`, `familyNotes`, `cloze`, and `topics` keyed by section and permanent topic ID as `[title, rule, note, [example meanings]]`. Never translate the Spanish examples.
 5. `patterns` replaces the English-to-Spanish ending comparisons with ones for that language. Give these topics and examples new permanent IDs that start with the language ID, such as `de-1`.
-6. Add `language.<id>` and `card.recall.<id>` to the English messages.
+6. Add `language.<id>` to the English messages.
 7. Have a fluent speaker review the text. Contributions are under GPL-3.0-only or a separately documented compatible licence.
 
 `tests/languages.cjs` checks for untranslated text, placeholders, switching without losing progress, and accent-insensitive search. Messages shown by the Android wrapper come from the same catalogue (`native.*`). Set `beta:true` until a fluent speaker has reviewed the translation. `web/locales/de/` is a complete example.

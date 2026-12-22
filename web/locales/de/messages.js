@@ -89,11 +89,8 @@ LOCALES.de={
   "card.tap":"Tippen, um die Antwort zu sehen",
   "card.missed":"Nicht gewusst",
   "card.known":"Gewusst",
-  "card.recallSpanish":"Nenne die spanische Entsprechung · {topic}",
   "card.recallRule":"Nenne die Regel oder Konstruktion",
   "card.openGrammar":"Grammatikreferenz öffnen",
-  "card.recall.en":"Nenne die englische Entsprechung · {topic}",
-  "card.recall.de":"Nenne die deutsche Entsprechung · {topic}",
 
   "set.verbs":"Verbkonjugation",
   "set.custom":"Meine Decks",

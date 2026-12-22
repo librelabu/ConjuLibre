@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Redesign grammar and My Decks cards to match the verb card: larger balanced text, topic tag on the divider, fill-in sentences with the answer highlighted, and matching rating buttons.
+
 ## 1.2.0
 - Store permanent IDs for built-in grammar topics and cards, identical to the existing ones, so text can be corrected or translated without losing study progress.
 - Add German (beta): interface, verb meanings, grammar cards, explanations and German-to-Spanish word patterns.

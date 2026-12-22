@@ -9,7 +9,7 @@ const inject=`{
  const fake=c=>s=>String(s).replace(/\\{\\/?\\w+\\}|\\p{L}/gu,x=>x[0]==='{'?x:c);
  const every=(o,f)=>typeof o==='string'?f(o):Array.isArray(o)?o.map(x=>every(x,f)):Object.fromEntries(Object.entries(o).map(([k,v])=>[k,every(v,f)]));
  const topics=f=>Object.fromEntries(REFERENCE_DATA.flatMap(([id,,,list])=>list.map(t=>[id+':'+t[4],[f(t[0]),f(t[1]),f(t[3]),t[2].map(e=>f(e[1]))]])));
- const make=c=>{const f=fake(c);return {name:f('Name'),tag:'de-DE',infinitive:'{meaning}',messages:{...every(LOCALES.en.messages,f),'language.xx':f('lang'),'language.yy':f('lang'),'card.recall.xx':f('Recall')+' {topic}','card.recall.yy':f('Recall')+' {topic}'},
+ const make=c=>{const f=fake(c);return {name:f('Name'),tag:'de-DE',infinitive:'{meaning}',messages:{...every(LOCALES.en.messages,f),'language.xx':f('lang'),'language.yy':f('lang')},
   tenses:Object.fromEntries(T.map(t=>[t[0],f(t[1])])),moods:Object.fromEntries(T.map(t=>[t[3],f(t[3])])),tour:TOUR.map(t=>[f(t[0]),f(t[1]),f('alt')]),groups:Object.fromEntries(GRAMMAR_GROUPS.map(g=>[g.id,f(g.name)])),families:Object.fromEntries(FAMILIES.map(x=>[x.id,f(x.title)])),familyNotes:Object.fromEntries(FAMILIES.map(x=>[x.id,f(x.note)])),
   sections:Object.fromEntries(REFERENCE_DATA.map(s=>[s[0],[f(s[1]),f(s[2])]])),topics:topics(f),notes:Object.fromEntries(Object.entries(NOTES).map(([k,n])=>[k,[f(n[0]),f(n[2])]])),regularRules:every(REGULAR_RULES,f),regularExtra:REGULAR_EXTRA.map(t=>[f(t[0]),f(t[1]),f(t[3]),t[2].map(e=>f(e[1]))]),cloze:Object.fromEntries(Object.entries(USAGE_CLOZE).map(([k,v])=>[k,f(v[0])])),
   glosses:every(GLOSSES,f),pronominal:every(PRON_FORMS,f),patterns:[[f('Pattern'),f('Rule'),[['normalmente',f('normal'),c==='ж'?'xx-1':'yy-1']],'',c==='ж'?'xx-p':'yy-p']]}};
@@ -99,7 +99,7 @@ for(const [key,m] of Object.entries(messages)){assert(!/[<>]/.test(forms(m).join
 for(const id of base.read('LANGUAGES')){
  const l=base.read('LOCALES['+JSON.stringify(id)+']');
  for(const [key,m] of Object.entries(l.messages)){assert(Object.hasOwn(messages,key),id+': unknown message '+key);assert.deepEqual(tokens(m),tokens(messages[key]),id+': placeholders in '+key)}
- for(const key of ['language.'+id,'card.recall.'+id])assert(Object.hasOwn(messages,key),'Missing '+key);
+ for(const key of ['language.'+id])assert(Object.hasOwn(messages,key),'Missing '+key);
 }
 
 // 9. Every shipped translation is complete and well formed, with permanent IDs of its own.
