@@ -599,7 +599,10 @@ body[data-page="study"].has-update main{min-height:calc(100dvh - 48px - env(safe
 .swipe-main{flex:0 0 100%;min-width:0;display:flex;align-items:center;gap:8px;padding:14px 6px 14px 14px;scroll-snap-align:start}
 .deck-text{flex:1;min-width:0;overflow-wrap:anywhere}
 .deck-text h2{margin:0 0 2px}
-.deck-more{width:44px;height:44px;flex:none;padding:0;border:0;background:none;color:var(--sub);font-size:22px;line-height:1}
+/* A thin handle hints at the swipe and opens the actions for mouse and keyboard users. */
+.deck-more{width:28px;height:44px;flex:none;margin-right:-6px;padding:0;border:0;background:none;display:grid;place-items:center}
+.deck-more:before{content:"";width:3px;height:22px;border-radius:3px;background:var(--sub);opacity:.4}
+.deck-more:hover:before,.deck-more:focus-visible:before{opacity:1}
 .swipe-actions{flex:none;display:flex;scroll-snap-align:end}
 .swipe-actions button{width:84px;padding:4px;border:0;border-radius:0;font-size:13px;font-weight:650;overflow-wrap:anywhere;hyphens:auto}
 .swipe-actions button:focus-visible{outline-offset:-3px}
