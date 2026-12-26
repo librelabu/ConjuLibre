@@ -631,3 +631,30 @@ body[data-view=edit] .deck-undo{bottom:calc(139px + env(safe-area-inset-bottom))
 .editor-add{position:sticky;bottom:calc(63px + env(safe-area-inset-bottom));z-index:3;padding:8px 0;background:var(--bg)}
 .editor-add button{width:100%;min-height:48px}
 #editorCards .editor-card{scroll-margin-bottom:150px}
+/* Selecting several decks. */
+.swipe-main{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.select-hint{text-align:center;font-size:13px}
+.select-head span{display:flex;gap:14px}
+.select-head .linkbutton{min-height:44px}
+.select-deck{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:10px;padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--paper);color:var(--ink);text-align:left;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.select-deck[aria-checked=true]{border-color:var(--ui);background:var(--selected)}
+.select-deck strong,.select-deck small{display:block}
+.select-deck small{color:var(--sub);font-weight:400}
+.select-deck[aria-checked=true] small{color:var(--ink)}
+.select-mark{display:grid;place-items:center;flex:none;width:24px;height:24px;border:2px solid var(--sub);border-radius:50%;font-size:14px;line-height:1}
+.select-deck[aria-checked=true] .select-mark{border-color:var(--ui);background:var(--ui);color:var(--primary-ink)}
+.select-bar{position:fixed;left:0;right:0;bottom:calc(63px + env(safe-area-inset-bottom));z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:540px;margin:auto;padding:8px 14px;background:var(--bg);border-top:1px solid var(--line)}
+.select-bar button{min-height:48px;padding:4px;font-size:13px;font-weight:650;overflow-wrap:anywhere;hyphens:auto}
+body[data-view=select][data-page=study] main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+.deck-undo button span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow-wrap:anywhere}
+.export-choice{grid-column:1/-1;display:grid;gap:8px;margin-bottom:2px}
+.export-choice button{padding:9px 14px;text-align:left;font-size:15px}
+.export-choice strong,.export-choice small{display:block}
+.export-choice small{color:var(--sub);font-weight:400}
+.select-bar button{border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.select-bar button.danger{color:var(--red)}
+.select-bar button:disabled{opacity:.45}
+.export-choice button{border-color:var(--ui)}
+.select-head h1{font-size:21px}
+main:has(.export-choice){padding-bottom:calc(320px + env(safe-area-inset-bottom))!important}
+@media(max-width:350px){.select-bar{gap:4px;padding:8px}.select-bar>button{padding:2px;font-size:12px}}

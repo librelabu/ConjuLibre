@@ -8,10 +8,10 @@ function clearDeckUndo(){
  if(deckUndo?.timer!==undefined&&typeof clearTimeout==='function')clearTimeout(deckUndo.timer);
  deckUndo=null;const el=document.getElementById('deck-undo');if(el){el.hidden=true;el.innerHTML=''}
 }
-function offerDeckUndo(message,restore){
+function offerDeckUndo(message,restore,vars={}){
  clearDeckUndo();deckUndo={restore};
  const el=document.getElementById('deck-undo');
- if(el){el.innerHTML=`<button onclick="undoDeckChange()"><span>${trh(message)}</span><strong>${trh('undo.action')}</strong></button>`;el.hidden=false}
+ if(el){el.innerHTML=`<button onclick="undoDeckChange()"><span>${trh(message,vars)}</span><strong>${trh('undo.action')}</strong></button>`;el.hidden=false}
  if(typeof setTimeout==='function')deckUndo.timer=setTimeout(clearDeckUndo,DECK_UNDO_MS);
 }
 function undoDeckChange(){
@@ -21,27 +21,113 @@ function refreshDeckScreens(){
  if(page==='history')renderHistory();
  else if(page==='study'&&['hub','custom'].includes(studyView))renderStudyDirectory();
 }
-function archiveDeck(id,on){
- const d=getCustom(id);if(!d||d.archived===on)return;
- const primary=state.study.primary===id;
- if(!updateCustom(data=>{getCustom(id,data).archived=on}))return;
+function archiveDecks(ids,on){
+ ids=ids.filter(id=>getCustom(id)&&getCustom(id).archived!==on);if(!ids.length)return false;
+ const primary=state.study.primary;
+ if(!updateCustom(data=>{for(const id of ids)getCustom(id,data).archived=on}))return false;
  offerDeckUndo(on?'undo.archived':'undo.restored',()=>{
-  if(getCustom(id)&&updateCustom(data=>{getCustom(id,data).archived=!on;if(primary&&data.primary==='verbs')data.primary=id}))refreshDeckScreens();
- });
- refreshDeckScreens();
+  if(updateCustom(data=>{for(const id of ids){const d=getCustom(id,data);if(d)d.archived=!on}if(ids.includes(primary)&&data.primary==='verbs')data.primary=primary}))refreshDeckScreens();
+ },{n:ids.length});
+ return true;
 }
-function deleteDeck(id){
- const index=state.study.decks.findIndex(d=>d.id===id);if(index<0)return;
- const deck=state.study.decks[index],progress=state.study.progress[id],direction=state.study.directions[id],primary=state.study.primary===id;
- if(!updateCustom(data=>{data.decks.splice(index,1);delete data.progress[id];delete data.directions[id]}))return;
+function deleteDecks(ids){
+ const study=state.study,gone=study.decks.map((deck,index)=>({deck,index})).filter(x=>ids.includes(x.deck.id));if(!gone.length)return false;
+ if(!updateCustom(data=>{data.decks=data.decks.filter(d=>!ids.includes(d.id));for(const id of ids){delete data.progress[id];delete data.directions[id]}}))return false;
  offerDeckUndo('undo.deleted',()=>{
-  if(getCustom(id)||state.study.decks.length>=MAX_DECKS)return;
+  if(state.study.decks.length+gone.length>MAX_DECKS)return;
   if(updateCustom(data=>{
-   data.decks.splice(index,0,deck);if(progress)data.progress[id]=progress;if(direction)data.directions[id]=true;
-   if(primary&&data.primary==='verbs')data.primary=id;
+   for(const {deck,index} of gone){
+    const id=deck.id;if(getCustom(id,data))continue;
+    data.decks.splice(index,0,deck);if(study.progress[id])data.progress[id]=study.progress[id];if(study.directions[id])data.directions[id]=true;
+   }
+   if(ids.includes(study.primary)&&data.primary==='verbs')data.primary=study.primary;
   }))refreshDeckScreens();
- });
- refreshDeckScreens();
+ },{n:gone.length});
+ return true;
+}
+function archiveDeck(id,on){if(archiveDecks([id],on))refreshDeckScreens()}
+function deleteDeck(id){if(deleteDecks([id]))refreshDeckScreens()}
+// The first deck keeps its name and settings and receives the other decks' new cards, with their history.
+function mergeDecks(ids){
+ const decks=ids.map(id=>getCustom(id)).filter(Boolean);if(decks.length<2)return false;
+ const [target,...others]=decks,id=target.id,study=state.study,key=c=>JSON.stringify([c.front,c.back,c.hint,c.note]);
+ const known=new Map(target.cards.map(c=>[key(c),c.id])),make=cardIdMaker(new Set([...target.cards.map(c=>c.id),...Object.keys(track(id).cards)]));
+ const added=[],progress=JSON.parse(JSON.stringify(track(id))),adopted=new Set();
+ for(const d of others){
+  const p=track(d.id);
+  for(const c of d.cards){
+   let cardId=known.get(key(c));if(!cardId){cardId=make();known.set(key(c),cardId);added.push({...c,id:cardId})}
+   if(p.cards[c.id]&&!progress.cards[cardId]){progress.cards[cardId]=p.cards[c.id];adopted.add(cardId)}
+  }
+  for(const [day,[ok,missed]] of Object.entries(p.days)){const x=progress.days[day]||(progress.days[day]=[0,0]);progress.days[day]=[x[0]+ok,x[1]+missed]}
+  progress.last=Math.max(progress.last,p.last);
+ }
+ if(target.cards.length+added.length>MAX_DECK_CARDS){alert(tr('error.deckCards',{n:MAX_DECK_CARDS}));return false}
+ const gone=others.map(deck=>({deck,index:study.decks.findIndex(d=>d.id===deck.id)})).sort((a,b)=>a.index-b.index);
+ if(!updateCustom(data=>{
+  getCustom(id,data).cards.push(...added);data.progress[id]=progress;
+  data.decks=data.decks.filter(d=>d.id===id||!ids.includes(d.id));for(const d of others){delete data.progress[d.id];delete data.directions[d.id]}
+  if(others.some(d=>d.id===study.primary))data.primary=id;
+ }))return false;
+ forgetCurrentCard(id);
+ offerDeckUndo('undo.merged',()=>{
+  const newIds=new Set(added.map(c=>c.id));
+  if(state.study.decks.length+gone.length>MAX_DECKS)return;
+  if(updateCustom(data=>{
+   const d=getCustom(id,data),p=data.progress[id];
+   if(d)d.cards=d.cards.filter(c=>!newIds.has(c.id));
+   if(p&&d){for(const k of adopted)delete p.cards[k];p.days=study.progress[id]?.days||{};p.last=study.progress[id]?.last||0;if(!study.progress[id])delete data.progress[id]}
+   for(const {deck,index} of gone){data.decks.splice(index,0,deck);if(study.progress[deck.id])data.progress[deck.id]=study.progress[deck.id];if(study.directions[deck.id])data.directions[deck.id]=true}
+   if(others.some(d=>d.id===study.primary)&&data.primary===id)data.primary=study.primary;
+  })){forgetCurrentCard(id);refreshDeckScreens()}
+ },{name:target.name});
+ return true;
+}
+
+// --- Press and hold a deck to select several ------------------------------------
+let deckSelection=[],exportChoice=false,deckPress=null,selectReady=true;
+function deckPressStart(event){
+ const row=event.target.closest('.swipe-deck');closeSwipes(row);cancelDeckPress();
+ if(!row||event.button>0)return;
+ deckPress={x:event.clientX,y:event.clientY,timer:setTimeout(()=>{deckPress=null;startDeckSelection(row.dataset.deck,true)},500)};
+}
+function cancelDeckPress(){if(deckPress)clearTimeout(deckPress.timer);deckPress=null}
+document.addEventListener('pointermove',e=>{if(deckPress&&Math.hypot(e.clientX-deckPress.x,e.clientY-deckPress.y)>10)cancelDeckPress()});
+// Releasing the finger that started the selection must not toggle a deck.
+for(const type of ['pointerup','pointercancel'])document.addEventListener(type,()=>{cancelDeckPress();if(!selectReady)setTimeout(()=>{selectReady=true},60)});
+document.addEventListener('scroll',cancelDeckPress,true);
+// Right-click, the keyboard's menu key and Android's own long press.
+function deckContextMenu(event){
+ const row=event.target.closest('.swipe-deck');if(!row)return;event.preventDefault();cancelDeckPress();
+ if(studyView==='custom')startDeckSelection(row.dataset.deck,event.pointerType==='touch');
+}
+function startDeckSelection(id,pressed=false){
+ if(!getCustom(id)||page!=='study'||studyView!=='custom')return;
+ const y=window.scrollY;selectReady=!pressed;deckSelection=[id];haptic(true);
+ navigateTo({page:'study',verb:null,studyView:'select',scroll:0});window.scrollTo(0,y);
+ document.getElementById('select-'+id)?.focus({preventScroll:true});
+}
+function endDeckSelection(){deckSelection=[];exportChoice=false;if(studyView==='select'&&!goBack())openStudyView('custom')}
+function toggleDeckSelection(id){
+ if(!selectReady)return;
+ exportChoice=false;
+ deckSelection=deckSelection.includes(id)?deckSelection.filter(x=>x!==id):[...deckSelection,id];
+ if(!deckSelection.length){endDeckSelection();return}
+ renderDeckSelection();document.getElementById('select-'+id)?.focus({preventScroll:true});
+}
+function selectAllDecks(){const ids=deckList().map(d=>d.id);deckSelection=[...deckSelection,...ids.filter(id=>!deckSelection.includes(id))];renderDeckSelection()}
+function renderDeckSelection(){
+ const decks=deckList(),n=deckSelection.length,button=(label,call,off,kind='')=>`<button class="${kind}" onclick="${call}" ${off?'disabled':''}>${trh(label)}</button>`;
+ main.innerHTML=`<div class="row select-head"><h1 role="status">${trh('select.count',{n})}</h1><span><button class="linkbutton" onclick="selectAllDecks()" ${n===decks.length?'disabled':''}>${trh('common.all')}</button><button class="linkbutton" onclick="endDeckSelection()">${trh('select.cancel')}</button></span></div><div id="selectRows">${decks.map(d=>{const on=deckSelection.includes(d.id);return `<button class="select-deck" id="select-${d.id}" role="checkbox" aria-checked="${on}" onclick="toggleDeckSelection('${d.id}')"><span class="select-mark" aria-hidden="true">${on?'✓':''}</span><span class="deck-text"><strong>${H(d.name)}</strong><small>${trh('count.cards',{n:d.cards.length})}</small></span></button>`}).join('')}</div><div class="select-bar">${exportChoice?`<div class="export-choice">${[['zip','select.zip'],['csv','select.csv']].map(([f,k])=>`<button onclick="exportSelectedDecks('${f}')"><strong>${trh(k)}</strong><small>${trh(k+'Hint')}</small></button>`).join('')}</div>`:''}${button('select.export','exportSelectedDecks()')}${button('select.merge',"finishSelection(mergeDecks)",n<2)}${showArchived?button('deck.restore',"finishSelection(ids=>archiveDecks(ids,false))"):button('deck.archive',"finishSelection(ids=>archiveDecks(ids,true))")}${button('deck.delete',"finishSelection(deleteDecks)",false,'danger')}</div>`;
+}
+function finishSelection(action){const ids=deckSelection.filter(id=>getCustom(id));if(action(ids))endDeckSelection()}
+// One deck is saved directly. For several, ask for separate files in a ZIP or one combined CSV.
+function exportSelectedDecks(format=''){
+ const ids=state.study.decks.map(d=>d.id).filter(id=>deckSelection.includes(id));if(!ids.length)return;
+ if(ids.length===1){saveCsvText(deckCsvFilename(ids[0]),deckCsv(ids[0]));return}
+ if(!format){exportChoice=!exportChoice;renderDeckSelection();document.querySelector('.export-choice button')?.focus?.();return}
+ exportChoice=false;renderDeckSelection();
+ if(format==='zip')saveZip('conjulibre-decks.zip',decksZip(ids));else saveCsvText('conjulibre-decks.csv',decksCsv(ids));
 }
 
 // --- Swipe a deck left to show its actions ------------------------------------
@@ -56,7 +142,7 @@ function toggleSwipe(button){
 function deckRowHTML(d){
  const studied=Object.values(track(d.id).cards).filter(h=>h.known+h.missed>0).length;
  const action=(label,call,kind)=>`<button class="swipe-${kind}" onclick="${call}">${trh(label)}</button>`;
- return `<section class="swipe-deck custom-deck" aria-label="${H(d.name)}"><div class="swipe-main"><div class="deck-text"><h2>${H(d.name)}</h2><span class="muted">${trh('deck.summary',{n:d.cards.length,studied})}${state.study.primary===d.id?' · '+trh('deck.default'):''}</span></div>${d.archived?'':`<button class="small primary" onclick="chooseStudySet('${d.id}')">${trh('deck.study')}</button>`}<button class="deck-more" aria-label="${trh('deck.options',{name:d.name})}" onclick="toggleSwipe(this)"></button></div><div class="swipe-actions">${action('deck.edit',`openDeckEditor('${d.id}')`,'edit')}${d.archived?action('deck.restore',`archiveDeck('${d.id}',false)`,'archive'):action('deck.archive',`archiveDeck('${d.id}',true)`,'archive')}${action('deck.delete',`deleteDeck('${d.id}')`,'delete')}</div></section>`;
+ return `<section class="swipe-deck custom-deck" data-deck="${d.id}" aria-label="${H(d.name)}"><div class="swipe-main"><div class="deck-text"><h2>${H(d.name)}</h2><span class="muted">${trh('deck.summary',{n:d.cards.length,studied})}${state.study.primary===d.id?' · '+trh('deck.default'):''}</span></div>${d.archived?'':`<button class="small primary" onclick="chooseStudySet('${d.id}')">${trh('deck.study')}</button>`}<button class="deck-more" aria-label="${trh('deck.options',{name:d.name})}" onclick="toggleSwipe(this)"></button></div><div class="swipe-actions">${action('deck.edit',`openDeckEditor('${d.id}')`,'edit')}${d.archived?action('deck.restore',`archiveDeck('${d.id}',false)`,'archive'):action('deck.archive',`archiveDeck('${d.id}',true)`,'archive')}${action('deck.delete',`deleteDeck('${d.id}')`,'delete')}</div></section>`;
 }
 
 // --- Editor -------------------------------------------------------------------

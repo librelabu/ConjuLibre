@@ -182,6 +182,7 @@ function renderStudyDirectory(){
   }).join('')+'</div>';
  }else if(studyView==='topics')renderGrammarTopics();
  else if(studyView==='custom')renderCustomDirectory();
+ else if(studyView==='select')renderDeckSelection();
  else if(studyView==='edit')renderDeckEditor();
  else if(studyView==='import')renderCsvImport();
 }
@@ -259,13 +260,17 @@ function undoGeneric(u){
  genericCard=u.card;genericRecent=u.recent;genericRevealed=true;save();renderGenericStudy()
 }
 function renderCustomDirectory(){
- main.innerHTML=studyBack()+'<div class="row"><h1>'+trh('set.custom')+'</h1><button class="small primary" onclick="openDeckEditor()">'+trh('deck.new')+'</button></div><input class="search" type="search" placeholder="'+trh('deck.searchHint')+'" aria-label="'+trh('deck.search')+'" value="'+H(customQuery)+'" oninput="customQuery=this.value;customVisible=30;customRows()"><div class="row"><label><input type="checkbox" '+(showArchived?'checked':'')+' onchange="showArchived=this.checked;customVisible=30;customRows()"> '+trh('deck.archived')+'</label><select aria-label="'+trh('deck.sort')+'" onchange="customSort=this.value;customRows()"><option value="recent" '+(customSort==='recent'?'selected':'')+'>'+trh('deck.recent')+'</option><option value="alpha" '+(customSort==='alpha'?'selected':'')+'>A–Z</option></select></div><div id="customRows" onpointerdown="closeSwipes(event.target.closest(\'.swipe-deck\'))"></div>';
+ main.innerHTML=studyBack()+'<div class="row"><h1>'+trh('set.custom')+'</h1><button class="small primary" onclick="openDeckEditor()">'+trh('deck.new')+'</button></div><input class="search" type="search" placeholder="'+trh('deck.searchHint')+'" aria-label="'+trh('deck.search')+'" value="'+H(customQuery)+'" oninput="customQuery=this.value;customVisible=30;customRows()"><div class="row"><label><input type="checkbox" '+(showArchived?'checked':'')+' onchange="showArchived=this.checked;customVisible=30;customRows()"> '+trh('deck.archived')+'</label><select aria-label="'+trh('deck.sort')+'" onchange="customSort=this.value;customRows()"><option value="recent" '+(customSort==='recent'?'selected':'')+'>'+trh('deck.recent')+'</option><option value="alpha" '+(customSort==='alpha'?'selected':'')+'>A–Z</option></select></div><div id="customRows" onpointerdown="deckPressStart(event)" oncontextmenu="deckContextMenu(event)"></div>';
  customRows();
 }
-function customRows(){
- let decks=state.study.decks.filter(d=>showArchived?d.archived:!d.archived).filter(d=>searchNorm(d.name).includes(searchNorm(customQuery)));
+function deckList(){
+ const decks=state.study.decks.filter(d=>showArchived?d.archived:!d.archived).filter(d=>searchNorm(d.name).includes(searchNorm(customQuery)));
  decks.sort((a,b)=>customSort==='alpha'?a.name.localeCompare(b.name):track(b.id).last-track(a.id).last||b.created-a.created);
- document.getElementById('customRows').innerHTML=decks.slice(0,customVisible).map(deckRowHTML).join('')+(decks.length>customVisible?'<button class="small" onclick="customVisible+=30;customRows()">'+trh('deck.more')+'</button>':'')+(!decks.length?'<p class="muted">'+trh(!state.study.decks.length?'deck.empty':showArchived?'deck.noArchived':'deck.noMatch')+'</p>':'');
+ return decks;
+}
+function customRows(){
+ const decks=deckList();
+ document.getElementById('customRows').innerHTML=decks.slice(0,customVisible).map(deckRowHTML).join('')+(decks.length>customVisible?'<button class="small" onclick="customVisible+=30;customRows()">'+trh('deck.more')+'</button>':'')+(!decks.length?'<p class="muted">'+trh(!state.study.decks.length?'deck.empty':showArchived?'deck.noArchived':'deck.noMatch')+'</p>':'')+(decks.length>1?'<p class="muted select-hint">'+trh('select.hint')+'</p>':'');
 }
 function updateCustom(mutator){
  let before=state.study;state.study=JSON.parse(JSON.stringify(before));mutator(state.study);

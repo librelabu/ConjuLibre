@@ -15,6 +15,7 @@ import android.os.Bundle;
 import android.provider.OpenableColumns;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.Voice;
+import android.util.Base64;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
@@ -40,6 +41,7 @@ public final class MainActivity extends Activity {
     private static final int PICK_CSV = 41;
     private static final int EXPORT_CSV = 42;
     private static final int MAX_CSV_BYTES = 4 * 1024 * 1024;
+    private static final int MAX_ZIP_BASE64 = 12 * 1024 * 1024;
     private static final int MAX_CLIPBOARD_BYTES = 128 * 1024;
     private static final int MAX_MESSAGES_LENGTH = 16 * 1024;
     private byte[] pendingCsvExport;
@@ -135,22 +137,41 @@ public final class MainActivity extends Activity {
         }
         @JavascriptInterface public void exportCsv(String filename, String csv) {
             if (csv == null || csv.length() > MAX_CSV_BYTES) {
-                runOnUiThread(() -> csvToast(message("exportSize", "CSV is too large to export.")));
+                runOnUiThread(() -> csvToast(message("exportSize", "The file is too large to export.")));
                 return;
             }
             byte[] bytes = csv.getBytes(StandardCharsets.UTF_8);
             if (bytes.length > MAX_CSV_BYTES) {
-                runOnUiThread(() -> csvToast(message("exportSize", "CSV is too large to export.")));
+                runOnUiThread(() -> csvToast(message("exportSize", "The file is too large to export.")));
                 return;
             }
+            saveDocument(filename, "flashcards.csv", "text/csv", bytes);
+        }
+        // Several decks as separate CSV files. Binary data crosses the bridge as Base64.
+        @JavascriptInterface public void exportZip(String filename, String base64) {
+            byte[] bytes = null;
+            if (base64 != null && base64.length() <= MAX_ZIP_BASE64) {
+                try {
+                    bytes = Base64.decode(base64, Base64.DEFAULT);
+                } catch (IllegalArgumentException ignored) {
+                    // Reported below like an oversized file.
+                }
+            }
+            if (bytes == null) {
+                runOnUiThread(() -> csvToast(message("exportSize", "The file is too large to export.")));
+                return;
+            }
+            saveDocument(filename, "flashcards.zip", "application/zip", bytes);
+        }
+        private void saveDocument(String filename, String fallback, String type, byte[] bytes) {
             runOnUiThread(() -> {
                 if (pickingCsv || pendingCsvExport != null || web == null || !APP_URL.equals(web.getUrl())) return;
                 Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
-                intent.setType("text/csv");
+                intent.setType(type);
                 // EXTRA_TITLE is a display name only; no supplied path is opened by the app.
                 String title = filename == null || filename.length() > 100 || filename.contains("/") || filename.contains("\\")
-                        ? "flashcards.csv" : filename;
+                        ? fallback : filename;
                 intent.putExtra(Intent.EXTRA_TITLE, title);
                 try {
                     pendingCsvExport = bytes;
@@ -209,12 +230,12 @@ public final class MainActivity extends Activity {
                 if (out == null) throw new java.io.IOException("No output stream");
                 out.write(bytes);
             } catch (Exception ex) {
-                runOnUiThread(() -> csvToast(message("saveFailed", "Could not save CSV.")));
+                runOnUiThread(() -> csvToast(message("saveFailed", "Could not save the file.")));
                 return;
             }
             runOnUiThread(() -> {
                 if (web == null) return;
-                csvToast(message("saved", "CSV saved"));
+                csvToast(message("saved", "File saved"));
             });
         }, "conjulibre-csv-export").start();
     }
