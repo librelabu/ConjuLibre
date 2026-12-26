@@ -105,10 +105,10 @@ function studySelectorHTML(){
  const label=studySetLabel();
  return `<button class="study-selector" onclick="openStudyView('hub')" aria-label="${trh('set.choose',{name:label})}" title="${H(label)}"><span class="study-set-label">${H(label)}</span><span class="study-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg></span></button>`;
 }
-function openStudyView(view){
+function openStudyView(view,deck=''){
  clearUndo();stopPronunciation();
  if(view==='import'){importDraft=null;importError='';importOptions=defaultCsvOptions()}
- navigateTo({page:'study',verb:null,studyView:view,grammarConfig:view==='topics'?grammarConfig:null,scroll:0});
+ navigateTo({page:'study',verb:null,studyView:view,grammarConfig:view==='topics'?grammarConfig:null,deck:view==='import'?deck:'',scroll:0});
 }
 function studyBack(label=tr('set.title')){return '<button class="back" onclick="if(!goBack())chooseStudySet(activeSet)">‹ '+H(label)+'</button>'}
 function studyRow(name,sub,action){return '<button class="ref-row study-directory-row" onclick="'+action+'"><span class="ref-row-label"><strong>'+H(name)+'</strong><small>'+H(sub)+'</small></span><span class="ref-chevron" aria-hidden="true">›</span></button>'}
@@ -182,6 +182,7 @@ function renderStudyDirectory(){
   }).join('')+'</div>';
  }else if(studyView==='topics')renderGrammarTopics();
  else if(studyView==='custom')renderCustomDirectory();
+ else if(studyView==='edit')renderDeckEditor();
  else if(studyView==='import')renderCsvImport();
 }
 function openGrammarConfig(id){if(!Object.hasOwn(GRAMMAR_BY_ID,id))return;grammarConfig=id;openStudyView('topics')}
@@ -258,16 +259,13 @@ function undoGeneric(u){
  genericCard=u.card;genericRecent=u.recent;genericRevealed=true;save();renderGenericStudy()
 }
 function renderCustomDirectory(){
- main.innerHTML=studyBack()+'<div class="row"><h1>'+trh('set.custom')+'</h1><button class="small primary" onclick="openStudyView(\'import\')">'+trh('deck.import')+'</button></div><input class="search" type="search" placeholder="'+trh('deck.searchHint')+'" aria-label="'+trh('deck.search')+'" value="'+H(customQuery)+'" oninput="customQuery=this.value;customVisible=30;customRows()"><div class="row"><label><input type="checkbox" '+(showArchived?'checked':'')+' onchange="showArchived=this.checked;customVisible=30;customRows()"> '+trh('deck.archived')+'</label><select aria-label="'+trh('deck.sort')+'" onchange="customSort=this.value;customRows()"><option value="recent" '+(customSort==='recent'?'selected':'')+'>'+trh('deck.recent')+'</option><option value="alpha" '+(customSort==='alpha'?'selected':'')+'>A–Z</option></select></div><div id="customRows"></div>';
+ main.innerHTML=studyBack()+'<div class="row"><h1>'+trh('set.custom')+'</h1><button class="small primary" onclick="openDeckEditor()">'+trh('deck.new')+'</button></div><input class="search" type="search" placeholder="'+trh('deck.searchHint')+'" aria-label="'+trh('deck.search')+'" value="'+H(customQuery)+'" oninput="customQuery=this.value;customVisible=30;customRows()"><div class="row"><label><input type="checkbox" '+(showArchived?'checked':'')+' onchange="showArchived=this.checked;customVisible=30;customRows()"> '+trh('deck.archived')+'</label><select aria-label="'+trh('deck.sort')+'" onchange="customSort=this.value;customRows()"><option value="recent" '+(customSort==='recent'?'selected':'')+'>'+trh('deck.recent')+'</option><option value="alpha" '+(customSort==='alpha'?'selected':'')+'>A–Z</option></select></div><div id="customRows" onpointerdown="closeSwipes(event.target.closest(\'.swipe-deck\'))"></div>';
  customRows();
 }
 function customRows(){
  let decks=state.study.decks.filter(d=>showArchived?d.archived:!d.archived).filter(d=>searchNorm(d.name).includes(searchNorm(customQuery)));
  decks.sort((a,b)=>customSort==='alpha'?a.name.localeCompare(b.name):track(b.id).last-track(a.id).last||b.created-a.created);
- document.getElementById('customRows').innerHTML=decks.slice(0,customVisible).map(d=>{
-  let studied=Object.values(track(d.id).cards).filter(h=>h.known+h.missed>0).length;
-  return '<section class="panel custom-deck"><div class="row"><div><h2>'+H(d.name)+'</h2><span class="muted">'+trh('deck.summary',{n:d.cards.length,studied})+'</span></div>'+(d.archived?'':'<button class="small primary" onclick="chooseStudySet(\''+d.id+'\')">'+trh('deck.study')+'</button>')+'</div><details><summary>'+trh('deck.manage')+'</summary><div class="deck-actions">'+(d.archived?'<button class="small" onclick="archiveDeck(\''+d.id+'\',false)">'+trh('deck.restore')+'</button>':'<button class="small" onclick="setPrimary(\''+d.id+'\')">'+(state.study.primary===d.id?tr('deck.default'):tr('set.launch'))+'</button><button class="small" onclick="archiveDeck(\''+d.id+'\',true)">'+trh('deck.archive')+'</button>')+'<button class="small" onclick="renameDeck(\''+d.id+'\')">'+trh('deck.rename')+'</button><button class="small" onclick="openDeckExport(\''+d.id+'\')">'+trh('deck.export')+'</button><button class="small danger" onclick="deleteDeck(\''+d.id+'\')">'+trh('deck.delete')+'</button></div><div class="deck-export" id="export-'+d.id+'" hidden></div></details></section>';
- }).join('')+(decks.length>customVisible?'<button class="small" onclick="customVisible+=30;customRows()">'+trh('deck.more')+'</button>':'')+(!decks.length?'<p class="muted">'+(showArchived?tr('deck.noArchived'):tr('deck.noMatch'))+'</p>':'');
+ document.getElementById('customRows').innerHTML=decks.slice(0,customVisible).map(deckRowHTML).join('')+(decks.length>customVisible?'<button class="small" onclick="customVisible+=30;customRows()">'+trh('deck.more')+'</button>':'')+(!decks.length?'<p class="muted">'+trh(!state.study.decks.length?'deck.empty':showArchived?'deck.noArchived':'deck.noMatch')+'</p>':'');
 }
 function updateCustom(mutator){
  let before=state.study;state.study=JSON.parse(JSON.stringify(before));mutator(state.study);
@@ -276,6 +274,3 @@ function updateCustom(mutator){
  if(!setExists(activeSet)){activeSet='verbs';genericCard=null;genericSet=null}
  return true;
 }
-function archiveDeck(id,on){if(!getCustom(id))return;if(updateCustom(data=>{getCustom(id,data).archived=on}))renderCustomDirectory()}
-function renameDeck(id){let d=getCustom(id);if(!d)return;let name=prompt(tr('deck.name'),d.name);if(name===null)return;name=name.trim();if(!name||name.length>100){alert(tr('error.deckName'));return}if(updateCustom(data=>{getCustom(id,data).name=name}))renderCustomDirectory()}
-function deleteDeck(id){let d=getCustom(id);if(!d||!confirm(tr('confirm.deleteDeck',{name:d.name})))return;if(updateCustom(data=>{data.decks=data.decks.filter(d=>d.id!==id);delete data.progress[id];delete data.directions[id]}))renderCustomDirectory()}

@@ -592,3 +592,39 @@ body[data-page="study"].has-update .update-notice{margin-top:env(safe-area-inset
 body[data-page="study"].has-update main{min-height:calc(100dvh - 48px - env(safe-area-inset-top));padding-top:0}
 .update-check{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;padding-top:6px;padding-bottom:6px}
 .update-check a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+#customRows{margin-top:12px}
+/* Decks: native horizontal scrolling with snap points makes the swipe. */
+.swipe-deck{display:flex;margin-bottom:10px;border:1px solid var(--line);border-radius:15px;background:var(--paper);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.swipe-deck::-webkit-scrollbar{display:none}
+.swipe-main{flex:0 0 100%;min-width:0;display:flex;align-items:center;gap:8px;padding:14px 6px 14px 14px;scroll-snap-align:start}
+.deck-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.deck-text h2{margin:0 0 2px}
+.deck-more{width:44px;height:44px;flex:none;padding:0;border:0;background:none;color:var(--sub);font-size:22px;line-height:1}
+.swipe-actions{flex:none;display:flex;scroll-snap-align:end}
+.swipe-actions button{width:84px;padding:4px;border:0;border-radius:0;font-size:13px;font-weight:650;overflow-wrap:anywhere;hyphens:auto}
+.swipe-actions button:focus-visible{outline-offset:-3px}
+.swipe-edit{background:var(--selected);color:var(--ink)}
+.swipe-archive{background:var(--line);color:var(--ink)}
+.swipe-delete{background:var(--red);color:var(--paper)}
+:root[data-theme=high-contrast] .swipe-archive{background:#d4d4d4}
+.deck-undo{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(75px + env(safe-area-inset-bottom));z-index:15;max-width:calc(100% - 28px)}
+.deck-undo[hidden],body[data-view=card] .deck-undo{display:none}
+body[data-view=edit] .deck-undo{bottom:calc(139px + env(safe-area-inset-bottom))}
+.deck-undo button{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 18px;border:0;border-radius:100px;background:var(--ink);color:var(--paper);font-size:14px;box-shadow:0 3px 14px #00000040}
+/* Deck editor. */
+.editor-bar{margin:8px 0 12px}
+.editor-card{padding:4px 14px 14px}
+.editor-card-head{display:flex;align-items:center;gap:8px;min-height:44px}
+.editor-card-head>span{flex:1}
+.editor-card-head .linkbutton{font-size:13px;min-height:44px}
+.editor-remove{width:44px;height:44px;margin-right:-12px;padding:0;border:0;background:none;display:grid;place-items:center;color:var(--sub)}
+.editor-remove svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.editor-field{display:block;margin-bottom:10px}
+.editor-field span{display:block;color:var(--sub);font-size:12px}
+.editor-field textarea{display:block;width:100%;min-height:40px;padding:7px 0;border:0;border-bottom:2px solid var(--line);border-radius:0;background:none;color:var(--ink);font:inherit;font-size:16px;line-height:1.5;resize:none;overflow:hidden;field-sizing:content}
+.editor-field textarea:focus{outline:0;border-bottom-color:var(--ui)}
+.editor-notice{margin:0;color:var(--red);font-size:13px}
+.editor-notice[hidden],#editorError[hidden]{display:none}
+.editor-add{position:sticky;bottom:calc(63px + env(safe-area-inset-bottom));z-index:3;padding:8px 0;background:var(--bg)}
+.editor-add button{width:100%;min-height:48px}
+#editorCards .editor-card{scroll-margin-bottom:150px}

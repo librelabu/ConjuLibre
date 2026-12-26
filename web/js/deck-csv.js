@@ -98,30 +98,54 @@ function invalidateCsvPreview(){
 }
 function renderCsvImport(){
  const o=importOptions;
- main.innerHTML=studyBack(tr('set.custom'))+'<h1>'+trh('csv.title')+'</h1><p class="muted">'+trh('csv.hint')+'</p><section class="panel"><label for="csvName">'+trh('deck.name')+'</label><input class="search" id="csvName" maxlength="100" placeholder="'+trh('csv.namePlaceholder')+'" oninput="invalidateCsvPreview()" value="'+H(importDraft?.name||'')+'"><div class="row"><button class="small" onclick="pickCsv()">'+trh('csv.chooseFile')+'</button><input id="csvFile" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" hidden onchange="readCsvFile(this.files[0])"></div><div class="csv-options">'+csvSelect('csvField',tr('csv.field'),[['auto',tr('csv.auto')],[',',tr('csv.comma')],['tab',tr('csv.tab')],[';',tr('csv.semicolon')],['|',tr('csv.pipe')],['custom',tr('csv.custom')]],o.field)+csvSelect('csvRow',tr('csv.row'),[['newline',tr('csv.newline')],[';',tr('csv.semicolon')],['|',tr('csv.pipe')],['custom',tr('csv.custom')]],o.row)+'</div><label class="csv-option csv-custom" id="csvCustomFieldWrap" '+(o.field==='custom'?'':'hidden')+'>'+trh('csv.customField')+'<input id="csvCustomField" class="search" maxlength="16" oninput="csvOptionsChanged()" value="'+H(o.customField)+'" placeholder="e.g. ::"></label><label class="csv-option csv-custom" id="csvCustomRowWrap" '+(o.row==='custom'?'':'hidden')+'>'+trh('csv.customRow')+'<input id="csvCustomRow" class="search" maxlength="16" oninput="csvOptionsChanged()" value="'+H(o.customRow)+'" placeholder="e.g. ||"></label>'+csvSelect('csvHeader',tr('csv.headerRow'),[['auto',tr('csv.auto')],['yes',tr('csv.headerYes')],['no',tr('csv.headerNo')]],o.header)+'<label for="csvText">'+trh('csv.paste')+'</label><textarea class="backuptext" id="csvText" aria-label="'+trh('csv.content')+'" oninput="invalidateCsvPreview()" placeholder="'+trh('csv.example')+'">'+H(importDraft?.source||'')+'</textarea><button class="small primary" onclick="previewCsv()">'+trh('csv.preview')+'</button></section><div id="csvPreview" role="status" aria-live="polite"></div>';
+ const target=getCustom(importTarget);
+ main.innerHTML=studyBack(target?.name||tr('set.custom'))+'<h1>'+trh('csv.title')+'</h1><p class="muted">'+trh('csv.hint')+'</p><section class="panel">'+(target?'<p>'+trh('csv.addTo',{name:target.name})+'</p>':'<label for="csvName">'+trh('deck.name')+'</label><input class="search" id="csvName" maxlength="100" placeholder="'+trh('csv.namePlaceholder')+'" oninput="invalidateCsvPreview()" value="'+H(importDraft?.name||'')+'">')+'<div class="row"><button class="small" onclick="pickCsv()">'+trh('csv.chooseFile')+'</button><input id="csvFile" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" hidden onchange="readCsvFile(this.files[0])"></div><div class="csv-options">'+csvSelect('csvField',tr('csv.field'),[['auto',tr('csv.auto')],[',',tr('csv.comma')],['tab',tr('csv.tab')],[';',tr('csv.semicolon')],['|',tr('csv.pipe')],['custom',tr('csv.custom')]],o.field)+csvSelect('csvRow',tr('csv.row'),[['newline',tr('csv.newline')],[';',tr('csv.semicolon')],['|',tr('csv.pipe')],['custom',tr('csv.custom')]],o.row)+'</div><label class="csv-option csv-custom" id="csvCustomFieldWrap" '+(o.field==='custom'?'':'hidden')+'>'+trh('csv.customField')+'<input id="csvCustomField" class="search" maxlength="16" oninput="csvOptionsChanged()" value="'+H(o.customField)+'" placeholder="e.g. ::"></label><label class="csv-option csv-custom" id="csvCustomRowWrap" '+(o.row==='custom'?'':'hidden')+'>'+trh('csv.customRow')+'<input id="csvCustomRow" class="search" maxlength="16" oninput="csvOptionsChanged()" value="'+H(o.customRow)+'" placeholder="e.g. ||"></label>'+csvSelect('csvHeader',tr('csv.headerRow'),[['auto',tr('csv.auto')],['yes',tr('csv.headerYes')],['no',tr('csv.headerNo')]],o.header)+'<label for="csvText">'+trh('csv.paste')+'</label><textarea class="backuptext" id="csvText" aria-label="'+trh('csv.content')+'" oninput="invalidateCsvPreview()" placeholder="'+trh('csv.example')+'">'+H(importDraft?.source||'')+'</textarea><button class="small primary" onclick="previewCsv()">'+trh('csv.preview')+'</button></section><div id="csvPreview" role="status" aria-live="polite"></div>';
  if(importDraft||importError)renderCsvPreview();
 }
 function pickCsv(){if(isNativeAndroid()&&typeof window.ConjuLibreFiles?.pickCsv==='function')window.ConjuLibreFiles.pickCsv();else if(isNativeAndroid())alert(tr('error.noPicker'));else document.getElementById('csvFile').click()}
 async function readCsvFile(file){if(!file)return;if(file.size>MAX_CSV_BYTES){receiveCsvError(tr('error.size'));return}try{const bytes=await file.arrayBuffer();receiveNativeCsv(new TextDecoder('utf-8',{fatal:true}).decode(bytes),file.name)}catch(e){receiveCsvError(tr('error.utf8'))}}
 function receiveCsvError(message){if(page!=='study'||studyView!=='import')return;importDraft=null;importError=String(message);renderCsvPreview(true)}
-function receiveNativeCsv(text,name=''){if(page!=='study'||studyView!=='import')return;let n=document.getElementById('csvName');if(!n.value&&name)n.value=String(name).replace(/\.(csv|tsv|txt)$/i,'').slice(0,100);document.getElementById('csvText').value=text;previewCsv()}
+function receiveNativeCsv(text,name=''){if(page!=='study'||studyView!=='import')return;let n=importTarget?null:document.getElementById('csvName');if(n&&!n.value&&name)n.value=String(name).replace(/\.(csv|tsv|txt)$/i,'').slice(0,100);document.getElementById('csvText').value=text;previewCsv()}
+function importName(){return getCustom(importTarget)?.name||document.getElementById('csvName').value.trim()}
+// When adding to a deck, leave out cards it already has.
+function newCards(parsed){
+ const key=c=>JSON.stringify([c.front,c.back,c.hint,c.note]),target=getCustom(importTarget);if(!target)return parsed;
+ const have=new Set(target.cards.map(key)),cards=parsed.cards.filter(c=>!have.has(key(c)));
+ if(!cards.length)throw Error(tr('csv.nothingNew'));
+ return {...parsed,cards,duplicates:parsed.duplicates+parsed.cards.length-cards.length};
+}
 function previewCsv(){
- importError='';let source=document.getElementById('csvText').value,name=document.getElementById('csvName').value.trim();importOptions=readCsvOptions();
- try{if(!name||name.length>100)throw Error(tr('error.deckName'));importDraft={...parseCsv(source,importOptions),name,source,options:JSON.stringify(importOptions)}}catch(e){importDraft=null;importError=e.message}
+ importError='';let source=document.getElementById('csvText').value,name=importName();importOptions=readCsvOptions();
+ try{if(!name||name.length>100)throw Error(tr('error.deckName'));importDraft={...newCards(parseCsv(source,importOptions)),name,source,options:JSON.stringify(importOptions)}}catch(e){importDraft=null;importError=e.message}
  document.activeElement?.blur?.();renderCsvPreview(true);
 }
 function renderCsvPreview(scroll=false){
  const d=importDraft,box=document.getElementById('csvPreview');if(!box)return;
- box.innerHTML=importError?'<p class="panel csv-error" role="alert">'+H(importError)+'</p>':d?'<section class="panel"><div class="row"><h2>'+trh('csv.ready',{n:d.cards.length})+'</h2><button class="primary" onclick="commitCsv()">'+trh('csv.create')+'</button></div><p class="muted">'+H(separatorLabel(d.field))+' · '+(d.hasHeader?tr('csv.headerDetected'):tr('csv.headerNo'))+'</p>'+(d.duplicates?'<p class="muted">'+trh('csv.duplicates',{n:d.duplicates})+'</p>':'')+d.cards.slice(0,5).map(c=>'<div class="csv-preview-row"><strong>'+H(c.front)+'</strong><span>'+H(c.back)+'</span></div>').join('')+(d.cards.length>5?'<p class="muted">'+trh('csv.firstFive')+'</p>':'')+'</section>':'';
+ box.innerHTML=importError?'<p class="panel csv-error" role="alert">'+H(importError)+'</p>':d?'<section class="panel"><div class="row"><h2>'+trh('csv.ready',{n:d.cards.length})+'</h2><button class="primary" onclick="commitCsv()">'+trh(importTarget?'csv.add':'csv.create')+'</button></div><p class="muted">'+H(separatorLabel(d.field))+' · '+(d.hasHeader?tr('csv.headerDetected'):tr('csv.headerNo'))+'</p>'+(d.duplicates?'<p class="muted">'+trh('csv.duplicates',{n:d.duplicates})+'</p>':'')+d.cards.slice(0,5).map(c=>'<div class="csv-preview-row"><strong>'+H(c.front)+'</strong><span>'+H(c.back)+'</span></div>').join('')+(d.cards.length>5?'<p class="muted">'+trh('csv.firstFive')+'</p>':'')+'</section>':'';
  if(scroll)box.scrollIntoView?.({block:'start',behavior:'auto'});
 }
 function commitCsv(){
  let d=importDraft;if(!d)return;
- if(document.getElementById('csvName').value.trim()!==d.name||document.getElementById('csvText').value!==d.source||JSON.stringify(readCsvOptions())!==d.options){previewCsv();return}
- let id='custom:d-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);while(getCustom(id))id+='x';
- let deck={id,name:d.name,cards:d.cards,archived:false,created:Date.now()};
- try{validateStudy({...state.study,decks:[...state.study.decks,deck]})}catch(e){importError=e.message;renderCsvPreview(true);return}
- if(updateCustom(data=>data.decks.push(deck))){importDraft=null;importError='';customQuery='';showArchived=false;if(!goBack())openStudyView('custom')}
+ if(importName()!==d.name||document.getElementById('csvText').value!==d.source||JSON.stringify(readCsvOptions())!==d.options){previewCsv();return}
+ const target=getCustom(importTarget),id=target?.id||newDeckId();
+ if(target&&target.cards.length+d.cards.length>MAX_DECK_CARDS){importError=tr('error.deckCards',{n:MAX_DECK_CARDS});renderCsvPreview(true);return}
+ const make=cardIdMaker(new Set([...(target?.cards.map(c=>c.id)||[]),...Object.keys(track(id).cards)])),added=target?d.cards.map(c=>({...c,id:make()})):d.cards;
+ const deck=target?{...target,cards:[...target.cards,...added]}:{id,name:d.name,cards:added,archived:false,created:Date.now()};
+ const decks=target?state.study.decks.map(x=>x.id===id?deck:x):[...state.study.decks,deck];
+ try{validateStudy({...state.study,decks})}catch(e){importError=e.message;renderCsvPreview(true);return}
+ if(updateCustom(data=>{data.decks=decks})){
+  importDraft=null;importError='';importedDeck=id;customQuery='';showArchived=false;if(!goBack())openStudyView('custom');
+  if(target){
+   const ids=new Set(added.map(c=>c.id));forgetCurrentCard(id);
+   offerDeckUndo('undo.imported',()=>{
+    if(!getCustom(id))return;commitEditor();
+    if(getCustom(id).cards.every(c=>ids.has(c.id)))return;
+    if(!updateCustom(data=>{const x=getCustom(id,data),p=data.progress[id];x.cards=x.cards.filter(c=>!ids.has(c.id));if(p)for(const k of ids)delete p.cards[k]}))return;
+    forgetCurrentCard(id);
+    if(editor?.id===id){startDeckEditor(id);renderDeckEditor()}else refreshDeckScreens();
+   });
+  }
+ }
 }
 function deckCsv(id){
  const d=getCustom(id);if(!d)throw Error('Deck not found.');

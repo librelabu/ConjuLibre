@@ -126,7 +126,15 @@ const testScript=`(async function(){
   for(let i=0;i<80&&studyView!=='custom';i++)await new Promise(resolve=>setTimeout(resolve,25));
   if(studyView!=='custom')throw Error('Deck creation did not return to My Decks');
   const deck=state.study.decks.find(d=>d.name==='Health');if(!deck||deck.cards.length!==2)throw Error('Deck not saved');
-  const manage=document.querySelector('.custom-deck details');manage.open=true;openDeckExport(deck.id);
+  const row=document.querySelector('.swipe-deck'),edit=row.querySelector('.swipe-edit');
+  if(edit.getBoundingClientRect().left<row.getBoundingClientRect().right-1)throw Error('Deck actions visible before swiping');
+  row.scrollLeft=row.scrollWidth;
+  if(Math.abs(row.querySelector('.swipe-delete').getBoundingClientRect().right-row.getBoundingClientRect().right)>2)throw Error('Swipe does not reveal the deck actions');
+  edit.click();
+  if(studyView!=='edit'||document.querySelectorAll('.editor-card').length!==2)throw Error('Deck editor did not open');
+  addEditorCard();if(document.activeElement!==document.querySelector('.editor-card:last-of-type textarea'))throw Error('New card is not focused');
+  if(main.scrollWidth>main.clientWidth+1)throw Error('Deck editor overflows');
+  document.querySelector('#editorOptions details').open=true;openDeckExport(deck.id);
   const exported=document.getElementById('export-'+deck.id);
   if(!exported.textContent.includes('Save CSV')||!exported.textContent.includes('Copy CSV')||exported.textContent.includes('Share CSV')||parseCsv(deckCsv(deck.id)).cards[0].front!=='la salud')throw Error('Deck export unavailable or duplicate share action');
   nav('history');setHistoryScope('custom');
