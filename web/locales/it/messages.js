@@ -314,6 +314,10 @@ LOCALES.it={
   "tour.title":"Tour dell’app",
   "tour.replay":"Rivedi l’introduzione",
 
+  "update.check":"Cerca aggiornamenti",
+  "update.ready":"Aggiornamento pronto",
+  "update.restart":"Riavvia",
+  "update.dismiss":"Nascondi l’avviso di aggiornamento",
   "pwa.preparing":"Preparazione dell’uso offline…",
   "pwa.title":"Installazione e uso offline",
   "pwa.help":"Su iPhone o iPad, apri ConjuLibre in Safari, tocca Condividi e poi «Aggiungi alla schermata Home». Tieni aperta l’app con una connessione finché l’uso offline non è pronto. I progressi restano su questo dispositivo. Per spostarli in un’altra app, esporta e importa un backup.",

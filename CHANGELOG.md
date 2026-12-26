@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- The web app shows a message when an update has downloaded, with a button to restart into it.
+- Settings in the Android app link to the latest release. The app still has no internet permission.
+
 ## 1.4.0
 - Add Italian (beta): interface, verb meanings, grammar cards, explanations and Italian-to-Spanish word patterns, including false friends.
 - Add a last studied set shortcut to Grammar, matching My Decks.

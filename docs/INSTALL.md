@@ -4,6 +4,8 @@
 
 Open https://librelabu.github.io/ConjuLibre/ in a browser. On Android use the browser's Install app or Add to Home Screen option if available. On iOS use Safari's Share → Add to Home Screen. Open the app online initially so its offline resources can be cached, then test an offline restart. Browser support varies.
 
+Updates download in the background. Tap Restart when the app says an update is ready, or close every ConjuLibre window and open it again.
+
 ## Android APK (Android 7.0 or later)
 
 Download the APK and checksum from [GitHub Releases](https://github.com/librelabu/ConjuLibre/releases). The stable APK URL is https://github.com/librelabu/ConjuLibre/releases/latest/download/ConjuLibre.apk. Do not install debug or unsigned CI artifacts as production builds.

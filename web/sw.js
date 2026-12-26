@@ -1,6 +1,6 @@
 
 // ConjuLibre. All application files are bundled locally; only the explicit allowlist is cached.
-const CACHE = 'conjulibre-34a0d7bf306050e2';
+const CACHE = 'conjulibre-c72e432608cf6a7c';
 const ROOT = new URL('./', self.registration.scope).href;
 const ASSETS = [
   "./",
@@ -67,13 +67,17 @@ self.addEventListener('install', event => {
         await cache.put(url,response);
       }
       // First install may take control immediately. On upgrades, wait for the
-      // old clients to close so one page cannot mix two sets of source files.
+      // old clients to close, or for the user to tap Restart, so one page cannot mix two sets of source files.
       if(!self.registration.active) await self.skipWaiting();
     } catch (error) {
       await caches.delete(CACHE);
       throw error;
     }
   })());
+});
+// The page sends this only when the user taps Restart, and then reloads itself.
+self.addEventListener('message', event => {
+  if(event.data==='activate-update') self.skipWaiting();
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {

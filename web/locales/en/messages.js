@@ -306,6 +306,10 @@ LOCALES.en={
   "tour.title":"App tour",
   "tour.replay":"Replay introduction",
 
+  "update.check":"Check for updates",
+  "update.ready":"Update ready",
+  "update.restart":"Restart",
+  "update.dismiss":"Hide update message",
   "pwa.preparing":"Preparing offline use…",
   "pwa.title":"Install & offline use",
   "pwa.help":"On iPhone or iPad, open ConjuLibre in Safari, use Share, then Add to Home Screen. Open it while connected until offline study is ready. Study progress stays on this device. Use backup export/import to move it between apps.",
