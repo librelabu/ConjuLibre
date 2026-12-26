@@ -1,0 +1,1 @@
+Make your own decks in the app: add, edit and remove cards, or import a CSV into any deck. Swipe a deck to edit, archive or delete it, and undo mistakes. Hold a deck to select several, then merge or export them. Settings now link to the latest release.

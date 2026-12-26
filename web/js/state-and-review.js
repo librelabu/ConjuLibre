@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-const APP_VERSION='1.4.0';
+const APP_VERSION='1.5.0';
 // Local profile, daily activity and verb review scheduling.
 const main=document.getElementById('main'),STORE='conjulibre-es-v1';const VERB_LIMITS=[50,100,200,300,500,1000,1500,2000];const defaults={pronunciation:true,deckMode:'normal',reviewTenses:[],familyId:'tener',savedVerbs:[],haptics:true,motion:true,appLanguage:'system',cardLanguage:'system',librarySort:'popularity',verbForm:'both',verbPrompt:'both',limit:200,type:'all',tenses:['pres','pret','impf'],people:[...STUDY_PEOPLE],strength:3,common:1,overrides:{},theme:'system',density:'compact',goal:50};
 let state={settings:{...defaults},history:{},total:0,correct:0,daily:{date:'',count:0}};let storageOK=true,hadSavedState=false;try{let x=localStorage.getItem(STORE);if(x){hadSavedState=true;let parsed=JSON.parse(x);state={...state,...parsed,settings:{...defaults,appLanguage:'en',cardLanguage:'en',...parsed.settings}}}}catch(e){storageOK=false}

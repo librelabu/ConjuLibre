@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.5.0
 - Create and edit decks in the app: add, change and remove cards, with automatic saving.
 - Swipe a deck left to edit, archive or delete it, and undo any of these.
 - Hold a deck to select several, then export, merge, archive or delete them together. Merging keeps study history, and several decks can be exported as a ZIP or as one CSV that can be imported again.
