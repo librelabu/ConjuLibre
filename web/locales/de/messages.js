@@ -314,6 +314,10 @@ LOCALES.de={
   "tour.title":"App-Tour",
   "tour.replay":"Tour wiederholen",
 
+  "update.check":"Nach Updates suchen",
+  "update.ready":"Update bereit",
+  "update.restart":"Neu starten",
+  "update.dismiss":"Update-Hinweis ausblenden",
   "pwa.preparing":"Offline-Nutzung wird vorbereitet…",
   "pwa.title":"Installation & Offline-Nutzung",
   "pwa.help":"Öffne ConjuLibre auf dem iPhone oder iPad in Safari und wähle „Teilen“, dann „Zum Home-Bildschirm“. Öffne die App mit Internetverbindung, bis sie offline bereit ist. Dein Lernfortschritt bleibt auf diesem Gerät. Mit Export und Import einer Sicherung überträgst du ihn in eine andere App.",

@@ -73,6 +73,7 @@ function applyLanguages(){
  if(app===appLang&&cards===cardLang)return;
  appLang=app;cardLang=cards;localizeContent();
  sendNativeMessages();
+ if(typeof renderUpdateNotice==='function')renderUpdateNotice();
  document.documentElement.lang=app;document.title=tr('app.title');
  document.querySelector('.nav')?.setAttribute('aria-label',tr('nav.label'));
  document.querySelectorAll('.nav button').forEach(b=>{const full=tr('nav.'+b.dataset.page);if(b.lastChild)b.lastChild.textContent=b.dataset.page==='settings'?tr('short.settings'):full;b.setAttribute('aria-label',full)});

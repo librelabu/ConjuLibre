@@ -22,6 +22,9 @@ async function dispatch(name,request){let promise;listeners[name]({request,waitU
  await assert.rejects(dispatch('install'));assert(!storage.has(cache));assert(storage.has('conjulibre-previous'));assert(!skipped);
  failAsset=null;await dispatch('install');assert(!skipped,'Updates must wait until old clients close');assert(storage.has('conjulibre-previous'));
  await dispatch('activate');assert(claimed);assert(!storage.has('conjulibre-previous'));
+ // Only the page's explicit restart message activates a waiting update.
+ for(const data of [undefined,'skip',{type:'activate-update'}])listeners.message({data});assert(!skipped);
+ listeners.message({data:'activate-update'});assert(skipped);skipped=false;
  // A first install can take control immediately, as before.
  registration.active=null;await dispatch('install');assert(skipped);
  offline=true;
@@ -34,5 +37,24 @@ async function dispatch(name,request){let promise;listeners[name]({request,waitU
  assert(assets.includes('./styles.css'));assert(assets.includes('./assets/fonts/nunito-400.woff'));assert(assets.includes('./assets/tour/settings.png'));
  assert.equal(await dispatch('fetch',{method:'GET',url:ROOT+'auth/login',mode:'navigate'}),undefined);
  assert.equal(await dispatch('fetch',{method:'GET',url:'https://example.com/tracker.js'}),undefined);
+ // The page: offer a waiting update, restart once, and never reload uninvited.
+ const page=(controller,waiting)=>{
+  const on={},el={},body=new Set(),sent=[];let reloads=0,checks=0,now=1e7,timers=[];
+  const worker=state=>{const w={state,fire:[],addEventListener:(k,f)=>w.fire.push(f),postMessage:m=>sent.push(m),to(s){w.state=s;w.fire.forEach(f=>f())}};return w};
+  const reg={waiting:waiting?worker('installed'):null,installing:null,addEventListener:(k,f)=>on['reg.'+k]=f,update:async()=>{checks++}};
+  const doc={visibilityState:'visible',getElementById:()=>el,body:{classList:{toggle:(k,v)=>v?body.add(k):body.delete(k)}},addEventListener:(k,f)=>on[k]=f};
+  const c=vm.createContext({navigator:{userAgent:'ConjuLibreAndroid/1.0',serviceWorker:{controller,addEventListener:(k,f)=>on[k]=f}},document:doc,location:{protocol:'https:',reload:()=>reloads++},tr:k=>k,trh:k=>k,APP_VERSION:'9.9.9',setTimeout:f=>timers.push(f),Date:{now:()=>now}});
+  vm.runInContext(fs.readFileSync(path.join(dir,'js/offline.js'),'utf8'),c);c.reg=reg;vm.runInContext('watchForUpdates(reg)',c);
+  return {on,el,body,sent,reg,worker,run:s=>vm.runInContext(s,c),get reloads(){return reloads},get checks(){return checks},wait:ms=>{now+=ms},timers};
+ };
+ let p=page(null,false);p.reg.installing=p.worker('installing');p.on['reg.updatefound']();p.reg.installing.to('installed');assert(!p.body.has('has-update'),'A first install is not an update');
+ p=page({},false);p.reg.installing=p.worker('installing');p.on['reg.updatefound']();assert(!p.body.has('has-update'));p.reg.installing.to('installed');assert(p.body.has('has-update'));assert(p.el.innerHTML.includes('update.restart'));
+ p.on.controllerchange();assert.equal(p.reloads,0,'Another window must not reload this one');
+ p=page({},true);assert.equal(p.el.hidden,false);p.run('dismissUpdate()');assert.equal(p.el.hidden,true);assert(!p.body.has('has-update'));
+ p=page({},true);p.run('restartForUpdate();restartForUpdate()');assert.deepEqual(p.sent,['activate-update']);assert.equal(p.reloads,0);p.on.controllerchange();assert.equal(p.reloads,1);
+ p=page({},true);p.reg.waiting.state='activated';p.run('restartForUpdate()');assert.deepEqual([p.sent.length,p.reloads],[0,1]);
+ p.on.visibilitychange();assert.equal(p.checks,0);p.wait(3600001);p.on.visibilitychange();p.on.visibilitychange();assert.equal(p.checks,1,'At most one check an hour');
+ // Android shows its version and a link instead, and still has no internet permission.
+ assert(p.run('installHelpHTML()').includes('releases/latest'));assert(!fs.readFileSync(path.join(__dirname,'../app/src/main/AndroidManifest.xml'),'utf8').includes('permission.INTERNET'));
  console.log('PASS: offline install, all modular assets cached byte-for-byte, safe upgrade/failure handling and no external/auth interception');
 })().catch(err=>{console.error(err);process.exit(1)});

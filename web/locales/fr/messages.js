@@ -314,6 +314,10 @@ LOCALES.fr={
   "tour.title":"Visite de l’app",
   "tour.replay":"Revoir la visite",
 
+  "update.check":"Rechercher une mise à jour",
+  "update.ready":"Mise à jour prête",
+  "update.restart":"Redémarrer",
+  "update.dismiss":"Masquer le message de mise à jour",
   "pwa.preparing":"Préparation de l’utilisation hors ligne…",
   "pwa.title":"Installation & utilisation hors ligne",
   "pwa.help":"Sur iPhone ou iPad, ouvre ConjuLibre dans Safari, touche « Partager », puis « Sur l’écran d’accueil ». Garde l’app ouverte avec une connexion jusqu’à ce que l’utilisation hors ligne soit prête. Ta progression reste sur cet appareil. Pour la transférer vers une autre app, exporte puis importe une sauvegarde.",

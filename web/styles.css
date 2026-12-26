@@ -582,3 +582,13 @@ details.custom-theme>summary{padding:11px 0;cursor:pointer;font-weight:700;overf
 .settings-section+.settings-section{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
 .settings-section h2{margin-top:0}
 .settings-section h3{margin-top:16px;font-size:.95em}
+/* A downloaded web update. On the card screen the bar takes its height from the layout below. */
+.update-notice{display:flex;align-items:center;gap:8px;max-width:540px;min-height:48px;margin:0 auto;padding:2px 6px 2px 18px;color:var(--ink);font-size:14px;font-weight:650}
+.update-notice[hidden]{display:none}
+.update-notice>span{flex:1;min-width:0}
+.update-restart{min-height:44px;padding:0 14px;border:0;border-radius:100px;background:none;color:var(--ui);font-weight:700}
+.update-dismiss{width:44px;height:44px;padding:0;border:0;background:none;color:var(--sub);font-size:22px;line-height:1}
+body[data-page="study"].has-update .update-notice{margin-top:env(safe-area-inset-top)}
+body[data-page="study"].has-update main{min-height:calc(100dvh - 48px - env(safe-area-inset-top));padding-top:0}
+.update-check{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;padding-top:6px;padding-bottom:6px}
+.update-check a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
