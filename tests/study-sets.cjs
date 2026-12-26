@@ -7,7 +7,7 @@ const navs=['study','verbs','reference','history','settings'].map(page=>({datase
 const w={matchMedia:()=>({matches:true,addEventListener(){}}),scrollY:0,scrollTo(x,y){this.scrollY=y},addEventListener(n,f){wevents[n]=f}};
 const h={get state(){return stack[idx]||null},replaceState(s){stack[idx]=s},pushState(s){stack=stack.slice(0,idx+1);stack.push(s);idx++},back(){this.go(-1)},go(delta){const next=idx+delta;if(next<0||next>=stack.length)return;idx=next;wevents.popstate({state:stack[idx]})}};
 w.history=h;
-let alerts=[],nextPrompt='Renamed deck',failWrites=false;
+let alerts=[],nextPrompt='',failWrites=false;
 const c=vm.createContext({console,Blob,TextDecoder,localStorage:{getItem:k=>memory[k]||null,setItem:(k,v)=>{if(failWrites)throw Error('quota');memory[k]=v}},document:{body:node('body'),documentElement:node('root'),getElementById:node,querySelector:node,querySelectorAll:s=>s==='.nav button'?navs:s==='.reference-details[data-tense]'?[{dataset:{tense:'pret'},set open(v){node('pretDetails').open=v}},{dataset:{tense:'pres'},set open(v){node('presDetails').open=v}}]:[],addEventListener(n,f){events[n]=f}},window:w,getComputedStyle:()=>({getPropertyValue:()=>''}),setInterval(){},navigator:{userAgent:'test'},location:{protocol:'file:'},confirm:()=>true,prompt:()=>nextPrompt,alert:m=>alerts.push(m)});
 const run=s=>vm.runInContext(s,c),read=s=>JSON.parse(run('JSON.stringify('+s+')'));runScripts(c);
 // Tour supports skipping one step, going back and exiting entirely.
@@ -145,7 +145,7 @@ run('backToDeckOverview()');assert.equal(run('historyDeck'),'');assert.equal(run
 run("state.study.decks=state.study.decks.filter(d=>d.id!=='custom:d-archived-test');delete state.study.progress['custom:d-archived-test']");
 assert.equal(run('JSON.stringify(state.history)'),baseHistory);
 
-run('nav("study");openStudyView("hub");openStudyView("custom");renameDeck(deck)');assert.equal(run('getCustom(deck).name'),'Renamed deck');
+run('nav("study");openStudyView("hub");openStudyView("custom");openDeckEditor(deck);editor.name="Renamed deck";editorChanged();goBack()');assert.equal(run('getCustom(deck).name'),'Renamed deck');
 run('archiveDeck(deck,true)');assert.equal(run('getCustom(deck).archived'),true);assert.equal(run('state.study.primary'),'verbs');assert.equal(run('Object.values(track(deck).cards)[0].known'),1);
 assert.equal(run('lastStudiedDeck()'),'');assert.equal(run('customQuickOptions()'),'');
 run('archiveDeck(deck,false);setPrimary(deck)');assert.equal(run('state.study.primary'),id);

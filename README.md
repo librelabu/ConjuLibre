@@ -30,7 +30,7 @@ ConjuLibre helps you learn the Spanish spoken in Spain, *vosotros* included. Rev
 
 **Practise grammar and your own vocabulary**
 - Cards for connectors, word formation and grammar, including fill-in sentences.
-- Your own decks, imported from a CSV file or pasted text. Study them in either direction and export them whenever you like.
+- Your own decks. Write the cards in the app, or import them from a CSV file or pasted text. Study them in either direction and export them whenever you like.
 
 **Look things up**
 - Every verb has its full conjugation, with notes on when to use each tense.

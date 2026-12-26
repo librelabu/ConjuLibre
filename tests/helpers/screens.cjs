@@ -10,7 +10,7 @@ function boot({scripts,read,saved,languages=['en'],inject,android=false}){
  const window={matchMedia:()=>({matches:true,addEventListener(){}}),scrollTo(){},addEventListener(){}};
  if(android){window.ConjuLibreSpeech={speakSpanish:()=>false,stopSpeech(){}};window.ConjuLibreFiles={setMessages(json){window.sent=json}}}
  const labels=['study','verbs','reference','history','settings'].map(page=>({dataset:{page},setAttribute(){},lastChild:{textContent:''}}));
- const c=vm.createContext({console,Blob,Date:FixedDate,Math:math,localStorage:{getItem:k=>memory[k]||null,setItem:(k,v)=>{if(failWrites)throw Error('quota');memory[k]=v}},document:{body:node('body'),documentElement:node('root'),getElementById:node,querySelector:node,querySelectorAll:s=>s==='.nav button'?labels:[],addEventListener(){}},window,getComputedStyle:()=>({getPropertyValue:()=>''}),setInterval(){},navigator:{userAgent:android?'ConjuLibreAndroid/1.0':'test',languages},location:{protocol:'file:'},confirm:m=>{dialogs.push(m);return false},prompt:m=>{dialogs.push(m);return ''},alert:m=>dialogs.push(m)});
+ const c=vm.createContext({console,Blob,TextEncoder,btoa,Date:FixedDate,Math:math,localStorage:{getItem:k=>memory[k]||null,setItem:(k,v)=>{if(failWrites)throw Error('quota');memory[k]=v}},document:{body:node('body'),documentElement:node('root'),getElementById:node,querySelector:node,querySelectorAll:s=>s==='.nav button'?labels:[],addEventListener(){}},window,getComputedStyle:()=>({getPropertyValue:()=>''}),setInterval(){},navigator:{userAgent:android?'ConjuLibreAndroid/1.0':'test',languages},location:{protocol:'file:'},confirm:m=>{dialogs.push(m);return false},prompt:m=>{dialogs.push(m);return ''},alert:m=>dialogs.push(m)});
  const run=s=>vm.runInContext(s,c);
  for(const name of scripts){vm.runInContext(read(name),c,{filename:name});if(inject&&name==='locales/en/messages.js')run(inject);}
  return {run,read:s=>JSON.parse(run('JSON.stringify('+s+')')),node,nodes,dialogs,labels,memory,failWrites:on=>{failWrites=on}};
@@ -43,6 +43,14 @@ function visit(fresh,sets){
  app=fresh();
  for(const v of ['grammar','custom','import'])show('study '+v,`page='study';studyView='${v}';renderStudy()`);
  show('archived',"studyView='custom';showArchived=true;renderStudy()");show('deck export',"showArchived=false;renderStudy();document.getElementById('export-custom:d-one').hidden=true;openDeckExport('custom:d-one')");
+ for(const [name,id] of [['new',''],['edit','custom:d-one']])show('deck editor '+name,`openDeckEditor('${id}')`);
+ show('deck editor extras','showCardExtras(editor.cards[0].key);renderDeckEditor()');show('card removed','removeEditorCard(editor.cards[0].key)');show('card restored','undoDeckChange()');
+ show('last card',"removeEditorCard(editor.cards[0].key);removeEditorCard(editor.cards[0].key)");show('import to deck','undoDeckChange();openDeckImport()');
+ show('imported',"document.getElementById('csvText').value='a,b';for(const [k,v] of Object.entries({csvField:'auto',csvRow:'newline',csvHeader:'auto'}))document.getElementById(k).value=v;previewCsv();commitCsv()");
+ thrown('nothing new',"importTarget='custom:d-one';newCards(parseCsv('a,b'))");
+ show('select',"deckSelection=[];openStudyView('custom');state.study.decks[1].archived=false;startDeckSelection('custom:d-one')");show('select all','selectAllDecks()');show('export choice','exportSelectedDecks()');show('merged','finishSelection(mergeDecks)');show('unmerged','undoDeckChange()');show('bulk archived',"archiveDecks(['custom:d-one','custom:d-two'],true);showArchived=true;renderStudy()");show('bulk restored',"archiveDecks(['custom:d-one','custom:d-two'],false)");show('bulk deleted',"showArchived=false;deleteDecks(['custom:d-one','custom:d-two']);renderStudy()");app.run('undoDeckChange()');
+ show('decks csv',"openStudyView('import');document.getElementById('csvText').value=decksCsv(['custom:d-one','custom:d-two']);previewCsv();goBack();importDraft=null;document.getElementById('csvText').value=''");
+ show('deck archived',"openStudyView('custom');archiveDeck('custom:d-one',true)");show('deck restored',"archiveDeck('custom:d-one',false)");show('deck deleted',"deleteDeck('custom:d-one')");show('deck undeleted','undoDeckChange()');show('no search result',"customQuery='zzz';customRows();customQuery=''");
  for(const id of [...sets,'custom:d-one']){
   if(id!=='custom:d-one')show('topics '+id,`studyView='topics';grammarConfig='${id}';renderStudy()`);
   show('set '+id,`genericCard=null;chooseStudySet('${id}')`);show('set revealed '+id,'flipGeneric()');show('set reversed '+id,'switchDirection()');show('set reversed revealed '+id,'flipGeneric()');show('set rated '+id,'rateGeneric(true)');
@@ -60,7 +68,7 @@ function visit(fresh,sets){
  thrown('csv header',"parseCsv('front,x\\na,b',{header:'yes',field:','})");thrown('csv overlap',"parseCsv('a',{field:',',row:','})");thrown('csv separator',"parseCsv('a',{field:'custom',customField:''})");thrown('csv size',"parseCsv(1)");
  for(const f of [',','tab',';','|','::'])text('separator '+f,`separatorLabel('${f}')`);
  thrown('bad backup',"validateStudy({decks:0})");thrown('bad deck',"validateStudy({decks:[{}]})");
- app.run("confirm=(old=>m=>{old(m);return false})(confirm);resetProgress();resetRankings();resetSetProgress('grammar:connectors');deleteDeck('custom:d-one');renameDeck('custom:d-one');document.getElementById('backupText').value='';pasteBackup();document.getElementById('weightVerb').value='zzz';applyWeight()");
+ app.run("confirm=(old=>m=>{old(m);return false})(confirm);resetProgress();resetRankings();resetSetProgress('grammar:connectors');document.getElementById('backupText').value='';pasteBackup();document.getElementById('weightVerb').value='zzz';applyWeight()");
  app.failWrites(true);show('storage full',"page='study';studyView='card';activeSet='verbs';save();renderStudy();setPrimary('grammar:words');updateCustom(()=>{})");app.failWrites(false);
  for(let i=0;i<4;i++)show('tour '+i,i?'advanceTour()':'startTour()');
  out.push(['dialogs',app.dialogs.join('\n')]);
