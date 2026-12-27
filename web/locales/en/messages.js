@@ -402,6 +402,7 @@ LOCALES.en={
   "detail.expand":"Expand all",
   "detail.collapse":"Collapse all",
   "detail.footer":"Generated reference · not independently verified form by form.",
+  "detail.noExample":"This verb is rarely used in this form, so there is no example.",
   "detail.baseRank":"BASE VERB RANK",
   "detail.frequency":"FREQUENCY",
   "detail.added":"ADDED VERB",

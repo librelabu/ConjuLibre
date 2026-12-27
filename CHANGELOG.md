@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Verb pages show the verb itself in the example for each tense, instead of the same example for every verb. Examples are translated into all four card languages.
+
 ## 1.5.0
 - Create and edit decks in the app: add, change and remove cards, with automatic saving.
 - Swipe a deck left to edit, archive or delete it, and undo any of these.

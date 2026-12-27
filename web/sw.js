@@ -1,6 +1,6 @@
 
 // ConjuLibre. All application files are bundled locally; only the explicit allowlist is cached.
-const CACHE = 'conjulibre-83f8aca5712ab124';
+const CACHE = 'conjulibre-849c34a6f6e7e40b';
 const ROOT = new URL('./', self.registration.scope).href;
 const ASSETS = [
   "./",
@@ -15,6 +15,7 @@ const ASSETS = [
   "./data/licenses.js",
   "./data/pronominal.js",
   "./data/tour-images.js",
+  "./data/verb-examples.js",
   "./data/verbs.js",
   "./icon-192.png",
   "./icon-512.png",
@@ -35,17 +36,26 @@ const ASSETS = [
   "./js/study-sets.js",
   "./js/themes.js",
   "./js/tour.js",
+  "./js/verb-examples.js",
+  "./locales/de/examples.js",
   "./locales/de/messages.js",
   "./locales/de/reference.js",
+  "./locales/de/sentences.js",
   "./locales/de/verb-glosses.js",
+  "./locales/en/examples.js",
   "./locales/en/messages.js",
   "./locales/en/reference.js",
+  "./locales/en/sentences.js",
   "./locales/en/verb-glosses.js",
+  "./locales/fr/examples.js",
   "./locales/fr/messages.js",
   "./locales/fr/reference.js",
+  "./locales/fr/sentences.js",
   "./locales/fr/verb-glosses.js",
+  "./locales/it/examples.js",
   "./locales/it/messages.js",
   "./locales/it/reference.js",
+  "./locales/it/sentences.js",
   "./locales/it/verb-glosses.js",
   "./manifest.webmanifest",
   "./styles.css"

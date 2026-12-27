@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// German translations of the example sentences on each verb page.
+{
+ // Infinitive: preterite, participle and, where the vowel changes, the du/er stem.
+ const STRONG=Object.fromEntries(`backen backte gebacken|befehlen befahl befohlen befiehl|beginnen begann begonnen|beißen biss gebissen|biegen bog gebogen|bieten bot geboten|quellen quoll gequollen quill|binden band gebunden|bitten bat gebeten|blasen blies geblasen bläs|bleiben blieb geblieben|braten briet gebraten brät|brechen brach gebrochen brich|brennen brannte gebrannt|bringen brachte gebracht|denken dachte gedacht|dringen drang gedrungen|empfehlen empfahl empfohlen empfiehl|empfangen empfing empfangen empfäng|erschrecken erschrak erschrocken erschrick|essen aß gegessen iss|fahren fuhr gefahren fähr|fallen fiel gefallen fäll|fangen fing gefangen fäng|finden fand gefunden|flechten flocht geflochten flicht|fliegen flog geflogen|fliehen floh geflohen|fließen floss geflossen|fressen fraß gefressen friss|frieren fror gefroren|geben gab gegeben gib|gehen ging gegangen|gelten galt gegolten gilt|genießen genoss genossen|geschehen geschah geschehen geschieh|gewinnen gewann gewonnen|gießen goss gegossen|gleichen glich geglichen|gleiten glitt geglitten|graben grub gegraben gräb|greifen griff gegriffen|halten hielt gehalten hält|hängen hing gehangen|heben hob gehoben|heißen hieß geheißen|helfen half geholfen hilf|kennen kannte gekannt|klingen klang geklungen|kommen kam gekommen|kriechen kroch gekrochen|laden lud geladen läd|lassen ließ gelassen läss|laufen lief gelaufen läuf|leiden litt gelitten|leihen lieh geliehen|lesen las gelesen lies|liegen lag gelegen|lügen log gelogen|mahlen mahlte gemahlen|meiden mied gemieden|messen maß gemessen miss|nehmen nahm genommen nimm|nennen nannte genannt|pfeifen pfiff gepfiffen|preisen pries gepriesen|raten riet geraten rät|reiben rieb gerieben|reißen riss gerissen|reiten ritt geritten|riechen roch gerochen|rufen rief gerufen|saufen soff gesoffen säuf|scheiden schied geschieden|scheinen schien geschienen|scheren schor geschoren|schieben schob geschoben|schießen schoss geschossen|schlafen schlief geschlafen schläf|schlagen schlug geschlagen schläg|schleifen schliff geschliffen|schließen schloss geschlossen|schlingen schlang geschlungen|schmelzen schmolz geschmolzen schmilz|schneiden schnitt geschnitten|schreiben schrieb geschrieben|schreien schrie geschrien|schweigen schwieg geschwiegen|schwimmen schwamm geschwommen|schwinden schwand geschwunden|schwingen schwang geschwungen|schwören schwor geschworen|sehen sah gesehen sieh|singen sang gesungen|sinken sank gesunken|sitzen saß gesessen|sprechen sprach gesprochen sprich|sprießen spross gesprossen|springen sprang gesprungen|stechen stach gestochen stich|stehen stand gestanden|stehlen stahl gestohlen stiehl|steigen stieg gestiegen|sterben starb gestorben stirb|stoßen stieß gestoßen stöß|streichen strich gestrichen|streiten stritt gestritten|tragen trug getragen träg|treffen traf getroffen triff|treiben trieb getrieben|treten trat getreten tritt|trinken trank getrunken|trügen trog getrogen|tun tat getan|verderben verdarb verdorben verdirb|vergessen vergaß vergessen vergiss|verlieren verlor verloren|wachsen wuchs gewachsen wächs|waschen wusch gewaschen wäsch|weben webte gewebt|weichen wich gewichen|weisen wies gewiesen|werben warb geworben wirb|werden wurde geworden|werfen warf geworfen wirf|wiegen wog gewogen|winden wand gewunden|ziehen zog gezogen|zwingen zwang gezwungen|bergen barg geborgen birg|fechten focht gefochten ficht|wägen wog gewogen|zeihen zieh geziehen|schreiten schritt geschritten|genesen genas genesen|salzen salzte gesalzen|spalten spaltete gespalten|sein war gewesen|haben hatte gehabt|wissen wusste gewusst|können konnte können|müssen musste müssen|wollen wollte gewollt|mögen mochte gemocht|schaffen schuf geschaffen`.split('|').map(x=>{const [verb,...forms]=x.split(' ');return [verb,forms]}));
+ const PRESENT={sein:['bin','ist','sei'],haben:['habe','hat','hab'],werden:['werde','wird','werde'],wissen:['weiß','weiß','wisse'],können:['kann','kann',''],müssen:['muss','muss',''],wollen:['will','will','wolle'],mögen:['mag','mag','']};
+ const SEPARABLE=/^(gegenüber|gegen(?=zei)|hinzu|überein|vorher(?!r)|vorweg|zufrieden|herab|hinab|fort|dar|wach(?!s)|heilig(?=sp)|selig|klar|voll(?=stop)|zusammen|auseinander|entgegen|herunter|hinunter|herauf|hinauf|heraus|hinaus|herein|hinein|hervor|herum|herbei|umher|zurück|weiter|wahr|voraus|voran|teil|statt|fest|frei|lahm|stumm|bloß|offen|los|heran|hoch|weg|bereit|gut|her(?!rsch)|hin|fern|nach|aus|auf|bei|ein|mit|vor|ab|an|zu)(?=\p{L}{3})/u;
+ const JOINED=new Set('antworten beichten beißen beizen beinhalten herrschen hinken zucken züchten zucker mitteln ächten analysieren animieren annullieren ankern hinterziehen festigen zuckern hindern hinterlegen einen verankern'.split(' '));
+ // um-, durch-, über-, unter- and wieder- separate only in these verbs.
+ const MIXED=new Set('durchfallen durchmachen widerhallen durchsehen durchstreichen durchscheinen durchblättern durchführen durchsetzen umdrehen umkehren umkippen umwerfen umsetzen umleiten umrühren umwandeln umsiedeln umtauschen umstellen umsteigen umstrukturieren umziehen umladen umfahren umverteilen überlaufen unterbringen untertauchen wiederaufbauen wiederwählen wiedergeben wiederbeleben wiederverwenden wiederverwerten wiedereingliedern wiederherstellen wiedervereinigen umprogrammieren umbinden'.split(' '));
+ const UNSTRESSED=/^(?:be|ge(?!ben|hen|gen)|er(?!den)|ver|zer|ent|emp|miss|unter|über|durch|um|wider|wieder|hinter|voll)/;
+ const STRESSED=new Set('bellen beten beben beugen widern betteln beichten beizen ernten erben gerben'.split(' '));
+ const PLAIN=new Set('interviewen recyceln miauen'.split(' '));
+ // Strong verbs that become weak in some compounds.
+ const WEAK=new Set('bewegen erregen beantragen beauftragen veranlassen aufhängen erschrecken begleiten beschaffen verschaffen abschaffen umringen beringen beneiden verklagen aufweichen einweichen bereiten berücksichtigen beschäftigen anwinkeln kreuzen verpflegen'.split(' '));
+ const TRAVEL=new Set('gehen kommen fallen steigen wachsen reisen klettern sterben werden sein bleiben geschehen passieren entstehen auftauchen erscheinen verschwinden entkommen fliehen einschlafen aufwachen aufstehen  umziehen scheitern stolpern auswandern einwandern reifen keimen platzen explodieren landen stranden kentern entgleisen ausrutschen kriechen krabbeln galoppieren traben hinken marschieren vergehen ablaufen altern versterben erkranken entwischen umherstreifen wegschleichen genesen zurückkehren verstummen losstürmen auferstehen vergilben sprießen hervorquellen erröten anbrechen eindringen zurückweichen überlaufen aufspringen radeln verheilen heilen fließen sinken  zurückgehen verdorren begegnen ausgehen ankommen  abfahren weggehen aufbrechen stoßen zusammenstoßen schwimmen springen laufen rennen fahren fliegen reiten segeln rudern ziehen einsteigen aussteigen umsteigen herumfahren'.split(' '));
+ const DATIVE=new Set('helfen danken folgen gehorchen vertrauen verzeihen gefallen missfallen schaden entsprechen ausweichen widerstehen entgegenwirken gratulieren entkommen schmeicheln zujubeln beistehen zuhören nützen lauschen nähern antworten'.split(' '));
+ const PREPOSITIONS={um:4,auf:4,an:4,für:4,gegen:4,durch:4,über:4,in:4,ohne:4,mit:3,von:3,zu:3,aus:3,bei:3,nach:3,vor:3,unter:3};
+ const split=v=>{if(MIXED.has(v)){const prefix=/^(?:umher|um|durch|wider(?!be|ein|her|ver|auf|ge|wä)|über|unter|wieder(?:auf|ein|her|ver)?)/.exec(v)[0],p=/^wiederver/.test(v)?'wieder':prefix;return [p,v.slice(p.length)]}const m=!JOINED.has(v)&&SEPARABLE.exec(v);return m?[m[0],v.slice(m[0].length)]:['',v]};
+ function strongRoot(v){
+  if(WEAK.has(v))return null;
+  if(STRONG[v])return ['',v];
+  const m=/^(be|ge|er|ver|zer|ent|emp|miss|unter|über|durch|um|wider|wieder|hinter)(.+)$/.exec(v);
+  return m&&STRONG[m[2]]&&!WEAK.has(m[2])?[m[1],m[2]]:null;
+ }
+ const e=s=>/(?:[dt]|(?:ch|[bdfgkpstw])[mn]|kommn)$/.test(s)?'e':'';
+ function forms(v){
+  const [prefix,core]=split(v),root=WEAK.has(v)?null:strongRoot(core),stem=/(?:el|er)n$/.test(core)?core.slice(0,-1):core.replace(/e?n$/,'');
+  let I,he,go,past,part;
+  if(root&&PRESENT[root[1]]&&!root[0])[I,he,go]=PRESENT[core];
+  else{
+   I=/eln$/.test(core)?stem.slice(0,-2)+'le':stem+'e';
+   const shift=root&&STRONG[root[1]][2];
+   const own=shift?root[0]+shift:stem;
+   he=shift&&/[dt]$/.test(shift)&&!/läd$/.test(shift)?own:own+(shift?'':e(stem))+'t';
+   go=shift&&/^[^äöü]*i[^äöü]*$/.test(shift)?own:root?stem+e(stem):I;
+  }
+  if(root){past=root[0]+STRONG[root[1]][0];part=root[0]?root[0]+STRONG[root[1]][1].replace(/^ge/,''):STRONG[root[1]][1]}
+  else{past=stem+e(stem)+'te';part=(/ieren$/.test(core)&&core!=='schmieren'&&core!=='zieren'&&core!=='frieren'||PLAIN.has(core)||!STRESSED.has(core)&&UNSTRESSED.test(core)?'':'ge')+stem+e(stem)+'t'}
+  return {prefix,I,he,go,past,part:prefix+part,inf:v};
+ }
+ const dative=o=>o.replace(/^(?:den|das) /,'dem ').replace(/^die /,'der ').replace(/^die\* (.*)$/,(_,n)=>'den '+(/[ns]$/.test(n)?n:n+'n')).replace(/^einen /,'einem ');
+ const contract=s=>s.replace(/\bzu dem\b/,'zum').replace(/\bzu der\b/,'zur').replace(/\bvon dem\b/,'vom').replace(/\bbei dem\b/,'beim').replace(/\bin dem\b/,'im').replace(/\ban dem\b/,'am').replace(/\bin das\b/,'ins').replace(/\ban das\b/,'ans');
+ const nominative=s=>s.replace(/^den (.*)$/,(_,n)=>'der '+({Patienten:'Patient',Löwen:'Löwe',Zeugen:'Zeuge',Helden:'Held',Samen:'Samen'}[n]||n)).replace('*','');
+ const plain=s=>s.replace('*','');
+ const BARE={Widerstand:'keinen ',Zeit:'keine ',Erfahrung:'keine ',Rache:'keine ',Briefmarken:'keine ',Risiken:'keine ',Tennis:'kein ',Fußball:'kein '};
+ LOCALES.de.examples={
+  forms,nouns:{},phrases:{},
+  sentence(tense,{phrase,object,companion,subject,steady,unwanted,liking}){
+   let words=phrase.split(' '),reflexive=0,want=4;
+   if(/^sich3?$/.test(words[0]))reflexive=words.shift()==='sich'?4:3;
+   const last=words.at(-1),mark=/\d$/.exec(last)?.[0],bare=last.replace(/\d$/,'');
+   let preposition='',first=words[0]==='_';if(first)words.shift(); // _ first: "zu Hause zu Abend essen"
+   if(PREPOSITIONS[bare]&&words.length>1){preposition=bare;want=+(mark||PREPOSITIONS[bare]);words.pop()}
+   const inf=words.pop().replace(/\d$/,(d)=>{want=+d;return ''}),before=words.join(' ');
+   if(!preposition&&DATIVE.has(inf))want=3;
+   if(companion){object='mit '+dative(companion);want=0}
+   const noun=/^(?:d(?:er|ie\*?|as|en|em)|einen?|einem|seine) /.test(object);
+   if(noun&&want===3)object=dative(object);
+   object=contract((preposition?preposition+' ':'')+plain(object));
+   const direct=noun&&!preposition,f=forms(inf),wish=/^(?:haben|sein)$/.test(inf)?(inf==='haben'?'hätte':'wäre'):inf+' würde',self=who=>reflexive?({I:reflexive===3?'mir':'mich',you:reflexive===3?'dir':'dich'}[who]||'sich'):'';
+   const join=(...parts)=>parts.filter(Boolean).join(' '),who=subject?'he':'I';
+   // Middle of the clause: reflexive, object and fixed words, with "nicht" where German expects it.
+   const middle=(person,no)=>{const none=no&&BARE[object]?BARE[object]+object:'';return none?join(self(person),none,before):direct?join(self(person),object,no&&'nicht',before):first?join(self(person),no&&'nicht',object,before):join(self(person),no&&'nicht',before,object)};
+   const S=subject==='_'?'es':subject?nominative(subject):'ich',now=subject?f.he:f.I;
+   // "Ich habe den Finger gleiten lassen": lassen keeps its infinitive after another verb.
+   if(inf==='lassen'&&/(?:en|ln|rn)$/.test(before))f.part='lassen';
+   const travel=(TRAVEL.has(inf)&&!(direct&&!['folgen','begegnen'].includes(inf)))&&!reflexive;
+   const be=travel?(subject?'ist':'bin'):subject?'hat':'habe',will=subject?'wird':'werde',mid=middle(who);
+   const end=v=>f.prefix+v,main=v=>v;
+   switch(tense){
+    case 'pres':return `Heute ${join(main(now),S,mid,f.prefix)}.`;
+    case 'pret':return `Gestern ${join(be,S,mid,f.part)}.`;
+    case 'impf':return steady?`Früher ${join(subject&&!travel||!travel?(subject?'hat':'habe'):be,S,mid,f.part)}.`:`Während ${join(S,mid,end(f.past))}, klingelte das Telefon.`;
+    case 'fut':return `Morgen ${join(will,S,mid,inf)}.`;
+    case 'cond':return `In dieser Situation würde ${join(S,mid,inf)}.`;
+    case 'sub':return `Es ist möglich, dass ${join(S,mid,end(now))}.`;
+    case 'subra':return `Wenn ${join(S,mid,wish)}, würde ich es dir sagen.`;
+    case 'subse':return `Niemand erwartete, dass ${join(S,mid,inf)} würde.`;
+    case 'subf':return `Sollte ${join(subject||liking?S:'jemand',middle(liking&&!subject?'I':'he'),inf)}, gilt diese Vorschrift.`;
+    case 'cmd':return `${join(f.go,middle('you'),f.prefix)}.`;
+    case 'neg':return `${join(f.go,middle('you',true),f.prefix)}.`;
+    case 'inf':return subject?`${join(S,'kann',mid,inf)}.`:`Ich ${liking?'kann':'will'} ${join(middle('I',unwanted),inf)}.`;
+    case 'ger':{const still=steady?'immer noch':'gerade';return `${join(S,main(now),self(who),direct?object:'',still,first?object:'',before,direct||first?'':object,f.prefix)}.`}
+    case 'part':return `${join(S,be,mid,f.part)}.`;
+   }
+  }
+ };
+}

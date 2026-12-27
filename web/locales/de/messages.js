@@ -410,6 +410,7 @@ LOCALES.de={
   "detail.expand":"Alle aufklappen",
   "detail.collapse":"Alle zuklappen",
   "detail.footer":"Automatisch erzeugte Referenz · nicht jede Form wurde einzeln geprüft.",
+  "detail.noExample":"Dieses Verb wird in dieser Form selten verwendet, daher gibt es kein Beispiel.",
   "detail.baseRank":"RANG DES GRUNDVERBS",
   "detail.frequency":"HÄUFIGKEIT",
   "detail.added":"ZUSÄTZLICHES VERB",

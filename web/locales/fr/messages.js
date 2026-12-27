@@ -410,6 +410,7 @@ LOCALES.fr={
   "detail.expand":"Tout ouvrir",
   "detail.collapse":"Tout fermer",
   "detail.footer":"Fiche générée automatiquement · les formes n’ont pas toutes été vérifiées une par une.",
+  "detail.noExample":"Ce verbe s’emploie rarement à cette forme, il n’y a donc pas d’exemple.",
   "detail.baseRank":"RANG DU VERBE DE BASE",
   "detail.frequency":"FRÉQUENCE",
   "detail.added":"VERBE AJOUTÉ",
