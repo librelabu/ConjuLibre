@@ -19,7 +19,7 @@ Open http://localhost:8000. You can also open `web/index.html` directly, but ins
 | `web/js/conjugation.js` | Conjugation rules for European Spanish |
 | `web/js/i18n.js` | App and card language |
 | `web/js/` | Practice, review, library, reference, history, decks, settings and startup |
-| `web/data/` | Verb ranking, *-se* variants, verb families and licence notices |
+| `web/data/` | Verb ranking, *-se* variants, verb families, example sentence endings and licence notices |
 | `web/locales/` | Interface text, verb meanings and grammar content for each language |
 | `web/sw.js` | Offline cache |
 | `app/` | Android wrapper around the same web files |

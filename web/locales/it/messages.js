@@ -410,6 +410,7 @@ LOCALES.it={
   "detail.expand":"Apri tutto",
   "detail.collapse":"Chiudi tutto",
   "detail.footer":"Scheda generata automaticamente · le forme non sono state verificate una per una.",
+  "detail.noExample":"Questo verbo si usa raramente in questa forma, quindi non c’è un esempio.",
   "detail.baseRank":"POSIZIONE DEL VERBO DI BASE",
   "detail.frequency":"FREQUENZA",
   "detail.added":"VERBO AGGIUNTO",
