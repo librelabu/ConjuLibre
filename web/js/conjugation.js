@@ -163,7 +163,9 @@ exact.criar={pret:A('crie criaste crio criamos criasteis criaron')};
 // Reviewed lexical corrections (7.1). These rules are independent of third-party app code.
 // Explicit forms where productive spelling rules alone are insufficient.
 exact.satisfacer={pres:A('satisfago satisfaces satisface satisfacemos satisfacéis satisfacen'),pret:A('satisfice satisficiste satisfizo satisficimos satisficisteis satisficieron'),sub:A('satisfaga satisfagas satisfaga satisfagamos satisfagáis satisfagan'),future:'satisfar',cmd:['-','satisfaz / satisface','-','-','-','-'],part:'satisfecho'};
-exact.predecir.future='predir';
+// Both futures are standard, and predeciré is the usual one today (RAE, Diccionario panhispánico de dudas).
+exact.predecir.fut=futEnds.map(end=>'predecir'+end+' / predir'+end);
+exact.predecir.cond=condEnds.map(end=>'predecir'+end+' / predir'+end);
 exact.adquirir.ger='adquiriendo';
 exact.aislar={pres:A('aíslo aíslas aísla aislamos aisláis aíslan'),sub:A('aísle aísles aísle aislemos aisléis aíslen')};
 exact.aullar={pres:A('aúllo aúllas aúlla aullamos aulláis aúllan'),sub:A('aúlle aúlles aúlle aullemos aulléis aúllen')};

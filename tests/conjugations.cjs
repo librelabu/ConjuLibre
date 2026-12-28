@@ -12,6 +12,7 @@ const checks=[
  ['hablar','pres',4,'habláis'],['comer','pres',4,'coméis'],['vivir','pres',4,'vivís'],
  ['haber','pres',0,'he'],['estar','pres',0,'estoy'],['tener','part',0,'tenido'],['trabajar','ger',0,'trabajando'],
  ['hacer','part',0,'hecho'],['decir','part',0,'dicho'],['dormir','ger',0,'durmiendo'],
+ ['predecir','fut',0,'predeciré / prediré'],['predecir','cond',3,'predeciríamos / prediríamos'],
  ['ascender','pres',0,'asciendo'],['soldar','pres',0,'sueldo'],['tatuar','pres',0,'tatúo'],
  ['amnistiar','pres',0,'amnistío'],['oir','pres',0,null],['oír','fut',0,'oiré'],
  ['reír','sub',4,'riais'],['sonreír','pret',2,'sonrió'],['pudrir','part',0,'podrido'],
