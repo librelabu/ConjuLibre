@@ -1,0 +1,1 @@
+Verb pages now use the verb you are viewing in the example for each tense, with English, German, French and Italian translations. Corrects example sentences, meanings and grammar notes in the Reference section.

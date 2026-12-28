@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.6.0
 - Verb pages show the verb itself in the example for each tense, instead of the same example for every verb. Examples are translated into all four card languages.
+- Correct reference examples where “they” translated a Spanish singular, such as “Me la mandó”, now “Me la mandaron”, on grammar cards and in every language.
+- Clearer meanings for en caso de que, argumento, le doy and dímelo, and better notes on two word patterns.
+- Show the usual future and conditional of predecir (predeciré, predeciría) as well as the rarer prediré and prediría.
+- Move juzgar from the -zar to the -gar verb family.
 
 ## 1.5.0
 - Create and edit decks in the app: add, change and remove cards, with automatic saving.
