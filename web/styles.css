@@ -204,6 +204,10 @@ body[data-page="study"] .focus-prompt{padding-top:12px;padding-bottom:24px}
 .voice-status{position:absolute;top:52px;left:4px;right:4px;padding:9px 11px;background:var(--paper);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:13px;z-index:4;box-shadow:0 3px 10px #0002;text-align:center}
 .voice-status[hidden]{display:none}
 @media(max-height:650px){.undo-toast{bottom:calc(67px + env(safe-area-inset-bottom))}}
+/* Too little room below the ratings: briefly take the place of the deck selector. */
+.goalpanel .undo-toast{position:absolute;inset:auto 0 0;transform:none;max-width:none}
+.goalpanel .undo-toast button{width:100%;border-radius:10px;box-shadow:none}
+.goalpanel:has(.undo-toast) .study-selector{visibility:hidden}
 
 /* Compact, theme-aware study insights, scoped to History */
 body[data-page="history"]{--history-chart:var(--ui);--history-small:.86em}

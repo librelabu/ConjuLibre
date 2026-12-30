@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- The undo button no longer covers the “Didn’t know” and “Knew it” buttons on small screens or with larger text.
+
 ## 1.6.0
 - Verb pages show the verb itself in the example for each tense, instead of the same example for every verb. Examples are translated into all four card languages.
 - Correct reference examples where “they” translated a Spanish singular, such as “Me la mandó”, now “Me la mandaron”, on grammar cards and in every language.

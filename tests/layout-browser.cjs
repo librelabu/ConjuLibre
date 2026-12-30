@@ -74,6 +74,22 @@ const testScript=`(async function(){
     if(rect('.focus-ratings').bottom>rect('.nav').top+2)throw Error('Ratings inaccessible on short viewport');
     scrollTo(0,0);
   }
+  // Undo must never cover the ratings, at any scroll position.
+  for(const density of ['compact','comfortable'])for(const set of ['verbs',Object.keys(GRAMMAR_BY_ID)[0]]){
+    state.settings.density=density;applyAppearance();
+    activeSet=set;renderStudy();
+    if(set==='verbs'){if(!revealed)flip();rate(true);flip()}else{if(!genericRevealed)flipGeneric();rateGeneric(true);flipGeneric()}
+    for(const y of [0,document.documentElement.scrollHeight]){
+      scrollTo(0,y);await new Promise(r=>requestAnimationFrame(r));
+      const undo=rect('.undo-toast button'),ratings=rect('.focus-ratings');
+      if(undo.height<44||undo.top<0||undo.bottom>rect('.nav').top)throw Error('Undo is not reachable');
+      if(undo.top<ratings.bottom&&undo.bottom>ratings.top)throw Error('Undo covers the ratings');
+      if(!document.querySelector('.undo-toast button').contains(document.elementFromPoint(undo.left+undo.width/2,undo.top+undo.height/2)))throw Error('Undo is covered');
+    }
+    clearUndo();scrollTo(0,0);
+    if(getComputedStyle(document.querySelector('.study-selector')).visibility!=='visible')throw Error('Deck selector did not return after undo');
+  }
+  activeSet='verbs';renderStudy();
   openStudyView('hub');if(!main.textContent.includes('Return to regular practice'))throw Error('Normal practice shortcut missing');
   document.querySelector('button[onclick="resumeNormal()"]').click();
   for(let i=0;i<80&&studyView!=='card';i++)await new Promise(r=>setTimeout(r,25));
