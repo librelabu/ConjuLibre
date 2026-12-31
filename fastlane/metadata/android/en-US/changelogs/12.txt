@@ -1,0 +1,1 @@
+Flashcards adjust their height on small screens and enlarged displays, so the answer buttons and undo no longer overlap. Long verbs and answers shrink to fit instead of splitting in the middle of a word.

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.6.1
 - Flashcards adjust their height on small screens and enlarged displays, so the answer buttons and undo fit below them without overlapping or scrolling.
 - Long verbs and answers shrink to fit instead of splitting in the middle of a word.
 
