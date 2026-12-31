@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1
+- Flashcards adjust their height on small screens and enlarged displays, so the answer buttons and undo fit below them without overlapping or scrolling.
+- Long verbs and answers shrink to fit instead of splitting in the middle of a word.
+
 ## 1.6.0
 - Verb pages show the verb itself in the example for each tense, instead of the same example for every verb. Examples are translated into all four card languages.
 - Correct reference examples where “they” translated a Spanish singular, such as “Me la mandó”, now “Me la mandaron”, on grammar cards and in every language.

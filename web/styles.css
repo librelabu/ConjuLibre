@@ -197,13 +197,12 @@ body[data-page="study"] .focus-prompt{padding-top:12px;padding-bottom:24px}
 
 /* Temporary practice exit, reversible rating, optional audio. */
 .undo-toast svg,.focus-speaker svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.undo-toast{position:fixed;left:50%;bottom:calc(75px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;max-width:calc(100% - 24px);pointer-events:none}
+.undo-toast{position:fixed;left:50%;bottom:calc(71px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;max-width:calc(100% - 24px);pointer-events:none}
 .undo-toast button{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;min-height:44px;border:1px solid var(--line);border-radius:100px;background:var(--paper);color:var(--ui);font-size:14px;font-weight:650;box-shadow:0 3px 14px #00000028;white-space:nowrap}
 .focus-speaker{position:absolute;left:6px;top:4px;width:44px;height:44px;border:0;border-radius:12px;color:var(--ui);background:var(--selected);display:grid;place-items:center;z-index:2;touch-action:manipulation}
 .focus-speaker svg{height:23px;width:23px;stroke-width:1.8}
 .voice-status{position:absolute;top:52px;left:4px;right:4px;padding:9px 11px;background:var(--paper);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:13px;z-index:4;box-shadow:0 3px 10px #0002;text-align:center}
 .voice-status[hidden]{display:none}
-@media(max-height:650px){.undo-toast{bottom:calc(67px + env(safe-area-inset-bottom))}}
 
 /* Compact, theme-aware study insights, scoped to History */
 body[data-page="history"]{--history-chart:var(--ui);--history-small:.86em}
@@ -268,14 +267,20 @@ body[data-page="study"] main{
   max-width:540px; gap:0;
   padding:calc(12px + env(safe-area-inset-top)) 18px calc(81px + env(safe-area-inset-bottom));
 }
-/* Equal flexible tracks above and below the card keep its center stable.
+/* Center the card, moving it up only as far as the ratings and undo need.
    The 63px navigation bar includes its border, buttons and vertical padding.
    Its web safe area is additional; the native Android wrapper already handles this. */
 body[data-page="study"] main[data-has-card="true"]{
   --goal-top-gap:12px;--goal-bottom-gap:16px;
   --goal-track-height:8px;--goal-row-height:21px;--goal-selector-height:44px;--goal-gap:6px;
+  --goal-height:calc(var(--goal-top-gap) + var(--goal-track-height) + var(--goal-row-height) + var(--goal-selector-height) + 2 * var(--goal-gap) + var(--goal-bottom-gap));
+  /* Below the card: 12px gap, 56px ratings, 6px gap, 44px undo, 8px gap. */
+  --controls-height:126px;
+  --screen-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 63px);
+  --card-height:min(clamp(360px,53dvh,470px),max(230px,var(--screen-height) - var(--goal-height) - var(--controls-height)));
+  --free-height:calc(var(--screen-height) - var(--card-height));
   display:grid;grid-template-columns:minmax(0,1fr);
-  grid-template-rows:minmax(max-content,1fr) auto minmax(max-content,1fr);
+  grid-template-rows:max(var(--goal-height),min(var(--free-height) / 2,var(--free-height) - var(--controls-height))) auto minmax(max-content,1fr);
   align-items:start;
   padding-top:env(safe-area-inset-top);
   padding-bottom:calc(63px + env(safe-area-inset-bottom));
@@ -301,7 +306,7 @@ body[data-page="study"] .goaltrack{
    Tiny viewports can still scroll to reach every part of the card. */
 body[data-page="study"] main[data-has-card="true"]::before{
   content:"";grid-column:1;grid-row:1;
-  height:calc(var(--goal-top-gap) + var(--goal-track-height) + var(--goal-row-height) + var(--goal-selector-height) + 2 * var(--goal-gap) + var(--goal-bottom-gap));
+  height:var(--goal-height);
 }
 body[data-page="study"] main[data-has-card="true"]>.goalpanel{
   grid-column:1;grid-row:1/-1;align-self:start;
@@ -317,8 +322,8 @@ body[data-page="study"] .focus-shell{
   display:flex;flex-direction:column;gap:12px;
 }
 body[data-page="study"] .focus-card{
-  flex:none; position:relative;display:grid;grid-template-rows:minmax(155px, .92fr) minmax(195px,1.08fr);
-  min-height:0;height:clamp(360px,53dvh,470px);
+  flex:none; position:relative;display:grid;grid-template-rows:minmax(0,.92fr) minmax(0,1.08fr);
+  min-height:0;height:var(--card-height);container-type:size;
   border:1px solid var(--line);border-radius:18px;background:var(--paper);
   box-shadow:0 4px 0 color-mix(in srgb,var(--line) 75%,transparent);
   padding:0;overflow:hidden;touch-action:manipulation;
@@ -333,7 +338,7 @@ body[data-page="study"] .focus-solution {
   font-family:Nunito,system-ui,sans-serif; font-weight:700;letter-spacing:-.7px;
 }
 body[data-page="study"] .focus-verb{font-size:clamp(36px,10.5vw,58px);line-height:1.04}
-body[data-page="study"] .focus-english{font-size:clamp(16px,4.6vw,22px);letter-spacing:0;line-height:1.25}
+body[data-page="study"] .focus-english{text-wrap:balance;font-size:clamp(16px,4.6vw,22px);letter-spacing:0;line-height:1.25}
 body[data-page="study"] .focus-answer {
   border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;
   margin:0 20px;padding:31px 2px 24px;box-shadow:none;
@@ -379,8 +384,8 @@ body[data-page="study"] .focus-reference,body[data-page="study"] .focus-speaker{
 }
 body[data-page="study"] .focus-reference{right:10px}
 body[data-page="study"] .focus-speaker{left:10px}
-/* Reserve the rating row even before reveal; never change the card position. */
-body[data-page="study"] .focus-controls{padding:12px 0 8px;min-height:76px}
+/* Reserve the rating and undo rows even before reveal; never change the card position. */
+body[data-page="study"] .focus-controls{padding:12px 0 8px;min-height:var(--controls-height)}
 body[data-page="study"] .focus-ratings{
   position:static;inset:auto;display:grid;grid-template-columns:1fr 1fr;
   height:auto;gap:10px;overflow:visible;
@@ -401,8 +406,8 @@ body[data-page="study"] .nav{font-family:Nunito,system-ui,sans-serif}
 @media(max-height:650px){
   body[data-page="study"] main{padding-top:calc(8px + env(safe-area-inset-top))}
   body[data-page="study"] .goalpanel{margin-bottom:10px}
-  body[data-page="study"] main[data-has-card="true"]{--goal-top-gap:8px;--goal-bottom-gap:10px}
-  body[data-page="study"] .focus-card{height:clamp(300px,54dvh,360px);grid-template-rows:minmax(130px,.88fr) minmax(170px,1.12fr)}
+  body[data-page="study"] main[data-has-card="true"]{--card-height:min(clamp(300px,54dvh,360px),max(230px,var(--screen-height) - var(--goal-height) - var(--controls-height)))}
+  body[data-page="study"] .focus-card{grid-template-rows:minmax(0,.88fr) minmax(0,1.12fr)}
   body[data-page="study"] .focus-prompt{padding:27px 12px 19px}
   body[data-page="study"] .focus-answer{padding:23px 0 12px;gap:5px}
   body[data-page="study"] .focus-ratings .rate{min-height:50px;height:50px}
@@ -412,6 +417,32 @@ body[data-page="study"] .nav{font-family:Nunito,system-ui,sans-serif}
   body[data-page="study"] main{padding-left:12px;padding-right:12px}
   body[data-page="study"] .focus-verb{font-size:36px}
   body[data-page="study"] .tense-label{padding:7px 9px}
+}
+@media(max-height:700px){
+  body[data-page="study"] main[data-has-card="true"]{--goal-top-gap:8px;--goal-bottom-gap:10px}
+}
+/* Short cards, on small screens or an enlarged display: spend less on padding. */
+@container(max-height:345px){
+  body[data-page="study"] .focus-prompt{padding:30px 12px 18px;gap:3px}
+  body[data-page="study"] .focus-answer{padding:22px 0 6px;gap:4px}
+  body[data-page="study"] .focus-solution{min-height:44px}
+  body[data-page="study"] .focus-card[aria-expanded=true] .focus-answer::after{display:none}
+}
+@container(max-height:280px){
+  :root body[data-page="study"] .focus-prompt{padding:22px 12px 16px}
+  :root[data-density] body[data-page="study"] .focus-english:not(.focus-english-only){font-size:15px;line-height:1.2}
+}
+/* Shrink long Spanish words to fit one line instead of splitting them.
+   --longest is the letter count of the longest word on that side of the card. */
+@supports(width:1cqw){
+  .focus-prompt,.focus-solution{--fit:calc((100cqw - 44px) / (var(--longest,1) * .6))}
+  body[data-page="study"] .focus-verb{font-size:min(clamp(36px,10.5vw,58px),var(--fit))}
+  :root[data-density=comfortable] body[data-page="study"] .focus-verb{font-size:min(clamp(40px,11vw,62px),var(--fit))}
+  body[data-page="study"] .focus-solution .solution-word{font-size:min(1em,var(--fit))}
+}
+/* Short cards bring the verb level with the corner buttons, so keep it between them. */
+@container(max-height:360px){
+  .focus-prompt{--fit:calc((100cqw - 96px) / (var(--longest,1) * .55))}
 }
 
 /* Single-row verb library filters */
@@ -487,6 +518,7 @@ body[data-page="study"] .generic-card[aria-expanded=true] .focus-answer::after{d
 :root[data-density=comfortable] .generic-answer .text-xl{font-size:clamp(31px,8.7vw,46px)}:root[data-density=comfortable] .generic-answer .text-l{font-size:clamp(25px,6.9vw,34px)}:root[data-density=comfortable] .generic-answer .text-m{font-size:clamp(20px,5.3vw,27px)}
 :root[data-density=comfortable] .generic-note{font-size:14px}:root[data-density=comfortable] .generic-hint{font-size:clamp(15px,4.3vw,18px)}
 @media(max-height:650px){body[data-page="study"] .generic-card .focus-prompt{padding:42px 14px 20px}body[data-page="study"] .generic-card .focus-answer{padding:20px 0 0}.generic-answer{gap:7px}.text-xl,:root[data-density=comfortable] .text-xl{font-size:30px}.text-l,:root[data-density=comfortable] .text-l{font-size:24px}.text-m,:root[data-density=comfortable] .text-m{font-size:18px}.text-s{font-size:16px}.generic-answer .text-xl,:root[data-density=comfortable] .generic-answer .text-xl{font-size:27px}.generic-answer .text-l,:root[data-density=comfortable] .generic-answer .text-l{font-size:22px}.generic-answer .text-m,:root[data-density=comfortable] .generic-answer .text-m{font-size:17px}}
+@container(max-height:345px){body[data-page="study"] .generic-card .focus-prompt{padding:36px 14px 16px}body[data-page="study"] .generic-card .focus-answer{padding:18px 0 0}.generic-card .generic-answer{gap:6px;padding-bottom:10px}:root .generic-card .text-xl,:root[data-density=comfortable] .generic-card .text-xl{font-size:28px}:root .generic-card .text-l,:root[data-density=comfortable] .generic-card .text-l{font-size:22px}:root .generic-card .text-m,:root[data-density=comfortable] .generic-card .text-m{font-size:18px}:root .generic-card .text-s,:root[data-density=comfortable] .generic-card .text-s{font-size:16px}.generic-card .generic-note{gap:3px;line-height:1.32}}
 .tour-overlay[hidden]{display:none}
 .tour-overlay{position:fixed;inset:0;z-index:1000;background:#0009;display:grid;place-items:center;padding:18px;overflow:auto}
 .tour-panel{width:min(100%,430px);max-height:100%;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 40px #0005}
