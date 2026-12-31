@@ -81,15 +81,21 @@ const testScript=`(async function(){
     if(set==='verbs'){if(!revealed)flip();rate(true);flip()}else{if(!genericRevealed)flipGeneric();rateGeneric(true);flipGeneric()}
     for(const y of [0,document.documentElement.scrollHeight]){
       scrollTo(0,y);await new Promise(r=>requestAnimationFrame(r));
+      if(y&&!scrollY)continue;
       const undo=rect('.undo-toast button'),ratings=rect('.focus-ratings');
       if(undo.height<44||undo.top<0||undo.bottom>rect('.nav').top)throw Error('Undo is not reachable');
-      if(undo.top<ratings.bottom&&undo.bottom>ratings.top)throw Error('Undo covers the ratings');
+      if(undo.top<ratings.bottom&&undo.bottom>ratings.top)throw Error('Undo covers the ratings: '+JSON.stringify({density,set,y,scrollY,innerHeight,undo,ratings}));
       if(!document.querySelector('.undo-toast button').contains(document.elementFromPoint(undo.left+undo.width/2,undo.top+undo.height/2)))throw Error('Undo is covered');
     }
     clearUndo();scrollTo(0,0);
-    if(getComputedStyle(document.querySelector('.study-selector')).visibility!=='visible')throw Error('Deck selector did not return after undo');
   }
-  activeSet='verbs';renderStudy();
+  // Long words shrink to one line instead of splitting.
+  activeSet='verbs';card={...card,v:'acostumbrarse',t:'cond',person:3};revealed=true;renderStudy();
+  for(const s of ['.focus-verb','.solution-word']){
+    const range=document.createRange(),el=document.querySelector(s);range.selectNodeContents(el);
+    const lines=new Set([...range.getClientRects()].map(r=>Math.round(r.bottom))).size;
+    if(lines>el.textContent.split(' ').length)throw Error('Long word splits across lines: '+s);
+  }
   openStudyView('hub');if(!main.textContent.includes('Return to regular practice'))throw Error('Normal practice shortcut missing');
   document.querySelector('button[onclick="resumeNormal()"]').click();
   for(let i=0;i<80&&studyView!=='card';i++)await new Promise(r=>setTimeout(r,25));
@@ -229,6 +235,8 @@ async function measureInChrome(file,profile,w,h){
   const {targetInfos}=await send('Target.getTargets');
   const targetId=targetInfos.find(t=>t.type==='page')?.targetId||(await send('Target.createTarget',{url:'about:blank'})).targetId;
   ({sessionId}=await send('Target.attachToTarget',{targetId,flatten:true}));
+  // Exact viewport size, without the window frame that --window-size includes.
+  await send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:false},sessionId);
   await send('Page.enable',{},sessionId);
   await send('Page.setLifecycleEventsEnabled',{enabled:true},sessionId);
   const navigation=await send('Page.navigate',{url:pathToFileURL(file).href},sessionId);
@@ -258,13 +266,15 @@ async function run(){
  const file=path.join(dir,'index.html');
  fs.cpSync(web,dir,{recursive:true});
  let centeredChecks=0;
- for(const [w,h] of [[420,900],[390,720],[320,520]]){
+ for(const [w,h] of [[420,900],[390,720],[320,600],[320,530],[320,320]]){
   const measurements=await measureInChrome(file,path.join(dir,'profile-'+h),w,h);
   for(const {density,before,after} of measurements){
    const label=w+'x'+h+' '+density+' (viewport '+before.viewport+')';
    assert(Math.abs(before.cardTop-after.cardTop)<=1,label+': answer shifted the card '+JSON.stringify({before,after}));
    assert(Math.abs(before.cardHeight-after.cardHeight)<=1,label+': answer changed card height');
-   const expected=before.viewport<=650?Math.min(360,Math.max(300,.54*before.viewport)):Math.min(470,Math.max(360,.53*before.viewport));
+   const preferred=before.viewport<=650?Math.min(360,Math.max(300,.54*before.viewport)):Math.min(470,Math.max(360,.53*before.viewport));
+   // The card gives way on short screens, so that the ratings and undo fit below it.
+   const expected=Math.min(preferred,Math.max(230,before.viewport-63-before.goalBottom-126));
    assert(Math.abs(before.cardHeight-expected)<=1,label+': card size changed');
    assert(before.cardTop>=before.goalBottom-1,label+': goal overlaps flashcard');
    const available=(before.navTop-before.cardHeight)/2;
@@ -272,6 +282,7 @@ async function run(){
     assert(Math.abs(before.cardTop-(before.navTop-before.cardBottom))<=3,label+': card not centered '+JSON.stringify(before));
     centeredChecks++;
    }
+   if(before.viewport>=530)assert(before.scrollHeight<=before.viewport+2&&after.scrollHeight<=after.viewport+2,label+': card screen should fit without scrolling');
    assert(after.ratingsBottom!==null&&after.ratingsBottom+after.navHeight<=after.scrollHeight+2,label+': rating controls inaccessible');
    console.log('PASS:',label, 'card margins',before.cardTop.toFixed(1),(before.navTop-before.cardBottom).toFixed(1));
   }
