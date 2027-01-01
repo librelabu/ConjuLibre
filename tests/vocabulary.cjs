@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Included vocabulary decks: permanent IDs, levels, study, progress, backups, names, and Italian study.
-const assert=require('node:assert/strict'),vm=require('node:vm');
+const assert=require('node:assert/strict');
 const {scripts,read}=require('../scripts/lib/web-source.cjs');
 const {boot,profile}=require('./helpers/screens.cjs');
 const KEY='conjulibre-es-v1',open=(saved=profile())=>boot({scripts,read,saved}),stored=app=>JSON.parse(app.memory[KEY]);
@@ -27,7 +27,8 @@ function checkDecks(decks,released,translations){
 }
 let app=open();const decks=app.read('VOCABULARY'),translated=app=>app.read("Object.fromEntries(Object.entries(LOCALES).filter(([l])=>l!=='en').map(([l,x])=>[l,x.vocabulary]))");
 checkDecks(decks,require('./fixtures/vocabulary-ids.json'),translated(app));
-assert(Object.values(translated(app)).every(x=>x.meanings));
+// Meanings of Spanish words are never shown in Spanish, so Spanish has only the deck names.
+for(const [l,x] of Object.entries(translated(app)))assert.equal(!!x.meanings,l!=='es',l);
 // The list filters by level and by name, ignoring accents and case.
 const rows=()=>app.node('vocabularyRows').innerHTML,count=()=>rows().split('<button').length-1;
 app.run("openStudyView('hub');openStudyView('vocabulary')");assert.equal(count(),decks.length);
@@ -55,8 +56,6 @@ app.run(`chooseStudySet('${ID}');genericCard=setCards('${ID}').find(c=>c.front==
 for(const [l,word] of [['fr','neige'],['it','neve'],['en','snow']]){app.run(`setLanguage('cardLanguage','${l}')`);assert.equal(app.run('genericCard.front'),'la nieve');assert(html().includes(word)&&html().includes('ES → '+l.toUpperCase()),l)}
 // Italian study has its own decks with separate IDs, and leaves Spanish progress alone.
 app=open({...saved,studyLanguage:'it'});const italian=app.read('VOCABULARY'),own=translated(app);
-// Spanish meanings are ready for when Spanish becomes a card language.
-const spanish={LOCALES:{es:{}}};vm.runInNewContext(read('locales/es/italian-vocabulary.js'),spanish);own.es=JSON.parse(JSON.stringify(spanish.LOCALES.es.italian.vocabulary));
 checkDecks(italian,require('./fixtures/italian-vocabulary-ids.json'),own);
 for(const l of ['de','fr','es'])assert(own[l].meanings,l);
 assert(italian.every(d=>d.id.startsWith('it-')));assert(!italian.some(d=>decks.some(x=>x.id===d.id)));
@@ -64,6 +63,7 @@ app.run("openStudyView('hub')");assert(html().includes("openStudyView('vocabular
 const IT='vocab:it-weather-seasons';app.run(`chooseStudySet('${IT}');genericCard=setCards('${IT}').find(c=>c.front==='la neve');flipGeneric()`);
 assert(html().includes('snow')&&html().includes('IT → EN'));assert.match(html(),/generic-front [^>]*lang="it"/);assert.match(html(),/solution-word [^>]*lang="en"/);
 app.run("setLanguage('cardLanguage','de')");assert(html().includes('Schnee')&&html().includes('IT → DE'));
+app.run("setLanguage('cardLanguage','es')");assert(html().includes('nieve')&&html().includes('IT → ES'));app.run("setLanguage('cardLanguage','de')");
 const snow=app.run('genericCard.id');app.run('rateGeneric(true)');assert.equal(stored(app).italian.study.progress[IT].cards[snow].known,1);
 app.run('switchDirection()');assert(html().includes('DE → IT'));
 app.run("nav('history');setHistoryScope('vocabulary')");assert(html().includes('Weather &amp; Seasons'));

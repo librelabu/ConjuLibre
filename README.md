@@ -58,8 +58,9 @@ You can also set the language of the app and the language of your cards separate
 | German | Beta, translated with AI, needs review |
 | French | Beta, translated with AI, needs review |
 | Italian | Beta, translated with AI, needs review |
+| Spanish | Beta, translated with AI, needs review |
 
-Do you speak German, French or Italian? [Corrections are very welcome](https://github.com/librelabu/ConjuLibre/issues). To add another language, see the [localization guide](docs/LOCALIZATION.md).
+Do you speak German, French, Italian or Spanish? [Corrections are very welcome](https://github.com/librelabu/ConjuLibre/issues). To add another language, see the [localization guide](docs/LOCALIZATION.md).
 
 ## Install
 

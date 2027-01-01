@@ -1,6 +1,6 @@
 # Localization roadmap
 
-ConjuLibre ships in English, German (beta), French (beta) and Italian (beta). The study language is European Spanish or Italian (beta), chosen in Settings. The app language and card language can be chosen separately in Settings.
+ConjuLibre ships in English, German (beta), French (beta), Italian (beta) and Spanish (beta). The study language is European Spanish or Italian (beta), chosen in Settings. The app language and card language can be chosen separately in Settings.
 
 ## Separate language concerns
 
@@ -33,5 +33,7 @@ New users follow the device language when it is available. Existing users keep E
 8. Have a fluent speaker review the text. Contributions are under GPL-3.0-only or a separately documented compatible licence.
 
 `tests/languages.cjs` checks for untranslated text, placeholders, switching without losing progress, and accent-insensitive search. Messages shown by the Android wrapper come from the same catalogue (`native.*`). Set `beta:true` until a fluent speaker has reviewed the translation. `web/locales/de/` is a complete example. Set `separator` if the language writes the `;` between meanings differently, as French does.
+
+A studied language is never offered for its own cards. `web/locales/es/` therefore has interface text, deck names and the content for Italian study, but no card content for Spanish study. `web/locales/it/italian.js` has no meanings for the same reason.
 
 Early candidate languages can be chosen by contributor interest, rather than promising unsupported locales.

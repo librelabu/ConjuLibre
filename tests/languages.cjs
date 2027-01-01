@@ -22,7 +22,7 @@ const visible=html=>html.replace(/^#.*$/gm,' ').replace(/<span class="(?:diff|so
 // 1. No English left on any screen or in any dialog. English-only words come from the source text itself.
 const base=boot({scripts,read});
 const spanish=new Set(base.run("[...verbs.map(v=>v.v),...P,...PL,...REGULAR_PEOPLE,...T.map(t=>t[2]),...REGULAR_EXTRA.map(t=>t[4]),...REFERENCE_DATA.flatMap(s=>s[3].flatMap(t=>t[2].map(e=>e[0]))),...Object.values(NOTES).map(n=>n[1]),...Object.values(USAGE_CLOZE).flatMap(v=>[v[1],v[2]])].join(' ')").toLowerCase().match(/\p{L}+/gu));
-const allowed=new Set(['conjulibre','english','deutsch','français','italiano','beta','han']); // product name, language name, a Spanish form read aloud
+const allowed=new Set(['conjulibre','english','deutsch','français','italiano','español','beta','han']); // product name, language name, a Spanish form read aloud
 for(let d=1;d<8;d++)for(const o of [{weekday:'long'},{month:'long'}])allowed.add(new Date(2026,11,d).toLocaleDateString('de-DE',o).toLowerCase());
 const found=new Map();
 for(const android of [false,true])for(const [label,html] of visit(()=>start('xx','yy',{android}),sets)){
@@ -117,10 +117,14 @@ for(const id of base.read('LANGUAGES').filter(id=>id!=='en')){
  const l=base.read('LOCALES.'+id),keepsName=/^theme\.[\w-]+$/;
  assert.deepEqual(Object.keys(messages).filter(k=>!(k in l.messages)&&!keepsName.test(k)),[],id+': missing messages');
  for(const [key,m] of Object.entries(l.messages)){assert(!/[<>]/.test(forms(m).join())&&forms(m).every(x=>x.trim()),id+': '+key);if(!/^(confirm|error)\./.test(key))assert(!forms(m).join().includes('"'),id+': quotes in '+key)}
+ same(l.vocabulary.names,base.read('VOCABULARY.map(d=>d.id)'),id+' vocabulary names');
+ same(l.tenses,original.T.map(t=>t[0]),id+' tenses');same(l.families,original.FAMILIES.map(f=>f.id),id+' families');same(l.groups,original.GRAMMAR_GROUPS.map(g=>g.id),id+' groups');same(l.sections,original.REFERENCE_DATA.map(s=>s[0]),id+' sections');assert.equal(l.tour.length,original.TOUR.length);
+ // Spanish is never a card language while Spanish is studied; its card content for Italian is checked in study-language.cjs.
+ if(id==='es')continue;
  same(l.glosses,base.read('WORDS'),id+' glosses');same(l.pronominal,base.read('Object.keys(PRON_FORMS)'),id+' pronominal');
  for(const g of [...Object.values(l.glosses),...Object.values(l.pronominal).flat()])assert(g.trim()===g&&g&&!/;\S|;$| \/ \S+;|\|/.test(g),id+': '+g);
- same(l.tenses,original.T.map(t=>t[0]),id+' tenses');same(l.notes,Object.keys(original.NOTES),id+' notes');same(l.regularRules,Object.keys(original.REGULAR_RULES),id+' rules');same(l.cloze,Object.keys(original.USAGE_CLOZE),id+' prompts');
- same(l.families,original.FAMILIES.map(f=>f.id),id+' families');same(l.familyNotes,original.FAMILIES.map(f=>f.id),id+' family notes');same(l.groups,original.GRAMMAR_GROUPS.map(g=>g.id),id+' groups');assert.equal(l.tour.length,original.TOUR.length);
+ same(l.notes,Object.keys(original.NOTES),id+' notes');same(l.regularRules,Object.keys(original.REGULAR_RULES),id+' rules');same(l.cloze,Object.keys(original.USAGE_CLOZE),id+' prompts');
+ same(l.familyNotes,original.FAMILIES.map(f=>f.id),id+' family notes');
  const topics=original.REFERENCE_DATA.filter(s=>s[0]!=='patterns').flatMap(s=>s[3].map(t=>[s[0]+':'+t[4],t]));
  same(l.topics,topics.map(t=>t[0]),id+' topics');
  for(const [key,t] of topics){assert.equal(l.topics[key][3].length,t[2].length,id+': examples in '+key);assert(l.topics[key][1]&&(!t[3]||l.topics[key][2]),id+': '+key)}
@@ -132,4 +136,8 @@ const native=boot({scripts,read,languages:['de-AT'],android:true});
 assert.deepEqual(langs(native),['de','de']);assert.equal(native.run("verbMeaning('ser')"),'sein (Wesen/Identität)');assert.equal(JSON.parse(native.run("window.sent")).copied,'CSV kopiert');
 const french=boot({scripts,read,languages:['fr-CA']});assert.deepEqual(langs(french),['fr','fr']);assert.equal(french.run("verbMeaning('tener')"),'avoir\u00a0; posséder');assert(french.run("byVerb.tener.search.includes('; posséder')"));
 const italian=boot({scripts,read,languages:['it-CH']});assert.deepEqual(langs(italian),['it','it']);assert.equal(italian.run("verbMeaning('salir')"),'uscire; partire');assert(italian.read('REFERENCE_DATA.find(s=>s[0]==="patterns")[3].map(t=>t[4])').every(x=>x.startsWith('it-')));
+// Studying Spanish with the app in Spanish: meanings stay in another language, English unless chosen.
+const spanishApp=boot({scripts,read,languages:['es-ES']});assert.deepEqual(langs(spanishApp),['es','en']);assert.equal(spanishApp.run("verbMeaning('ser')"),base.run("verbMeaning('ser')"));
+assert.deepEqual(langs(boot({scripts,read,languages:['es-MX'],saved:{...profile(ids),settings:{...profile(ids).settings,appLanguage:'es',cardLanguage:'fr'}}})),['es','fr']);
+spanishApp.run("finishTour();page='settings';render()");assert(!/<select id="cardLanguage"[\s\S]*?<option value="es"/.test(spanishApp.node('main').innerHTML));
 console.log('PASS: no untranslated text on any screen, independent app/card languages, device defaults, tour language note, progress kept across switches, English fallback, accent-insensitive search and complete message catalogue.');
