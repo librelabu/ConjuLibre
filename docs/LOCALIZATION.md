@@ -14,7 +14,7 @@ ConjuLibre ships in English, German (beta), French (beta) and Italian (beta). Th
 - `web/locales/en/messages.js`: interface text by key, plus `LOCALES`, the registry of languages. English is the fallback for anything missing.
 - `web/locales/en/verb-glosses.js` and `reference.js`: English card content.
 - `web/locales/<id>/examples.js` and `sentences.js`: translations of the example sentences on verb pages. `web/data/verb-examples.js` gives each verb a Spanish ending, `examples.js` translates the nouns and, where the verb's first meaning does not fit, the verb phrase, and `sentences.js` builds the sentence for each tense.
-- `web/locales/en/vocabulary.js`: the included vocabulary decks with English meanings. `web/locales/<id>/vocabulary.js` translates the deck names, meanings and notes, keyed by deck ID and card number. Anything missing stays in English.
+- `web/locales/en/vocabulary.js`: the included vocabulary decks with English meanings. `web/locales/<id>/vocabulary.js` translates the deck names, meanings and notes, keyed by deck ID and card number. Anything missing stays in English. `italian-vocabulary.js` in the same folders does this for the Italian decks.
 - `web/js/i18n.js`: language choice, `tr()` for plain text, `trh()` for escaped HTML, and the layering of translated content over English.
 
 New users follow the device language when it is available. Existing users keep English until they choose otherwise. Changes apply immediately.

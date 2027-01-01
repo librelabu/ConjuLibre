@@ -45,6 +45,7 @@ for(const lang of ['en','de','fr','it'])for(const android of [false,true]){
   assert.doesNotMatch(html,/Spanish|Spanisch|espagnol|spagnol|haber|undefined|lang="es"|grammar:/i,lang+' '+page);
  }
  app.run("openStudyView('hub')");assert(!app.node('main').innerHTML.includes("openStudyView('grammar')"));
+ app.run("openStudyView('vocabulary')");assert.doesNotMatch(app.node('main').innerHTML+app.node('vocabularyRows').innerHTML,/Spanish|Spanisch|espagnol|spagnol|undefined/i,lang);
  for(const v of ['essere','alzarsi','alzare','piovere']){app.run(`openVerb('${v}')`);assert.doesNotMatch(app.node('main').innerHTML,/Spanish|Spanisch|espagnol|spagnol|undefined|lang="es"/i)}
  app.run("openReference('regular',0)");assert.match(app.node('main').innerHTML,/finire/);assert.match(app.node('main').innerHTML,/Abito a Roma/);
 }
