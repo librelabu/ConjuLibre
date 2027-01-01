@@ -18,8 +18,8 @@ if(STUDY_LANG==='it'){
  swap(GLOSSES,en.glosses);swap(PRON_FORMS,{});
  swap(NOTES,Object.fromEntries(Object.entries(en.notes).map(([id,[use,meaning]])=>[id,[use,ITALIAN_DATA.examples[id],meaning]])));
  swap(REGULAR_RULES,en.regularRules);
- // There are no Italian grammar cards yet.
- for(const list of [REGULAR_EXTRA,REFERENCE_DATA,GRAMMAR_GROUPS])fill(list,[]);swap(USAGE_CLOZE,{});
+ // There are no Italian grammar cards or vocabulary decks yet.
+ for(const list of [REGULAR_EXTRA,REFERENCE_DATA,GRAMMAR_GROUPS,VOCABULARY])fill(list,[]);swap(USAGE_CLOZE,{});
  fill(FAMILIES,Object.entries(ITALIAN_DATA.families).map(([id,verbs])=>({id,title:en.families[id],note:en.familyNotes[id],verbs})));
  swap(familyById,Object.fromEntries(FAMILIES.map(f=>[f.id,f])));
  for(const locale of Object.values(LOCALES)){

@@ -10,7 +10,7 @@ const inject=`{
  const every=(o,f)=>typeof o==='string'?f(o):Array.isArray(o)?o.map(x=>every(x,f)):Object.fromEntries(Object.entries(o).map(([k,v])=>[k,every(v,f)]));
  const topics=f=>Object.fromEntries(REFERENCE_DATA.flatMap(([id,,,list])=>list.map(t=>[id+':'+t[4],[f(t[0]),f(t[1]),f(t[3]),t[2].map(e=>f(e[1]))]])));
  const make=c=>{const f=fake(c);return {name:f('Name'),tag:'de-DE',infinitive:'{meaning}',messages:{...every(LOCALES.en.messages,f),'language.xx':f('lang'),'language.yy':f('lang')},
-  tenses:Object.fromEntries(T.map(t=>[t[0],f(t[1])])),moods:Object.fromEntries(T.map(t=>[t[3],f(t[3])])),tour:TOUR.map(t=>[f(t[0]),f(t[1]),f('alt')]),groups:Object.fromEntries(GRAMMAR_GROUPS.map(g=>[g.id,f(g.name)])),families:Object.fromEntries(FAMILIES.map(x=>[x.id,f(x.title)])),familyNotes:Object.fromEntries(FAMILIES.map(x=>[x.id,f(x.note)])),
+  tenses:Object.fromEntries(T.map(t=>[t[0],f(t[1])])),moods:Object.fromEntries(T.map(t=>[t[3],f(t[3])])),tour:TOUR.map(t=>[f(t[0]),f(t[1]),f('alt')]),vocabulary:{names:Object.fromEntries(VOCABULARY.map(d=>[d.id,f(d.name)])),meanings:Object.fromEntries(VOCABULARY.map(d=>[d.id,Object.fromEntries(d.cards.map(c=>[c[0],f(c[2])]))])),notes:Object.fromEntries(VOCABULARY.map(d=>[d.id,Object.fromEntries(d.cards.filter(c=>c[3]).map(c=>[c[0],f(c[3])]))]))},groups:Object.fromEntries(GRAMMAR_GROUPS.map(g=>[g.id,f(g.name)])),families:Object.fromEntries(FAMILIES.map(x=>[x.id,f(x.title)])),familyNotes:Object.fromEntries(FAMILIES.map(x=>[x.id,f(x.note)])),
   sections:Object.fromEntries(REFERENCE_DATA.map(s=>[s[0],[f(s[1]),f(s[2])]])),topics:topics(f),notes:Object.fromEntries(Object.entries(NOTES).map(([k,n])=>[k,[f(n[0]),f(n[2])]])),regularRules:every(REGULAR_RULES,f),regularExtra:REGULAR_EXTRA.map(t=>[f(t[0]),f(t[1]),f(t[3]),t[2].map(e=>f(e[1]))]),cloze:Object.fromEntries(Object.entries(USAGE_CLOZE).map(([k,v])=>[k,f(v[0])])),
   examples:{nouns:{},phrases:{},sentence:()=>f('Example')},
   glosses:every(GLOSSES,f),pronominal:every(PRON_FORMS,f),patterns:[[f('Pattern'),f('Rule'),[['normalmente',f('normal'),c==='ж'?'xx-1':'yy-1']],'',c==='ж'?'xx-p':'yy-p']]}};
@@ -66,7 +66,7 @@ app=start('en','en');app.run("page='settings';render()");assert(app.node('main')
 
 // 5. Switching back and forth restores English exactly and never loses progress or the current card.
 const saved=profile(ids);saved.study.topics={'grammar:words':['patterns:j1e6h5','affixes:'+ids['grammar:words'].find(i=>i.startsWith('affixes:')).split(':')[1]]};
-const content="[T,TOUR,NOTES,REFERENCE_DATA,REGULAR_RULES,REGULAR_EXTRA,USAGE_CLOZE,GRAMMAR_GROUPS,FAMILIES,BUILTIN_CARDS,verbs]";
+const content="[T,TOUR,NOTES,REFERENCE_DATA,REGULAR_RULES,REGULAR_EXTRA,USAGE_CLOZE,GRAMMAR_GROUPS,FAMILIES,BUILTIN_CARDS,VOCAB_CARDS,verbs]";
 app=boot({scripts,read,inject,saved});
 const before=app.read(content),progress=app.read('state.study');
 app.run("chooseStudySet('grammar:connectors')");const cardId=app.run('genericCard.id');

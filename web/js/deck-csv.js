@@ -12,7 +12,7 @@ function checkedSeparator(s,name){
 function csvRows(text,field,rowSep){
  if(rowSep!==null&&(field.startsWith(rowSep)||rowSep.startsWith(field)))throw Error(tr('error.separatorOverlap'));
  let rows=[],row=[],cell='',quoted=false,closed=false;
- function pushCell(){if(row.length>=5)throw Error(tr('error.columns'));row.push(cell);cell='';closed=false}
+ function pushCell(){if(row.length>=6)throw Error(tr('error.columns'));row.push(cell);cell='';closed=false}
  function pushRow(){pushCell();if(row.some(v=>v.trim()))rows.push(row);row=[];const limit=hasDeckColumn(rows)?MAX_TOTAL_CARDS:MAX_DECK_CARDS;if(rows.length>limit+1)throw Error(tr('error.deckCards',{n:limit}))}
  for(let i=0;i<text.length;i++){
   const ch=text[i];
@@ -30,11 +30,13 @@ function csvRows(text,field,rowSep){
 }
 // An export of several decks has a header row with a deck column.
 function hasDeckColumn(rows){const first=(rows[0]||[]).map(x=>x.trim().toLowerCase());return ['deck','front','back'].every(x=>first.includes(x))}
+function hasLevelColumn(rows){const first=(rows[0]||[]).map(x=>x.trim().toLowerCase());return ['level','front','back'].every(x=>first.includes(x))}
 function csvCards(rows,headerMode,field){
  if(!rows.length)throw Error(tr('error.noCards'));
  const allowed=['front','back','hint','note'],first=rows[0].map(x=>x.trim().toLowerCase());
  const decks=headerMode!=='no'&&hasDeckColumn(rows);if(decks)allowed.push('deck');
- if(!decks&&rows.some(r=>r.length>4))throw Error(tr('error.columns'));
+ const level=headerMode!=='no'&&hasLevelColumn(rows);if(level)allowed.push('level');
+ if(rows.some(r=>r.length>4+decks+level))throw Error(tr('error.columns'));
  let headers,hasHeader=headerMode==='yes'||headerMode==='auto'&&(first.includes('front')&&first.includes('back')||first.length>=2&&first.every(x=>allowed.includes(x)));
  if(hasHeader){
   headers=first;
@@ -46,17 +48,19 @@ function csvCards(rows,headerMode,field){
  }
  if(!rows.length)throw Error(tr('error.headerOnly'));
  if(!decks&&rows.length>MAX_DECK_CARDS)throw Error(tr('error.deckCards',{n:MAX_DECK_CARDS}));
- let cards=[],seen=new Set(),duplicates=0;
+ let cards=[],seen=new Set(),duplicates=0;const levels=new Map();
  for(const [i,r] of rows.entries()){
   const line=i+(hasHeader?2:1);
   if(r.length!==headers.length)throw Error(tr('error.rowFields',{row:line,fields:r.length,expected:headers.length}));
   const value=k=>(r[headers.indexOf(k)]||'').trim();
   const front=value('front'),back=value('back'),hint=value('hint'),note=value('note');
   if(!front||!back||[front,back,hint,note].some(s=>s.length>500))throw Error(tr('error.rowCell',{row:line}));
-  const deck=decks?value('deck').slice(0,100).trim():'',key=JSON.stringify([front,back,hint,note,deck]);if(seen.has(key)){duplicates++;continue}seen.add(key);
+  const deck=decks?value('deck').slice(0,100).trim():'',cardLevel=level?value('level').toUpperCase():'';
+  if(DECK_LEVELS.includes(cardLevel)&&!levels.has(deck))levels.set(deck,cardLevel);
+  const key=JSON.stringify([front,back,hint,note,deck]);if(seen.has(key)){duplicates++;continue}seen.add(key);
   cards.push({id:'c-'+(cards.length+1),front,back,hint,note,...(decks?{deck}:{})});
  }
- return {cards,duplicates,field,hasHeader,...(decks?{decks:true}:{})};
+ return {cards,duplicates,field,hasHeader,...(decks?{decks:true}:{}),...(levels.size?{levels}:{})};
 }
 function parseCsv(text,options={}){
  if(typeof text!=='string'||text.length>MAX_CSV_BYTES||new Blob([text]).size>MAX_CSV_BYTES)throw Error(tr('error.size'));
@@ -133,8 +137,10 @@ function deckGroups(draft){
  const groups=new Map();for(const {deck,...c} of draft.cards){const name=deck||draft.name||tr('deck.untitled');groups.set(name,[...(groups.get(name)||[]),c])}
  return groups;
 }
+// The level of a deck being imported. Rows without a deck name belong to the draft's own name.
+function draftLevel(draft,name){return draft.levels?.get(name)||(name===(draft.name||tr('deck.untitled'))?draft.levels?.get('')||importLevel:'')}
 function commitDecks(draft){
- const decks=[...deckGroups(draft)].map(([name,cards],i)=>({id:newDeckId()+'-'+i,name,cards,archived:false,created:Date.now()-i}));
+ const decks=[...deckGroups(draft)].map(([name,cards],i)=>({id:newDeckId()+'-'+i,name,cards,archived:false,created:Date.now()-i,...levelField(draftLevel(draft,name))}));
  try{validateStudy({...state.study,decks:[...state.study.decks,...decks]})}catch(e){importError=e.message;renderCsvPreview(true);return}
  if(updateCustom(data=>{data.decks.push(...decks)})){importDraft=null;importError='';importedDeck='*';customQuery='';showArchived=false;if(!goBack())openStudyView('custom')}
 }
@@ -145,7 +151,7 @@ function commitCsv(){
  const target=getCustom(importTarget),id=target?.id||newDeckId();
  if(target&&target.cards.length+d.cards.length>MAX_DECK_CARDS){importError=tr('error.deckCards',{n:MAX_DECK_CARDS});renderCsvPreview(true);return}
  const make=cardIdMaker(new Set([...(target?.cards.map(c=>c.id)||[]),...Object.keys(track(id).cards)])),added=target?d.cards.map(c=>({...c,id:make()})):d.cards;
- const deck=target?{...target,cards:[...target.cards,...added]}:{id,name:d.name,cards:added,archived:false,created:Date.now()};
+ const deck=target?{...target,cards:[...target.cards,...added]}:{id,name:d.name,cards:added,archived:false,created:Date.now(),...levelField(draftLevel(d,d.name))};
  const decks=target?state.study.decks.map(x=>x.id===id?deck:x):[...state.study.decks,deck];
  try{validateStudy({...state.study,decks})}catch(e){importError=e.message;renderCsvPreview(true);return}
  if(updateCustom(data=>{data.decks=decks})){
@@ -165,16 +171,17 @@ function commitCsv(){
 function csvQuote(v){v=String(v??'');return /[,"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 // Several decks share one file. Importing it creates the decks again.
 function decksCsv(ids){
- const names=new Set(),rows=ids.map(id=>getCustom(id)).filter(Boolean).flatMap(d=>{
+ const names=new Set(),level=ids.some(id=>getCustom(id)?.level),rows=ids.map(id=>getCustom(id)).filter(Boolean).flatMap(d=>{
   let name=d.name,n=2;while(names.has(name))name=d.name.slice(0,94)+' ('+n+++')';names.add(name);
-  return d.cards.map(c=>[name,c.front,c.back,c.hint,c.note].map(csvQuote).join(','));
+  return d.cards.map(c=>[name,c.front,c.back,c.hint,c.note,...(level?[d.level]:[])].map(csvQuote).join(','));
  });
- return 'deck,front,back,hint,note\r\n'+rows.join('\r\n')+'\r\n';
+ return 'deck,front,back,hint,note'+(level?',level':'')+'\r\n'+rows.join('\r\n')+'\r\n';
 }
 function deckCsv(id){
  const d=getCustom(id);if(!d)throw Error('Deck not found.');
  const keys=d.cards.some(c=>c.hint||c.note)?['front','back','hint','note']:['front','back'];
- return keys.join(',')+'\r\n'+d.cards.map(c=>keys.map(k=>csvQuote(c[k])).join(',')).join('\r\n')+'\r\n';
+ if(d.level)keys.push('level');
+ return keys.join(',')+'\r\n'+d.cards.map(c=>keys.map(k=>csvQuote(k==='level'?d.level:c[k])).join(',')).join('\r\n')+'\r\n';
 }
 function deckCsvFilename(id){return (getCustom(id).name.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').trim().slice(0,80)||'flashcards')+'.csv'}
 function deckExportStatus(id,message){const el=document.getElementById('export-status-'+id);if(el)el.textContent=message}

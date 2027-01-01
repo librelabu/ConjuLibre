@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Grammar and custom-deck history.
 function historySelector(){
- return '<div class="optgrid study-history-tabs">'+[['verbs',tr('nav.verbs')],['grammar',tr('set.grammar')],['custom',tr('set.custom')]].filter(([id])=>id!=='grammar'||GRAMMAR_GROUPS.length).map(([id,label])=>'<button class="opt" aria-pressed="'+(historyScope===id)+'" onclick="setHistoryScope(\''+id+'\')">'+label+'</button>').join('')+'</div>';
+ const tabs=[['verbs',tr('nav.verbs')],['grammar',tr('set.grammar')],['vocabulary',tr('set.vocabulary')],['custom',tr('set.custom')]].filter(([id])=>id==='grammar'?GRAMMAR_GROUPS.length:id!=='vocabulary'||VOCABULARY.length);
+ return '<div class="optgrid study-history-tabs'+(tabs.length>3?' four':'')+'">'+tabs.map(([id,label])=>'<button class="opt" aria-pressed="'+(historyScope===id)+'" onclick="setHistoryScope(\''+id+'\')">'+label+'</button>').join('')+'</div>';
 }
 function setHistoryScope(scope){
- if(!['verbs','grammar','custom'].includes(scope))return;
+ if(!['verbs','grammar','vocabulary','custom'].includes(scope))return;
  historyScope=scope;historyDeck='';historyDeckQuery='';historyCardQuery='';historyCardVisible=50;renderHistory();
 }
 function historyDeckChoices(){
+ if(historyScope==='vocabulary')return vocabIds().sort((a,b)=>track(b).last-track(a).last);
  return historyScope==='grammar'?Object.keys(GRAMMAR_BY_ID):state.study.decks.filter(d=>historyIncludeArchived||!d.archived).slice().sort((a,b)=>a.name.localeCompare(b.name)).map(d=>d.id);
 }
 function setHistoryArchived(on){historyIncludeArchived=!!on;historyDeck='';renderHistory()}
@@ -44,7 +46,7 @@ function filterHistoryDecks(q){historyDeckQuery=q;const el=document.getElementBy
 function renderGenericOverview(choices){
  const grammar=historyScope==='grammar',stats=choices.map(genericDeckStats),weak=weakestGenericSets(stats);
  main.innerHTML='<h1>'+trh('nav.history')+'</h1>'+historySelector()+
- (grammar?'':`<button type="button" class="history-archive history-archive-toggle" role="switch" aria-checked="${historyIncludeArchived}" onclick="setHistoryArchived(!historyIncludeArchived)"><span>${trh('deckHistory.archived')}</span><span class="archive-switch-track" aria-hidden="true"></span></button>`)+
+ (historyScope!=='custom'?'':`<button type="button" class="history-archive history-archive-toggle" role="switch" aria-checked="${historyIncludeArchived}" onclick="setHistoryArchived(!historyIncludeArchived)"><span>${trh('deckHistory.archived')}</span><span class="archive-switch-track" aria-hidden="true"></span></button>`)+
  genericActivityHTML(stats)+'<section class="panel"><h2>'+trh(grammar?'deckHistory.weakestSets':'deckHistory.weakestDecks')+'</h2><p class="muted history-subtitle">'+trh('weak.periodSet')+'</p>'+(weak.length?'<div class="weak-tense-list">'+weak.map(d=>genericBreakdownRow(d,true)).join('')+'</div>':'<p class="muted history-note">'+(stats.some(d=>d.recent>=10)?tr('weak.noneSet'):tr('weak.needSet'))+'</p>')+'</section>'+
  '<details class="panel history-coverage" open><summary>'+(grammar?tr('deckHistory.grammar'):tr('deckHistory.decks'))+'</summary><p class="muted history-note">'+trh('deckHistory.hint')+'</p>'+
  (grammar?'':'<input class="search" type="search" placeholder="'+trh('deckHistory.find')+'" aria-label="'+trh('deckHistory.findLabel')+'" value="'+H(historyDeckQuery)+'" oninput="filterHistoryDecks(this.value)">')+

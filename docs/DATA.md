@@ -48,6 +48,10 @@ To repeat it, unpack that npm package and run:
 node tools/compare-italian.cjs /path/to/package/dist/verbs.json
 ```
 
+## Included vocabulary decks
+
+`web/locales/en/vocabulary.js` holds 74 Spanish vocabulary decks with English meanings and a CEFR level for each deck, written with the help of AI (ChatGPT) for this project. Corrections are welcome. The levels are a guide, not an official classification. `web/locales/<id>/vocabulary.js` translates the deck names, meanings and notes into German, French and Italian. These translations were also written with AI and are beta until a fluent speaker has reviewed them. Deck IDs and card numbers are permanent because saved progress refers to them; `tests/vocabulary.cjs` checks them.
+
 ## Typography and visual themes
 
 Nunito: copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito), SIL Open Font License 1.1. The HTML embeds Regular and Bold as WOFF for offline use. The glyphs are unchanged; the font format was converted for web embedding. Full OFL is included in `LICENSES/OFL-1.1-Nunito.txt` and in the standalone HTML.

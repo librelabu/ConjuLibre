@@ -15,12 +15,25 @@ function grammarCards(group){
  }));
 }
 const BUILTIN_CARDS=Object.fromEntries(Object.entries(GRAMMAR_BY_ID).map(([id,g])=>[id,grammarCards(g)]));
+// Included vocabulary decks. They are not stored with the learner's own decks; only their progress is.
+const VOCAB_BY_ID=Object.fromEntries(VOCABULARY.map(d=>['vocab:'+d.id,d]));
+// Meanings and notes follow the card language. A card that is not translated stays in English.
+function vocabularyCards(deck){
+ const own=LOCALES[cardLang].vocabulary,meanings=own?.meanings?.[deck.id],notes=own?.notes?.[deck.id];
+ return deck.cards.map(([n,front,back,note=''])=>({id:'v-'+n,front,back:meanings?.[n]||back,hint:'',note:notes?.[n]||note,lang:meanings?.[n]?cardLang:'en'}));
+}
+const VOCAB_CARDS=Object.fromEntries(Object.entries(VOCAB_BY_ID).map(([id,d])=>[id,vocabularyCards(d)]));
+const isVocab=id=>Object.hasOwn(VOCAB_BY_ID,id),vocabIds=()=>Object.keys(VOCAB_BY_ID);
 const MAX_CSV_BYTES=4*1024*1024,MAX_DECKS=200,MAX_DECK_CARDS=2000,MAX_TOTAL_CARDS=5000,MAX_TEXT_CHARS=1000000;
+const DECK_LEVELS=['A1','A2','B1','B2','C1','C2'];
+// Only a known level is stored, so decks without one stay as they were.
+const levelField=x=>DECK_LEVELS.includes(x)?{level:x}:{};
+const levelTag=d=>d.level?`<span class="tag">${H(d.level)}</span>`:'';
 const blankStudy=seen=>({primary:'verbs',tourSeen:!!seen,decks:[],progress:{},topics:{},directions:{}});
 function getCustom(id,data=state.study){return data.decks.find(d=>d.id===id)}
-function setExists(id,data=state.study,allowArchived=false){return id==='verbs'||Object.hasOwn(GRAMMAR_BY_ID,id)||!!getCustom(id,data)&& (allowArchived||!getCustom(id,data).archived)}
-function setName(id){return id==='verbs'?tr('set.verbs'):GRAMMAR_BY_ID[id]?.name||getCustom(id)?.name||tr('set.custom')}
-function allSetCards(id,data=state.study){return BUILTIN_CARDS[id]||getCustom(id,data)?.cards||[]}
+function setExists(id,data=state.study,allowArchived=false){return id==='verbs'||Object.hasOwn(GRAMMAR_BY_ID,id)||isVocab(id)||!!getCustom(id,data)&& (allowArchived||!getCustom(id,data).archived)}
+function setName(id){return id==='verbs'?tr('set.verbs'):GRAMMAR_BY_ID[id]?.name||VOCAB_BY_ID[id]?.name||getCustom(id)?.name||tr('set.custom')}
+function allSetCards(id,data=state.study){return BUILTIN_CARDS[id]||VOCAB_CARDS[id]||getCustom(id,data)?.cards||[]}
 // A saved choice may predate this card language's own word patterns. Include them if patterns are in use at all.
 function chosenTopics(id,cards){
  const chosen=state.study.topics[id],pattern=t=>t.startsWith('patterns:');
@@ -45,16 +58,16 @@ function validateStudy(input,seen=true){
    if(!c||typeof c.id!=='string'||!/^c-[0-9]{1,6}$/.test(c.id)||cardIds.has(c.id))throw Error(tr('error.cardId'));
    cardIds.add(c.id);let front=textField(c.front,500,true),back=textField(c.back,500,true),hint=textField(c.hint??'',500),note=textField(c.note??'',500);chars+=front.length+back.length+hint.length+note.length;total++;return {id:c.id,front,back,hint,note};
   });
-  result.decks.push({id:d.id,name,archived:!!d.archived,cards,created:Number.isFinite(d.created)&&d.created>=0?d.created:0});
+  result.decks.push({id:d.id,name,archived:!!d.archived,cards,created:Number.isFinite(d.created)&&d.created>=0?d.created:0,...levelField(d.level)});
  }
  if(total>MAX_TOTAL_CARDS||chars>MAX_TEXT_CHARS)throw Error(tr('error.deckLimits'));
  for(const id of Object.keys(GRAMMAR_BY_ID)){
   let a=input.topics?.[id];if(Array.isArray(a)){result.topics[id]=[...new Set(a.filter(t=>builtInId(id,t,2)))].slice(0,MAX_DECK_CARDS)}
  }
- for(const id of [...Object.keys(GRAMMAR_BY_ID),...ids]){
+ for(const id of [...Object.keys(GRAMMAR_BY_ID),...vocabIds(),...ids]){
   let x=input.progress?.[id];if(!x||typeof x!=='object')continue;
   // Word patterns differ by card language, so keep built-in IDs that are not currently displayed.
-  const valid=Object.hasOwn(GRAMMAR_BY_ID,id)?Object.keys(x.cards||{}).filter(k=>builtInId(id,k,3)).slice(0,MAX_DECK_CARDS):allSetCards(id,result).map(c=>c.id),cards={},days={};
+  const valid=Object.hasOwn(GRAMMAR_BY_ID,id)?Object.keys(x.cards||{}).filter(k=>builtInId(id,k,3)).slice(0,MAX_DECK_CARDS):isVocab(id)?Object.keys(x.cards||{}).filter(k=>/^v-[0-9]{1,4}$/.test(k)):allSetCards(id,result).map(c=>c.id),cards={},days={};
   for(const key of valid){
    let h=x.cards?.[key];if(!h||!validCount(h.known)||!validCount(h.missed)||!Number.isFinite(h.priority)||h.priority<.15||h.priority>12)continue;
    cards[key]=normalizeReview({known:h.known,missed:h.missed,priority:h.priority,last:Number.isFinite(h.last)&&h.last>=0?h.last:0,streak:h.streak,dueAt:h.dueAt,intervalDays:h.intervalDays});
@@ -62,7 +75,7 @@ function validateStudy(input,seen=true){
   for(const [date,p] of Object.entries(x.days||{}))if(validDay(date)&&date>=dayOffset(-29)&&date<=localDay()&&Array.isArray(p)&&p.length===2&&p.every(validCount))days[date]=[...p];
   result.progress[id]={cards,days,last:Number.isFinite(x.last)&&x.last>=0?x.last:0};
  }
- for(const id of [...Object.keys(GRAMMAR_BY_ID).filter(id=>GRAMMAR_BY_ID[id].sections.every(x=>['connectors','patterns','affixes'].includes(x))),...ids]){
+ for(const id of [...Object.keys(GRAMMAR_BY_ID).filter(id=>GRAMMAR_BY_ID[id].sections.every(x=>['connectors','patterns','affixes'].includes(x))),...vocabIds(),...ids]){
   if(input.directions?.[id]===true)result.directions[id]=true;
  }
  result.primary=setExists(input.primary,result)?input.primary:'verbs';
@@ -72,7 +85,7 @@ function validateStudy(input,seen=true){
 try{state.study=validateStudy(state.study,hadSavedState)}catch(e){state.study=blankStudy(true);storageOK=false}
 save();
 let activeSet=state.study.primary,studyView='card',genericCard=null,genericRevealed=false,genericRecent=[],genericSet=null,historyScope='verbs',historyDeck='';
-let historyDeckQuery='',historyIncludeArchived=false,historyCardQuery='',historyCardSort='weak',historyCardVisible=50,customQuery='',customSort='recent',showArchived=false,customVisible=30,importDraft=null,importError='',importOptions=defaultCsvOptions(),grammarConfig='grammar:connectors';
+let historyDeckQuery='',historyIncludeArchived=false,historyCardQuery='',historyCardSort='weak',historyCardVisible=50,customQuery='',customSort='recent',showArchived=false,customVisible=30,vocabQuery='',vocabLevel='',importDraft=null,importError='',importOptions=defaultCsvOptions(),grammarConfig='grammar:connectors';
 function track(id,create=false){return state.study.progress[id]||(create?(state.study.progress[id]={cards:{},days:{},last:0}):{cards:{},days:{},last:0})}
 function genericWeight(c,id=activeSet){let h=track(id).cards[c.id]||{priority:1};let strength=state.settings.strength;return Math.pow(h.priority,strength/3)*(strength&&Number.isFinite(h.dueAt)?h.dueAt<=Date.now()?1+strength*.22:Math.pow(.25,strength/3):1)}
 function nextGeneric(){
@@ -99,7 +112,7 @@ function studySetLabel(id=activeSet){
   const mode=state.settings.deckMode;
   return mode==='normal'?tr('set.verbs'):tr('set.verbsMode',{mode:mode==='tenses'?tr('set.modeWeakest'):mode==='weak'?tr('set.modeWeak'):mode==='saved'?tr('set.modeSaved'):activeDeckName()});
  }
- return tr(Object.hasOwn(GRAMMAR_BY_ID,id)?'set.grammarName':'set.customName',{name:setName(id)});
+ return tr(Object.hasOwn(GRAMMAR_BY_ID,id)?'set.grammarName':isVocab(id)?'set.vocabularyName':'set.customName',{name:setName(id)});
 }
 function studySelectorHTML(){
  const label=studySetLabel();
@@ -107,7 +120,7 @@ function studySelectorHTML(){
 }
 function openStudyView(view,deck=''){
  clearUndo();stopPronunciation();
- if(view==='import'){importDraft=null;importError='';importOptions=defaultCsvOptions()}
+ if(view==='import'){importDraft=null;importError='';importOptions=defaultCsvOptions();importLevel=''}
  navigateTo({page:'study',verb:null,studyView:view,grammarConfig:view==='topics'?grammarConfig:null,deck:view==='import'?deck:'',scroll:0});
 }
 function studyBack(label=tr('set.title')){return '<button class="back" onclick="if(!goBack())chooseStudySet(activeSet)">‹ '+H(label)+'</button>'}
@@ -150,6 +163,16 @@ function grammarQuickOptions(){
  const enough=Object.keys(GRAMMAR_BY_ID).some(id=>setCards(id).length&&genericDeckStats(id).recent>=10);
  return `<div class="practice-shortcuts">${quickButton('practiceLastStudiedGrammar','quick.lastSet',lastStudiedGrammar(),'quick.noSets')}${quickButton('practiceWeakestGrammar','quick.weakestSet',weakestGrammarSet(),enough?'quick.noWeakSets':'quick.needReviews')}</div>`;
 }
+function lastStudiedVocabulary(){return lastStudied(vocabIds())}
+function practiceLastStudiedVocabulary(){const id=lastStudiedVocabulary();if(id)chooseStudySet(id)}
+function weakestVocabulary(){return weakestGenericSets(vocabIds().filter(id=>track(id).last>0).map(genericDeckStats))[0]?.id||''}
+function practiceWeakestVocabulary(){const id=weakestVocabulary();if(id)chooseStudySet(id)}
+// The shortcuts appear once a vocabulary deck has been studied.
+function vocabularyQuickOptions(){
+ const last=lastStudiedVocabulary();if(!last)return '';
+ const enough=vocabIds().some(id=>track(id).last>0&&genericDeckStats(id).recent>=10);
+ return `<div class="practice-shortcuts">${quickButton('practiceLastStudiedVocabulary','quick.lastDeck',last,'quick.noDecks')}${quickButton('practiceWeakestVocabulary','quick.weakestDeck',weakestVocabulary(),enough?'quick.noWeakDecks':'quick.needReviews')}</div>`;
+}
 function weakestDeck(){
  return weakestGenericSets(state.study.decks.filter(d=>!d.archived).map(d=>genericDeckStats(d.id)))[0]?.id||'';
 }
@@ -172,7 +195,9 @@ function renderStudyDirectory(){
    (['saved','family'].includes(state.settings.deckMode)?studyRow(studySetLabel('verbs'),tr('set.continue'),"chooseStudySet('verbs')"):'')+
    verbQuickOptions())+(GRAMMAR_GROUPS.length?studyGroup(
    studyRow(tr('set.grammar'),tr('set.grammarHint'),"openStudyView('grammar')")+
-   grammarQuickOptions()):'')+studyGroup(
+   grammarQuickOptions()):'')+(VOCABULARY.length?studyGroup(
+   studyRow(tr('set.vocabulary'),tr('set.vocabularyHint',{n:VOCABULARY.length}),"openStudyView('vocabulary')")+
+   vocabularyQuickOptions()):'')+studyGroup(
    studyRow(tr('set.custom'),activeDecks?tr('set.decks',{n:activeDecks}):state.study.decks.length?tr('set.noActive'):tr('set.firstDeck'),"openStudyView('custom')")+
    customQuickOptions())+'<section class="panel">'+launchSelect()+'</section>';
  }else if(studyView==='grammar'){
@@ -181,10 +206,22 @@ function renderStudyDirectory(){
    return '<div class="grammar-set-row">'+studyRow(g.name,tr('grammar.selected',{n:cards.length}),"chooseStudySet('"+id+"')")+'<button class="small grammar-config" aria-label="'+trh('grammar.topicsFor',{name:g.name})+'" onclick="openGrammarConfig(\''+id+'\')">'+trh('grammar.topics')+'</button></div>';
   }).join('')+'</div>';
  }else if(studyView==='topics')renderGrammarTopics();
+ else if(studyView==='vocabulary')renderVocabulary();
  else if(studyView==='custom')renderCustomDirectory();
  else if(studyView==='select')renderDeckSelection();
  else if(studyView==='edit')renderDeckEditor();
  else if(studyView==='import')renderCsvImport();
+}
+function studiedCards(id){return Object.values(track(id).cards).filter(h=>h.known+h.missed>0).length}
+function renderVocabulary(){
+ const levels=DECK_LEVELS.filter(l=>VOCABULARY.some(d=>d.level===l));
+ main.innerHTML=studyBack()+`<h1>${trh('set.vocabulary')}</h1><input class="search" type="search" placeholder="${trh('deck.searchHint')}" aria-label="${trh('deck.search')}" value="${H(vocabQuery)}" oninput="vocabQuery=this.value;vocabularyRows()"><div class="level-filter" role="group" aria-label="${trh('deck.level')}">${['',...levels].map(l=>`<button class="opt" id="vocab-level-${l}" aria-pressed="${vocabLevel===l}" onclick="setVocabLevel('${l}')">${l||trh('common.all')}</button>`).join('')}</div><div class="list ref-list" id="vocabularyRows"></div>`;
+ vocabularyRows();
+}
+function setVocabLevel(level){vocabLevel=level;renderVocabulary();document.getElementById('vocab-level-'+level)?.focus({preventScroll:true})}
+function vocabularyRows(){
+ const q=searchNorm(vocabQuery),ids=vocabIds().filter(id=>(!vocabLevel||VOCAB_BY_ID[id].level===vocabLevel)&&searchNorm(setName(id)+' '+VOCAB_BY_ID[id].level).includes(q));
+ document.getElementById('vocabularyRows').innerHTML=ids.map(id=>`<button class="ref-row" onclick="chooseStudySet('${id}')"><span class="ref-row-label"><strong>${H(setName(id))}</strong><small>${trh('deck.summary',{n:VOCAB_CARDS[id].length,studied:studiedCards(id)})}</small></span>${levelTag(VOCAB_BY_ID[id])}<span class="ref-chevron" aria-hidden="true">›</span></button>`).join('')||`<p class="muted list-empty">${trh('deck.noMatch')}</p>`;
 }
 function openGrammarConfig(id){if(!Object.hasOwn(GRAMMAR_BY_ID,id))return;grammarConfig=id;openStudyView('topics')}
 function grammarTopics(id){let seen=new Set();return allSetCards(id).filter(c=>!seen.has(c.topicId)&&seen.add(c.topicId))}
@@ -204,7 +241,7 @@ function genericGoalHTML(){
  let today=track(activeSet).days[localDay()]||[0,0],n=today[0]+today[1],goal=state.settings.goal,done=n>=goal;
  return '<section class="goalpanel '+(done?'complete':'')+'" aria-label="'+trh('goal.label')+'">'+goalBarHTML(n,goal,tr('goal.reviewedSet'))+'<div class="row"><b>'+trh('goal.thisSet')+'</b><span class="goalcount">'+n+' <span>/ '+goal+'</span></span></div>'+studySelectorHTML()+'</section>';
 }
-function reversibleSet(id){return !!getCustom(id)||!!GRAMMAR_BY_ID[id]&&GRAMMAR_BY_ID[id].sections.every(x=>['connectors','patterns','affixes'].includes(x))}
+function reversibleSet(id){return !!getCustom(id)||isVocab(id)||!!GRAMMAR_BY_ID[id]&&GRAMMAR_BY_ID[id].sections.every(x=>['connectors','patterns','affixes'].includes(x))}
 function reversedSet(id){return reversibleSet(id)&&state.study.directions[id]===true}
 function genericSides(c,id=activeSet){
  if(!reversedSet(id))return {front:c.front,back:c.back,hint:c.hint,note:c.note};
@@ -219,16 +256,17 @@ function switchDirection(){
 }
 function directionHTML(){
  if(!reversibleSet(activeSet))return '';
- const rev=reversedSet(activeSet),builtIn=!!GRAMMAR_BY_ID[activeSet],label=builtIn?(rev?'ES → '+cardLang.toUpperCase():cardLang.toUpperCase()+' → ES'):(rev?tr('direction.backFront'):tr('direction.frontBack'));
+ const rev=reversedSet(activeSet),vocab=isVocab(activeSet),builtIn=!!GRAMMAR_BY_ID[activeSet],label=vocab||builtIn?(rev===vocab?cardLang.toUpperCase()+' → ES':'ES → '+cardLang.toUpperCase()):(rev?tr('direction.backFront'):tr('direction.frontBack'));
  return '<button class="focus-direction" onclick="switchDirection()" aria-label="'+trh('direction.current',{order:label})+'" title="'+trh('direction.switch')+'"><span aria-hidden="true">⇄</span> '+H(label)+'</button>';
 }
 function renderGenericStudy(){
  if(genericSet!==activeSet||!genericCard||!setCards(activeSet).some(c=>c.id===genericCard.id))nextGeneric();
  main.dataset.hasCard=String(!!genericCard);let c=genericCard;
  if(!c){main.innerHTML=genericGoalHTML()+'<section class="panel"><h2>'+trh('empty.cards')+'</h2><p class="muted">'+trh('empty.cardsHint')+'</p><button class="small" onclick="openStudyView(\'hub\')">'+trh('empty.choose')+'</button></section>';return}
- const sides=genericSides(c),reversed=reversedSet(activeSet),builtIn=!!c.section,spanishFront=builtIn&&reversed;
+ const sides=genericSides(c),reversed=reversedSet(activeSet),builtIn=!!c.section,vocab=isVocab(activeSet),spanishFront=vocab?!reversed:builtIn&&reversed;
+ const meaningLang=vocab?c.lang:cardLang;
  const gap=builtIn&&c.hint.includes('___');
- const frontLang=builtIn?` lang="${spanishFront?'es':cardLang}"`:'',backLang=builtIn?` lang="${spanishFront?cardLang:'es'}"`:'';
+ const frontLang=builtIn||vocab?` lang="${spanishFront?'es':meaningLang}"`:'',backLang=builtIn||vocab?` lang="${spanishFront?meaningLang:'es'}"`:'';
  const ref=builtIn?`<button class="focus-reference" aria-label="${trh('card.openGrammar')}" title="${trh('card.openGrammar')}" onclick="openReference('${c.section}',${c.topicIndex})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg></button>`:'';
  const answer=genericRevealed
   ?`<span class="solution-word ${textSize(sides.back)}"${backLang}>${gap?filledGapHTML(c.hint,sides.back):H(sides.back)}</span>${sides.note?`<span class="generic-note">${sides.note.split('\n').map(line=>`<span>${H(line).replace(/(^|[\s(])-(?=\p{L})/gu,'$1-\u2060')}</span>`).join('')}</span>`:''}`
@@ -264,7 +302,7 @@ function renderCustomDirectory(){
  customRows();
 }
 function deckList(){
- const decks=state.study.decks.filter(d=>showArchived?d.archived:!d.archived).filter(d=>searchNorm(d.name).includes(searchNorm(customQuery)));
+ const decks=state.study.decks.filter(d=>showArchived?d.archived:!d.archived).filter(d=>searchNorm(d.name+' '+(d.level||'')).includes(searchNorm(customQuery)));
  decks.sort((a,b)=>customSort==='alpha'?a.name.localeCompare(b.name):track(b.id).last-track(a.id).last||b.created-a.created);
  return decks;
 }
