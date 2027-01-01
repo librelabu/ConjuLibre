@@ -134,6 +134,8 @@ const testScript=`(async function(){
   const primaryStyle=getComputedStyle(document.querySelector('.study-directory-row strong')),quickStyle=getComputedStyle(document.querySelector('.study-quick')),settingsStyle=getComputedStyle(document.querySelector('.practice-settings-link'));
   if(parseFloat(primaryStyle.fontSize)-parseFloat(quickStyle.fontSize)<3||parseFloat(primaryStyle.fontSize)-parseFloat(settingsStyle.fontSize)<3)throw Error('Directory category headings lack visual hierarchy');
   if(main.textContent.includes('Import CSV')||main.textContent.includes('Last studied deck'))throw Error('Empty deck directory has unnecessary shortcuts');
+  openStudyView('vocabulary');
+  if(document.querySelectorAll('#vocabularyRows .ref-row').length!==VOCABULARY.length||main.scrollWidth>main.clientWidth+1)throw Error('Vocabulary list missing or overflowing');
   openStudyView('custom');openStudyView('import');
   document.getElementById('csvName').value='Health';
   document.getElementById('csvField').value='tab';csvOptionsChanged();
@@ -152,8 +154,12 @@ const testScript=`(async function(){
   if(edit.getBoundingClientRect().left<row.getBoundingClientRect().right-1)throw Error('Deck actions visible before swiping');
   row.scrollLeft=row.scrollWidth;
   if(Math.abs(row.querySelector('.swipe-delete').getBoundingClientRect().right-row.getBoundingClientRect().right)>2)throw Error('Swipe does not reveal the deck actions');
+  row.scrollLeft=0;
+  const openBox=row.querySelector('.deck-open').getBoundingClientRect(),moreBox=row.querySelector('.deck-more').getBoundingClientRect();
+  if(openBox.left>row.getBoundingClientRect().left+2||openBox.right<moreBox.left-2||openBox.height<44)throw Error('The whole deck entry is not tappable');
   edit.click();
   if(studyView!=='edit'||document.querySelectorAll('.editor-card').length!==2)throw Error('Deck editor did not open');
+  setDeckLevel('B1');if(document.getElementById('level-B1').getAttribute('aria-pressed')!=='true'||Math.min(...[...document.querySelectorAll('#editorLevel .opt')].map(b=>b.getBoundingClientRect().height))<44)throw Error('Deck level buttons missing or too small');
   addEditorCard();if(document.activeElement!==document.querySelector('.editor-card:last-of-type textarea'))throw Error('New card is not focused');
   if(main.scrollWidth>main.clientWidth+1)throw Error('Deck editor overflows');
   document.querySelector('#editorOptions details').open=true;openDeckExport(deck.id);

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Add, edit and remove the cards of a custom deck, and undo deck changes.
-let editor=null,editorTimer=null,editorKey=0,importTarget='',importedDeck='',deckUndo=null;
+let editor=null,editorTimer=null,editorKey=0,importTarget='',importedDeck='',importLevel='',deckUndo=null;
 const DECK_UNDO_MS=10000,EDITOR_PAGE=50;
 
 // --- Undo -------------------------------------------------------------------
@@ -118,7 +118,7 @@ function toggleDeckSelection(id){
 function selectAllDecks(){const ids=deckList().map(d=>d.id);deckSelection=[...deckSelection,...ids.filter(id=>!deckSelection.includes(id))];renderDeckSelection()}
 function renderDeckSelection(){
  const decks=deckList(),n=deckSelection.length,button=(label,call,off,kind='')=>`<button class="${kind}" onclick="${call}" ${off?'disabled':''}>${trh(label)}</button>`;
- main.innerHTML=`<div class="row select-head"><h1 role="status">${trh('select.count',{n})}</h1><span><button class="linkbutton" onclick="selectAllDecks()" ${n===decks.length?'disabled':''}>${trh('common.all')}</button><button class="linkbutton" onclick="endDeckSelection()">${trh('select.cancel')}</button></span></div><div id="selectRows">${decks.map(d=>{const on=deckSelection.includes(d.id);return `<button class="select-deck" id="select-${d.id}" role="checkbox" aria-checked="${on}" onclick="toggleDeckSelection('${d.id}')"><span class="select-mark" aria-hidden="true">${on?'✓':''}</span><span class="deck-text"><strong>${H(d.name)}</strong><small>${trh('count.cards',{n:d.cards.length})}</small></span></button>`}).join('')}</div><div class="select-bar">${exportChoice?`<div class="export-choice">${[['zip','select.zip'],['csv','select.csv']].map(([f,k])=>`<button onclick="exportSelectedDecks('${f}')"><strong>${trh(k)}</strong><small>${trh(k+'Hint')}</small></button>`).join('')}</div>`:''}${button('select.export','exportSelectedDecks()')}${button('select.merge',"finishSelection(mergeDecks)",n<2)}${showArchived?button('deck.restore',"finishSelection(ids=>archiveDecks(ids,false))"):button('deck.archive',"finishSelection(ids=>archiveDecks(ids,true))")}${button('deck.delete',"finishSelection(deleteDecks)",false,'danger')}</div>`;
+ main.innerHTML=`<div class="row select-head"><h1 role="status">${trh('select.count',{n})}</h1><span><button class="linkbutton" onclick="selectAllDecks()" ${n===decks.length?'disabled':''}>${trh('common.all')}</button><button class="linkbutton" onclick="endDeckSelection()">${trh('select.cancel')}</button></span></div><div id="selectRows">${decks.map(d=>{const on=deckSelection.includes(d.id);return `<button class="select-deck" id="select-${d.id}" role="checkbox" aria-checked="${on}" onclick="toggleDeckSelection('${d.id}')"><span class="select-mark" aria-hidden="true">${on?'✓':''}</span><span class="deck-text"><strong>${H(d.name)}</strong><small>${trh('count.cards',{n:d.cards.length})}</small></span>${levelTag(d)}</button>`}).join('')}</div><div class="select-bar">${exportChoice?`<div class="export-choice">${[['zip','select.zip'],['csv','select.csv']].map(([f,k])=>`<button onclick="exportSelectedDecks('${f}')"><strong>${trh(k)}</strong><small>${trh(k+'Hint')}</small></button>`).join('')}</div>`:''}${button('select.export','exportSelectedDecks()')}${button('select.merge',"finishSelection(mergeDecks)",n<2)}${showArchived?button('deck.restore',"finishSelection(ids=>archiveDecks(ids,false))"):button('deck.archive',"finishSelection(ids=>archiveDecks(ids,true))")}${button('deck.delete',"finishSelection(deleteDecks)",false,'danger')}</div>`;
 }
 function finishSelection(action){const ids=deckSelection.filter(id=>getCustom(id));if(action(ids))endDeckSelection()}
 // One deck is saved directly. For several, ask for separate files in a ZIP or one combined CSV.
@@ -139,10 +139,15 @@ function toggleSwipe(button){
  row.scrollTo({left:open?0:row.scrollWidth,behavior:'smooth'});
  if(!open)row.querySelector('.swipe-actions button')?.focus({preventScroll:true});
 }
+// Tapping a deck studies it. An archived deck shows its actions instead, and an open swipe closes first.
+function openDeck(button,id){
+ const row=button.closest('.swipe-deck');
+ if(row.scrollLeft>20||getCustom(id)?.archived)toggleSwipe(button);else chooseStudySet(id);
+}
 function deckRowHTML(d){
- const studied=Object.values(track(d.id).cards).filter(h=>h.known+h.missed>0).length;
+ const studied=studiedCards(d.id);
  const action=(label,call,kind)=>`<button class="swipe-${kind}" onclick="${call}">${trh(label)}</button>`;
- return `<section class="swipe-deck custom-deck" data-deck="${d.id}" aria-label="${H(d.name)}"><div class="swipe-main"><div class="deck-text"><h2>${H(d.name)}</h2><span class="muted">${trh('deck.summary',{n:d.cards.length,studied})}${state.study.primary===d.id?' · '+trh('deck.default'):''}</span></div>${d.archived?'':`<button class="small primary" onclick="chooseStudySet('${d.id}')">${trh('deck.study')}</button>`}<button class="deck-more" aria-label="${trh('deck.options',{name:d.name})}" onclick="toggleSwipe(this)"></button></div><div class="swipe-actions">${action('deck.edit',`openDeckEditor('${d.id}')`,'edit')}${d.archived?action('deck.restore',`archiveDeck('${d.id}',false)`,'archive'):action('deck.archive',`archiveDeck('${d.id}',true)`,'archive')}${action('deck.delete',`deleteDeck('${d.id}')`,'delete')}</div></section>`;
+ return `<section class="swipe-deck custom-deck" data-deck="${d.id}" aria-label="${H(d.name)}"><div class="swipe-main"><button class="deck-open" onclick="openDeck(this,'${d.id}')"><span class="deck-text"><strong>${H(d.name)}</strong><span class="muted">${trh('deck.summary',{n:d.cards.length,studied})}${state.study.primary===d.id?' · '+trh('deck.default'):''}</span></span>${levelTag(d)}</button><button class="deck-more" aria-label="${trh('deck.options',{name:d.name})}" onclick="toggleSwipe(this)"></button></div><div class="swipe-actions">${action('deck.edit',`openDeckEditor('${d.id}')`,'edit')}${d.archived?action('deck.restore',`archiveDeck('${d.id}',false)`,'archive'):action('deck.archive',`archiveDeck('${d.id}',true)`,'archive')}${action('deck.delete',`deleteDeck('${d.id}')`,'delete')}</div></section>`;
 }
 
 // --- Editor -------------------------------------------------------------------
@@ -161,18 +166,18 @@ function openDeckEditor(id=''){
 function editorCard(c={}){return {key:++editorKey,id:c.id||'',front:c.front||'',back:c.back||'',hint:c.hint||'',note:c.note||'',more:!!(c.hint||c.note)}}
 function startDeckEditor(id=''){
  const d=getCustom(id);
- editor={id:d?id:'',name:d?d.name:'',cards:d?d.cards.map(editorCard):[editorCard()],added:new Set(),used:new Set([...(d?d.cards.map(c=>c.id):[]),...Object.keys(track(id).cards)]),
-  start:d?{name:d.name,cards:d.cards,progress:{...track(id).cards}}:null,visible:EDITOR_PAGE,query:'',dirty:false};
+ editor={id:d?id:'',name:d?d.name:'',level:d?.level||'',cards:d?d.cards.map(editorCard):[editorCard()],added:new Set(),used:new Set([...(d?d.cards.map(c=>c.id):[]),...Object.keys(track(id).cards)]),
+  start:d?{name:d.name,level:d.level,cards:d.cards,progress:{...track(id).cards}}:null,visible:EDITOR_PAGE,query:'',dirty:false};
 }
 // Called before every route change: save, then offer to undo the whole edit on the deck list.
 function leaveDeckEditor(route){
  const e=editor;if(!e)return;commitEditor();editor=null;
  const now=getCustom(e.id);
- if(!e.start||!now||route.page!=='study'||route.studyView!=='custom'||now.name===e.start.name&&JSON.stringify(now.cards)===JSON.stringify(e.start.cards))return;
+ if(!e.start||!now||route.page!=='study'||route.studyView!=='custom'||now.name===e.start.name&&now.level===e.start.level&&JSON.stringify(now.cards)===JSON.stringify(e.start.cards))return;
  offerDeckUndo('undo.edited',()=>{
   if(getCustom(e.id)&&updateCustom(data=>{
    const d=getCustom(e.id,data),ids=new Set(e.start.cards.map(c=>c.id)),p=data.progress[e.id];
-   d.name=e.start.name;d.cards=e.start.cards;
+   d.name=e.start.name;if(e.start.level)d.level=e.start.level;else delete d.level;d.cards=e.start.cards;
    if(p){for(const k of Object.keys(p.cards))if(!ids.has(k))delete p.cards[k];for(const k of ids)if(!p.cards[k]&&e.start.progress[k])p.cards[k]=e.start.progress[k]}
   })){forgetCurrentCard(e.id);refreshDeckScreens()}
  });
@@ -198,7 +203,7 @@ function commitEditor(){
  const e=editor;if(!e||!e.dirty)return true;
  const saved=getCustom(e.id);if(e.id&&!saved)return false;
  const cards=savedEditorCards(e);if(!cards.length)return true;
- const deck={id:e.id||newDeckId(),name:e.name.trim()||saved?.name||tr('deck.untitled'),cards,archived:!!saved?.archived,created:saved?.created??Date.now()};
+ const deck={id:e.id||newDeckId(),name:e.name.trim()||saved?.name||tr('deck.untitled'),cards,archived:!!saved?.archived,created:saved?.created??Date.now(),...levelField(e.level)};
  const decks=saved?state.study.decks.map(d=>d.id===deck.id?deck:d):[...state.study.decks,deck];
  try{validateStudy({...state.study,decks})}catch(error){editorError(error.message);return false}
  if(!updateCustom(data=>{
@@ -208,6 +213,14 @@ function commitEditor(){
  e.dirty=false;forgetCurrentCard(deck.id);editorError('');
  if(!e.id){e.id=deck.id;if(page==='study'&&studyView==='edit'){persistCurrentRoute();renderEditorOptions()}}
  editorCount();return true;
+}
+function setDeckLevel(level){
+ if(!editor)return;editor.level=editor.level===level?'':level;renderEditorLevel();editorChanged();
+ document.getElementById('level-'+level)?.focus({preventScroll:true});
+}
+function renderEditorLevel(){
+ const el=document.getElementById('editorLevel');if(!el||!editor)return;
+ el.innerHTML=`<span class="muted">${trh('deck.level')}</span>`+DECK_LEVELS.map(l=>`<button class="opt" id="level-${l}" aria-pressed="${editor.level===l}" onclick="setDeckLevel('${l}')">${l}</button>`).join('');
 }
 function editorError(message){const el=document.getElementById('editorError');if(el){el.hidden=!message;el.textContent=message}}
 function editorCount(){const el=document.getElementById('editorCount');if(el&&editor)el.textContent=tr('count.cards',{n:editor.cards.filter(c=>c.id||cardFilled(c)).length})+' · '+tr('editor.autosave')}
@@ -291,14 +304,14 @@ function setDeckLaunch(id,on){updateCustom(data=>{data.primary=on?id:'verbs'})}
 function renderDeckEditor(){
  if(!editor)startDeckEditor();
  const e=editor;
- main.innerHTML=studyBack(tr('set.custom'))+`<h1>${trh(e.id?'editor.edit':'deck.new')}</h1><input class="search" id="editorName" maxlength="100" placeholder="${trh('deck.name')}" aria-label="${trh('deck.name')}" value="${H(e.name)}" oninput="editor.name=this.value;editorChanged()"><div class="row editor-bar"><span class="muted" id="editorCount"></span><button class="small" onclick="openDeckImport()">${trh('deck.import')}</button></div><p class="panel csv-error" id="editorError" role="alert" hidden></p><div id="editorOptions"></div>${e.cards.length>20?`<input class="search" type="search" placeholder="${trh('deckHistory.findCards')}" aria-label="${trh('deckHistory.findCards')}" value="${H(e.query)}" oninput="editor.query=this.value;editor.visible=EDITOR_PAGE;editorRows()">`:''}<div id="editorCards"></div><div class="editor-add"><button class="primary" onclick="addEditorCard()">${trh('editor.add')}</button></div>`;
- editorRows();editorCount();renderEditorOptions();
+ main.innerHTML=studyBack(tr('set.custom'))+`<h1>${trh(e.id?'editor.edit':'deck.new')}</h1><input class="search" id="editorName" maxlength="100" placeholder="${trh('deck.name')}" aria-label="${trh('deck.name')}" value="${H(e.name)}" oninput="editor.name=this.value;editorChanged()"><div class="editor-level" id="editorLevel" role="group" aria-label="${trh('deck.level')}"></div><div class="row editor-bar"><span class="muted" id="editorCount"></span><button class="small" onclick="openDeckImport()">${trh('deck.import')}</button></div><p class="panel csv-error" id="editorError" role="alert" hidden></p><div id="editorOptions"></div>${e.cards.length>20?`<input class="search" type="search" placeholder="${trh('deckHistory.findCards')}" aria-label="${trh('deckHistory.findCards')}" value="${H(e.query)}" oninput="editor.query=this.value;editor.visible=EDITOR_PAGE;editorRows()">`:''}<div id="editorCards"></div><div class="editor-add"><button class="primary" onclick="addEditorCard()">${trh('editor.add')}</button></div>`;
+ editorRows();editorCount();renderEditorLevel();renderEditorOptions();
  if(!e.id&&!e.name)document.getElementById('editorName')?.focus();
 }
 // Import into the deck being edited. A deck without cards yet is created by the import.
 function openDeckImport(){
  const e=editor;if(!e||!commitEditor())return;
- const name=e.name;openStudyView('import',e.id);
+ const {name,level}=e;openStudyView('import',e.id);if(!e.id)importLevel=level;
  if(!e.id&&name)document.getElementById('csvName').value=name;
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')commitEditor()});
