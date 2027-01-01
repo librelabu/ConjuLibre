@@ -18,14 +18,14 @@ if(STUDY_LANG==='it'){
  swap(GLOSSES,en.glosses);swap(PRON_FORMS,{});
  swap(NOTES,Object.fromEntries(Object.entries(en.notes).map(([id,[use,meaning]])=>[id,[use,ITALIAN_DATA.examples[id],meaning]])));
  swap(REGULAR_RULES,en.regularRules);
- // There are no Italian grammar cards or vocabulary decks yet.
- for(const list of [REGULAR_EXTRA,REFERENCE_DATA,GRAMMAR_GROUPS,VOCABULARY])fill(list,[]);swap(USAGE_CLOZE,{});
+ // There are no Italian grammar cards yet.
+ for(const list of [REGULAR_EXTRA,REFERENCE_DATA,GRAMMAR_GROUPS])fill(list,[]);fill(VOCABULARY,en.vocabulary);swap(USAGE_CLOZE,{});
  fill(FAMILIES,Object.entries(ITALIAN_DATA.families).map(([id,verbs])=>({id,title:en.families[id],note:en.familyNotes[id],verbs})));
  swap(familyById,Object.fromEntries(FAMILIES.map(f=>[f.id,f])));
  for(const locale of Object.values(LOCALES)){
   const own=locale.italian;if(!own)continue;
   Object.assign(locale.messages,own.messages);
-  Object.assign(locale,{glosses:own.glosses,pronominal:{},notes:own.notes,regularRules:own.regularRules,regularExtra:undefined,patterns:undefined,families:own.families,familyNotes:own.familyNotes,tenses:own.tenses,moods:own.moods||locale.moods});
+  Object.assign(locale,{glosses:own.glosses,pronominal:{},notes:own.notes,regularRules:own.regularRules,regularExtra:undefined,patterns:undefined,vocabulary:own.vocabulary,families:own.families,familyNotes:own.familyNotes,tenses:own.tenses,moods:own.moods||locale.moods});
  }
 }
 // Progress, decks and practice settings belong to one studied language; everything else is shared.

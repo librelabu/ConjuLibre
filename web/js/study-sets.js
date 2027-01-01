@@ -23,7 +23,9 @@ function vocabularyCards(deck){
  return deck.cards.map(([n,front,back,note=''])=>({id:'v-'+n,front,back:meanings?.[n]||back,hint:'',note:notes?.[n]||note,lang:meanings?.[n]?cardLang:'en'}));
 }
 const VOCAB_CARDS=Object.fromEntries(Object.entries(VOCAB_BY_ID).map(([id,d])=>[id,vocabularyCards(d)]));
-const isVocab=id=>Object.hasOwn(VOCAB_BY_ID,id),vocabIds=()=>Object.keys(VOCAB_BY_ID);
+const isVocab=id=>Object.hasOwn(VOCAB_BY_ID,id);
+// Easiest level first; decks of one level keep their order.
+const vocabIds=()=>Object.keys(VOCAB_BY_ID).sort((a,b)=>DECK_LEVELS.indexOf(VOCAB_BY_ID[a].level)-DECK_LEVELS.indexOf(VOCAB_BY_ID[b].level));
 const MAX_CSV_BYTES=4*1024*1024,MAX_DECKS=200,MAX_DECK_CARDS=2000,MAX_TOTAL_CARDS=5000,MAX_TEXT_CHARS=1000000;
 const DECK_LEVELS=['A1','A2','B1','B2','C1','C2'];
 // Only a known level is stored, so decks without one stay as they were.
@@ -256,17 +258,17 @@ function switchDirection(){
 }
 function directionHTML(){
  if(!reversibleSet(activeSet))return '';
- const rev=reversedSet(activeSet),vocab=isVocab(activeSet),builtIn=!!GRAMMAR_BY_ID[activeSet],label=vocab||builtIn?(rev===vocab?cardLang.toUpperCase()+' → ES':'ES → '+cardLang.toUpperCase()):(rev?tr('direction.backFront'):tr('direction.frontBack'));
+ const rev=reversedSet(activeSet),vocab=isVocab(activeSet),builtIn=!!GRAMMAR_BY_ID[activeSet],label=vocab||builtIn?((rev===vocab?[cardLang,STUDY_LANG]:[STUDY_LANG,cardLang]).join(' → ').toUpperCase()):(rev?tr('direction.backFront'):tr('direction.frontBack'));
  return '<button class="focus-direction" onclick="switchDirection()" aria-label="'+trh('direction.current',{order:label})+'" title="'+trh('direction.switch')+'"><span aria-hidden="true">⇄</span> '+H(label)+'</button>';
 }
 function renderGenericStudy(){
  if(genericSet!==activeSet||!genericCard||!setCards(activeSet).some(c=>c.id===genericCard.id))nextGeneric();
  main.dataset.hasCard=String(!!genericCard);let c=genericCard;
  if(!c){main.innerHTML=genericGoalHTML()+'<section class="panel"><h2>'+trh('empty.cards')+'</h2><p class="muted">'+trh('empty.cardsHint')+'</p><button class="small" onclick="openStudyView(\'hub\')">'+trh('empty.choose')+'</button></section>';return}
- const sides=genericSides(c),reversed=reversedSet(activeSet),builtIn=!!c.section,vocab=isVocab(activeSet),spanishFront=vocab?!reversed:builtIn&&reversed;
+ const sides=genericSides(c),reversed=reversedSet(activeSet),builtIn=!!c.section,vocab=isVocab(activeSet),studiedFront=vocab?!reversed:builtIn&&reversed;
  const meaningLang=vocab?c.lang:cardLang;
  const gap=builtIn&&c.hint.includes('___');
- const frontLang=builtIn||vocab?` lang="${spanishFront?'es':meaningLang}"`:'',backLang=builtIn||vocab?` lang="${spanishFront?meaningLang:'es'}"`:'';
+ const frontLang=builtIn||vocab?` lang="${studiedFront?STUDY_LANG:meaningLang}"`:'',backLang=builtIn||vocab?` lang="${studiedFront?meaningLang:STUDY_LANG}"`:'';
  const ref=builtIn?`<button class="focus-reference" aria-label="${trh('card.openGrammar')}" title="${trh('card.openGrammar')}" onclick="openReference('${c.section}',${c.topicIndex})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg></button>`:'';
  const answer=genericRevealed
   ?`<span class="solution-word ${textSize(sides.back)}"${backLang}>${gap?filledGapHTML(c.hint,sides.back):H(sides.back)}</span>${sides.note?`<span class="generic-note">${sides.note.split('\n').map(line=>`<span>${H(line).replace(/(^|[\s(])-(?=\p{L})/gu,'$1-\u2060')}</span>`).join('')}</span>`:''}`
