@@ -1,6 +1,6 @@
 
 // ConjuLibre. All application files are bundled locally; only the explicit allowlist is cached.
-const CACHE = 'conjulibre-57016f273ca7c636';
+const CACHE = 'conjulibre-9d0ef6b14174a069';
 const ROOT = new URL('./', self.registration.scope).href;
 const ASSETS = [
   "./",
@@ -21,6 +21,22 @@ const ASSETS = [
   "./icon-192.png",
   "./icon-512.png",
   "./icon-maskable.png",
+  "./icons/aqua-192.png",
+  "./icons/aqua-apple.png",
+  "./icons/aqua-maskable.png",
+  "./icons/es-aqua-192.png",
+  "./icons/es-aqua-apple.png",
+  "./icons/es-aqua-maskable.png",
+  "./icons/es-flat-192.png",
+  "./icons/es-flat-apple.png",
+  "./icons/es-flat-maskable.png",
+  "./icons/it-aqua-192.png",
+  "./icons/it-aqua-apple.png",
+  "./icons/it-aqua-maskable.png",
+  "./icons/it-flat-192.png",
+  "./icons/it-flat-apple.png",
+  "./icons/it-flat-maskable.png",
+  "./js/app-icon.js",
   "./js/conjugation-it.js",
   "./js/conjugation.js",
   "./js/deck-csv.js",
@@ -69,6 +85,11 @@ const ASSETS = [
   "./locales/it/sentences.js",
   "./locales/it/verb-glosses.js",
   "./locales/it/vocabulary.js",
+  "./manifest-aqua.webmanifest",
+  "./manifest-es-aqua.webmanifest",
+  "./manifest-es-flat.webmanifest",
+  "./manifest-it-aqua.webmanifest",
+  "./manifest-it-flat.webmanifest",
   "./manifest.webmanifest",
   "./styles.css"
 ];

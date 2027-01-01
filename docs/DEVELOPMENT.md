@@ -48,6 +48,12 @@ node scripts/update-tour-previews.cjs
 node scripts/update-tour-previews.cjs --require-current
 ```
 
+App icons are drawn from `scripts/app-icon.cjs`. After changing it, redraw every web, Android and store icon, then update the cache key. This also needs Chromium or Chrome:
+
+```sh
+node scripts/update-icons.cjs
+```
+
 An installed web app keeps its current version until every window is closed, then opens the new one.
 
 ## Test

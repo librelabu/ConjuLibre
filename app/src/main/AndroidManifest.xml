@@ -7,13 +7,51 @@
     <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher"
         android:theme="@style/AppTheme" android:allowBackup="false"
         android:usesCleartextTraffic="false" android:enableOnBackInvokedCallback="false">
-        <activity android:name=".MainActivity" android:exported="true"
+        <activity android:name=".AppActivity" android:exported="true"
             android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
-            android:windowSoftInputMode="adjustResize">
+            android:windowSoftInputMode="adjustResize"/>
+        <!-- One launcher entry per icon. AppActivity turns on the chosen one. -->
+        <activity-alias android:name=".MainActivity" android:targetActivity=".AppActivity"
+            android:enabled="true" android:exported="true" android:icon="@mipmap/ic_launcher">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-        </activity>
+        </activity-alias>
+        <activity-alias android:name=".IconAqua" android:targetActivity=".AppActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_aqua">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconEsFlat" android:targetActivity=".AppActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_es_flat">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconEsAqua" android:targetActivity=".AppActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_es_aqua">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconItFlat" android:targetActivity=".AppActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_it_flat">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconItAqua" android:targetActivity=".AppActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_it_aqua">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
     </application>
 </manifest>

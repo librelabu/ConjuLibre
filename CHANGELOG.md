@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.7.0
+- New look: a teal, pink and purple app icon, and matching colours in the System, Light and Dark themes. Other themes and saved themes are unchanged.
+- Choose the app icon under Settings > Appearance & behaviour: teal, Spanish or Italian colours, each in a flat or glossy Aqua style. On the web it applies when the app is added to the home screen.
 - Study Italian (beta): choose Spanish or Italian under Settings > Language. It includes 2,000 common verbs in ten tenses, with the passato prossimo, reflexive verbs, verb families, a reference of regular endings, and meanings in English, German and French.
 - Progress, decks and practice settings are kept separately for each studied language. One backup holds both, and older backups still work.
 - Vocabulary: 74 included Spanish decks with 2,870 words and phrases, from A1 to B2. Filter them by level, study them in either direction and follow them in History. Meanings are in English, German, French and Italian.
