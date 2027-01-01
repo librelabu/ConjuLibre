@@ -49,8 +49,8 @@ public final class MainActivity extends Activity {
     private volatile JSONObject messages = new JSONObject();
     private WebView web;
     private volatile TextToSpeech tts;
-    private volatile boolean ttsReady;
-    private final Locale spanish = Locale.forLanguageTag("es-ES");
+    private volatile Voice spanishVoice;
+    private volatile Voice italianVoice;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -323,24 +323,27 @@ public final class MainActivity extends Activity {
             if (engine == null || status != TextToSpeech.SUCCESS) return;
             Set<Voice> voices = engine.getVoices();
             if (voices == null) return;
-            for (Voice voice : voices) {
-                if (spanish.equals(voice.getLocale()) && !voice.isNetworkConnectionRequired()) {
-                    if (engine.setVoice(voice) == TextToSpeech.SUCCESS) {
-                        engine.setSpeechRate(0.9f);
-                        ttsReady = true;
-                        break;
-                    }
-                }
-            }
+            spanishVoice = offlineVoice(voices, "es-ES");
+            italianVoice = offlineVoice(voices, "it-IT");
+            engine.setSpeechRate(0.9f);
         }));
     }
 
+    private static Voice offlineVoice(Set<Voice> voices, String tag) {
+        Locale locale = Locale.forLanguageTag(tag);
+        for (Voice voice : voices) {
+            if (locale.equals(voice.getLocale()) && !voice.isNetworkConnectionRequired()) return voice;
+        }
+        return null;
+    }
+
     private final class LocalSpeech {
-        @JavascriptInterface public boolean speakSpanish(String text) {
+        @JavascriptInterface public boolean speakSpanish(String text) { return speak(text, spanishVoice); }
+        @JavascriptInterface public boolean speakItalian(String text) { return speak(text, italianVoice); }
+        private boolean speak(String text, Voice voice) {
             TextToSpeech engine = tts;
-            if (!ttsReady || engine == null || text == null || !text.matches("[\\p{L} ]{1,100}")) return false;
-            Voice voice = engine.getVoice();
-            if (voice == null || !spanish.equals(voice.getLocale()) || voice.isNetworkConnectionRequired()) return false;
+            if (engine == null || voice == null || text == null || !text.matches("[\\p{L} ]{1,100}")) return false;
+            if (engine.setVoice(voice) != TextToSpeech.SUCCESS) return false;
             return engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "conjulibre-answer") == TextToSpeech.SUCCESS;
         }
         @JavascriptInterface public void stopSpeech() {
@@ -360,7 +363,8 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onDestroy() {
         pendingCsvExport = null;
-        ttsReady = false;
+        spanishVoice = null;
+        italianVoice = null;
         TextToSpeech engine = tts;
         tts = null;
         if (engine != null) { engine.stop(); engine.shutdown(); }

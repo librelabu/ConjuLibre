@@ -610,6 +610,10 @@ LOCALES.it={
   "custom.fix":"Migliora il contrasto",
 
   "language.title":"Lingua",
+  "language.study":"Lingua studiata",
+  "language.studyShort":"Studio",
+  "language.studyHint":"La lingua che eserciti. I progressi, i mazzi e le impostazioni di pratica sono separati per ogni lingua. I temi, l’obiettivo quotidiano e la lingua dell’app sono in comune.",
+  "language.es":"spagnolo",
   "language.app":"Lingua dell’app",
   "language.appHint":"Menu, pulsanti e impostazioni.",
   "language.cards":"Lingua delle carte",

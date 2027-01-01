@@ -4,7 +4,7 @@
 
 # ConjuLibre
 
-**Learn to conjugate Spanish. Free, offline and open source.**
+**Learn to conjugate Spanish and Italian. Free, offline and open source.**
 
 [**Open the web app**](https://librelabu.github.io/ConjuLibre/) · [**Download for Android**](https://github.com/librelabu/ConjuLibre/releases/latest) · [Report a problem](https://github.com/librelabu/ConjuLibre/issues)
 
@@ -16,20 +16,21 @@
 
 </div>
 
-ConjuLibre helps you learn the Spanish spoken in Spain, *vosotros* included. Reveal a card, say whether you knew it, and the app brings back what you find difficult more often. There are no ads, accounts or tracking, and everything works without a connection.
+ConjuLibre helps you learn the Spanish spoken in Spain, *vosotros* included, and now also Italian (beta). Reveal a card, say whether you knew it, and the app brings back what you find difficult more often. There are no ads, accounts or tracking, and everything works without a connection.
 
 > **Developed with AI.** This app was built with the help of AI tools, which wrote much of the code, documentation and translations. A human maintainer directs the project and approves every change and release. The app itself contains no AI and sends nothing to an AI service.
 
 ## What you can do
 
 **Practise conjugation**
-- 2,000 verbs in eleven simple tenses, with irregular letters highlighted in the answer.
+- Spanish: 2,000 verbs in eleven simple tenses, with irregular letters highlighted in the answer.
 - Reflexive and other *-se* verbs, such as *quedar* and *quedarse*, as separate cards with their own meanings.
 - Choose the tenses, pronouns, verb frequency and verb types you want, or go straight to your weakest tenses and verbs.
-- Hear the answer, if your device has a Spanish (Spain) voice installed.
+- Hear the answer, if your device has a Spanish (Spain) or Italian voice installed.
+- Italian (beta): 300 common verbs in ten tenses, including the *passato prossimo* and reflexive verbs such as *alzarsi*.
 
 **Practise grammar and your own vocabulary**
-- Cards for connectors, word formation and grammar, including fill-in sentences.
+- Spanish cards for connectors, word formation and grammar, including fill-in sentences. Italian has no grammar cards yet.
 - Your own decks. Write the cards in the app, or import them from a CSV file or pasted text. Study them in either direction and export them whenever you like.
 
 **Look things up**
@@ -45,7 +46,9 @@ ConjuLibre helps you learn the Spanish spoken in Spain, *vosotros* included. Rev
 
 ## Languages
 
-You can set the language of the app and the language of your cards separately in Settings.
+Choose whether you study Spanish or Italian in Settings. Progress and decks are kept separately for each, and one backup holds both.
+
+You can also set the language of the app and the language of your cards separately in Settings.
 
 | Language | Status |
 |---|---|
@@ -69,7 +72,7 @@ ConjuLibre has no accounts, ads or analytics, and the Android app has no interne
 
 ## Accuracy
 
-Conjugations come from ConjuLibre's own rules for European Spanish and were compared with an independent dataset. Mistakes are still possible, especially in rare forms and in translations. If you find one, please [open an issue](https://github.com/librelabu/ConjuLibre/issues). [Data sources and accuracy](docs/DATA.md) has the details.
+Conjugations come from ConjuLibre's own rules for European Spanish and Italian and were compared with independent datasets. Italian stays in beta until a fluent speaker has reviewed it. Mistakes are still possible, especially in rare forms and in translations. If you find one, please [open an issue](https://github.com/librelabu/ConjuLibre/issues). [Data sources and accuracy](docs/DATA.md) has the details.
 
 ## Contribute
 
@@ -77,4 +80,4 @@ Corrections, translations, ideas and code are all welcome. Start with [CONTRIBUT
 
 ## Licence
 
-ConjuLibre's software, interface, examples and artwork are licensed under the **[GNU GPL-3.0-only](LICENSE)**. The verb catalogue and ranking use **CC BY-SA 4.0** and include data under CC BY 4.0 and CC BY 3.0, credited in [docs/DATA.md](docs/DATA.md). The Nunito font uses the **[SIL Open Font License 1.1](LICENSES/OFL-1.1-Nunito.txt)**. Keep all of these notices when you redistribute the app.
+ConjuLibre's software, interface, examples and artwork are licensed under the **[GNU GPL-3.0-only](LICENSE)**. The verb catalogue and ranking use **CC BY-SA 4.0** and include data under CC BY 4.0 and CC BY 3.0, plus Italian data under CC BY-SA, credited in [docs/DATA.md](docs/DATA.md). The Nunito font uses the **[SIL Open Font License 1.1](LICENSES/OFL-1.1-Nunito.txt)**. Keep all of these notices when you redistribute the app.

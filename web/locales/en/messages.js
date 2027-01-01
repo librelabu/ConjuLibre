@@ -608,6 +608,10 @@ LOCALES.en={
   "custom.fix":"Improve contrast",
 
   "language.title":"Language",
+  "language.study":"Study language",
+  "language.studyShort":"I’m learning",
+  "language.studyHint":"The language you practise. Progress, decks and practice settings are kept separately for each one. Themes, daily goal and app language are shared.",
+  "language.es":"Spanish",
   "language.app":"App language",
   "language.appHint":"Menus, buttons and settings.",
   "language.cards":"Card language",

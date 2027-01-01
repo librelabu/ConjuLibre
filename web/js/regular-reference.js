@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Regular conjugation tables and reference lookup.
 // Build the regular-pattern reference from the same conjugation model used by practice.
-const REGULAR_MODELS=['hablar','comer','vivir'];
-const REGULAR_PEOPLE=['yo','tú','él / ella / ud.','nosotros','vosotros','ellos / ellas / uds.'];
+const REGULAR_MODELS=STUDY_LANG==='it'?['parlare','credere','dormire','finire']:['hablar','comer','vivir'];
+const REGULAR_PEOPLE=STUDY_LANG==='it'?['io','tu','lui / lei','noi','voi','loro']:['yo','tú','él / ella / ud.','nosotros','vosotros','ellos / ellas / uds.'];
 function regularTopics(){
  return [...STUDY_T.map(([id,name,spanish,mood])=>[name,NOTES[id][0],[[NOTES[id][1],NOTES[id][2]]],REGULAR_RULES[id]||REGULAR_RULES.default,id,spanish,mood]),
   ...REGULAR_EXTRA.map(([title,rule,examples,note,spanish])=>[title,rule,examples,note,null,spanish,tr('regular.other')])];
@@ -15,12 +15,13 @@ function regularReferenceForm(v,id,i,mode){
  const form=regular(v,id,i);
  if(!form)return '—';
  if(mode==='examples')return form;
+ if(STUDY_LANG==='it')return form.split(' / ').map(f=>f.replace(/^non /,'').replace(new RegExp('(^| )'+v.slice(0,-3)),'$1-')).join(' / ');
  const bare=id==='neg'?form.slice(3):form;
  const base=id==='fut'||id==='cond'?v:v.slice(0,-2);
  return '-'+bare.slice(base.length);
 }
 function regularTable(id,mode){
- return `<table class="regular-table regular-${mode}" aria-label="${mode==='endings'?tr('regular.endingsLabel'):tr('regular.examplesLabel')}"><thead><tr><th scope="col">${trh('regular.person')}</th>${REGULAR_MODELS.map(v=>`<th scope="col">${mode==='endings'?'-'+v.slice(-2):v}</th>`).join('')}</tr></thead><tbody>${REGULAR_PEOPLE.map((person,i)=>`<tr><th scope="row">${H(person)}</th>${REGULAR_MODELS.map(v=>`<td lang="es">${H(regularReferenceForm(v,id,i,mode))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ return `<table class="regular-table regular-${mode}" aria-label="${mode==='endings'?tr('regular.endingsLabel'):tr('regular.examplesLabel')}"><thead><tr><th scope="col">${trh('regular.person')}</th>${REGULAR_MODELS.map(v=>`<th scope="col">${mode==='endings'?(STUDY_LANG==='it'?v==='finire'?'-ire + isc':'-'+v.slice(-3):'-'+v.slice(-2)):v}</th>`).join('')}</tr></thead><tbody>${REGULAR_PEOPLE.map((person,i)=>`<tr><th scope="row">${H(person)}</th>${REGULAR_MODELS.map(v=>`<td lang="${STUDY_LANG}">${H(regularReferenceForm(v,id,i,mode))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 function setRegularRefMode(mode){
  if(!['endings','examples'].includes(mode))return;
