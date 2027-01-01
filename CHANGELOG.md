@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.8.0
 - Grammar for studying Italian (beta): connectors, word formation, and grammar and usage, with 142 topics, fill-in sentences and a searchable reference. Explanations are in English, German, French and Spanish, with word patterns from each of these languages to Italian.
 - Italian verb pages show the verb itself in the example for each tense, as Spanish ones already do, in all four card languages.
 - The pages for avere, essere and stare explain the other Italian compound tenses and the progressive.
