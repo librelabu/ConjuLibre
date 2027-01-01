@@ -31,7 +31,8 @@ ConjuLibre helps you learn the Spanish spoken in Spain, *vosotros* included, and
 
 **Practise grammar and your own vocabulary**
 - Spanish cards for connectors, word formation and grammar, including fill-in sentences. Italian has no grammar cards yet.
-- Your own decks. Write the cards in the app, or import them from a CSV file or pasted text. Study them in either direction and export them whenever you like.
+- 74 included Spanish vocabulary decks, with 2,870 words and phrases from A1 to B2. Their meanings are only in English for now.
+- Your own decks. Write the cards in the app, or import them from a CSV file or pasted text. Mark each deck with a level from A1 to C2 if you like. Study them in either direction and export them whenever you like.
 
 **Look things up**
 - Every verb has its full conjugation, with notes on when to use each tense.

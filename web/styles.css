@@ -472,6 +472,7 @@ body[data-page="study"] main[data-has-card="false"]{display:block;min-height:0;p
 .launch-choice{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 15px;color:var(--sub)}
 .launch-choice select{min-width:0;max-width:65%;flex:1}
 .study-history-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0 14px}
+.study-history-tabs.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .study-history-tabs .opt{white-space:nowrap;min-height:40px;padding:8px 4px}
 .history-archive{margin:0 0 10px}
 .history-archive-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--sub);font-size:13px;font-weight:600;text-align:left}
@@ -629,9 +630,14 @@ body[data-page="study"].has-update main{min-height:calc(100dvh - 48px - env(safe
 /* Decks: native horizontal scrolling with snap points makes the swipe. */
 .swipe-deck{display:flex;margin-bottom:10px;border:1px solid var(--line);border-radius:15px;background:var(--paper);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
 .swipe-deck::-webkit-scrollbar{display:none}
-.swipe-main{flex:0 0 100%;min-width:0;display:flex;align-items:center;gap:8px;padding:14px 6px 14px 14px;scroll-snap-align:start}
+.swipe-main{flex:0 0 100%;min-width:0;display:flex;align-items:center;padding-right:6px;scroll-snap-align:start}
+.deck-open{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:14px 8px 14px 14px;border:0;border-radius:14px;background:none;color:inherit;text-align:left;touch-action:manipulation}
+.deck-open:active{background:var(--selected)}
+.deck-open:focus-visible{outline-offset:-3px}
+.deck-open .tag,.select-deck .tag{flex:none;font-weight:700}
 .deck-text{flex:1;min-width:0;overflow-wrap:anywhere}
-.deck-text h2{margin:0 0 2px}
+.deck-open strong,.deck-open .muted{display:block}
+.deck-open strong{margin-bottom:2px;font-size:15px;letter-spacing:-.3px}
 /* A thin handle hints at the swipe and opens the actions for mouse and keyboard users. */
 .deck-more{width:28px;height:44px;flex:none;margin-right:-6px;padding:0;border:0;background:none;display:grid;place-items:center}
 .deck-more:before{content:"";width:3px;height:22px;border-radius:3px;background:var(--sub);opacity:.4}
@@ -648,6 +654,12 @@ body[data-page="study"].has-update main{min-height:calc(100dvh - 48px - env(safe
 body[data-view=edit] .deck-undo{bottom:calc(139px + env(safe-area-inset-bottom))}
 .deck-undo button{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 18px;border:0;border-radius:100px;background:var(--ink);color:var(--paper);font-size:14px;box-shadow:0 3px 14px #00000040}
 /* Deck editor. */
+.editor-level{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));align-items:center;gap:6px;margin:4px 0}
+.editor-level .muted{margin-right:4px}
+.editor-level .opt,.level-filter .opt{min-height:44px}
+.level-filter{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:4px 0 12px}
+.list-empty{margin:0;padding:14px}
+.ref-row .tag{flex:none;font-weight:700}
 .editor-bar{margin:8px 0 12px}
 .editor-card{padding:4px 14px 14px}
 .editor-card-head{display:flex;align-items:center;gap:8px;min-height:44px}

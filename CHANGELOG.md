@@ -3,6 +3,9 @@
 ## Unreleased
 - Study Italian (beta): choose Spanish or Italian under Settings > Language. It includes 2,000 common verbs in ten tenses, with the passato prossimo, reflexive verbs, verb families, a reference of regular endings, and meanings in English, German and French.
 - Progress, decks and practice settings are kept separately for each studied language. One backup holds both, and older backups still work.
+- Vocabulary: 74 included Spanish decks with 2,870 words and phrases, from A1 to B2. Filter them by level, study them in either direction and follow them in History. Meanings are only in English for now.
+- Tap anywhere on a deck to study it. The separate Study button is gone.
+- Give a deck a level from A1 to C2. It appears in the deck list, can be searched for, and is kept in backups and CSV exports. CSV imports can include a `level` column.
 - The Android app can read Italian answers aloud if an offline Italian voice is installed.
 
 ## 1.6.1

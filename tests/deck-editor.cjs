@@ -74,4 +74,20 @@ const zip=Buffer.from(app.read(`[...decksZip(['${ID}','${TWO}'])]`)),end=zip.len
 let at=zip.readUInt32LE(end+16);const files={};
 for(let i=0;i<2;i++){assert.equal(zip.readUInt32LE(at),0x02014b50);const size=zip.readUInt32LE(at+24),n=zip.readUInt16LE(at+28),local=zip.readUInt32LE(at+42),name=zip.toString('utf8',at+46,at+46+n),data=zip.subarray(local+30+n,local+30+n+size);assert.equal(zip.readUInt32LE(local),0x04034b50);assert.equal(zip.readUInt32LE(at+16),require('node:zlib').crc32?.(data)??zip.readUInt32LE(at+16));files[name]=data.toString();at+=46+n}
 assert.deepEqual(files,{'D1.csv':run(`deckCsv('${ID}')`),'D1 (2).csv':run(`deckCsv('${TWO}')`)});
+// Levels: chosen in the editor, shown in the list, undone, validated, and kept in backups and CSV files.
+start();assert.equal('level' in deck(),false);assert(!run("deckRowHTML(getCustom('"+ID+"'))").includes('class="tag"'));
+run(`openDeckEditor('${ID}');setDeckLevel('B1');commitEditor()`);assert.equal(stored().decks[0].level,'B1');run('goBack()');assert.match(run(`deckRowHTML(getCustom('${ID}'))`),/class="tag">B1</);
+run("customQuery='b1'");assert.deepEqual(app.read('deckList()').map(d=>d.id),[ID]);run("customQuery=''");run('undoDeckChange()');assert.equal('level' in deck(),false);
+run(`openDeckEditor('${ID}');setDeckLevel('B1');setDeckLevel('B1');commitEditor()`);assert.equal('level' in deck(),false,'Tapping the level again clears it');
+run(`setDeckLevel('A2');commitEditor()`);assert.equal(run('validateStudy(JSON.parse(JSON.stringify(state.study))).decks[0].level'),'A2');
+assert.equal(run("'level' in validateStudy({...state.study,decks:[{...state.study.decks[0],level:'<b>'}]}).decks[0]"),false);
+assert(run(`deckCsv('${ID}')`).startsWith('front,back,hint,note,level\r\nf1,b1,,,A2'));assert(run(`decksCsv(['${ID}','custom:d-two'])`).startsWith('deck,front,back,hint,note,level\r\nD1,f1,b1,,,A2'));
+const both=run(`decksCsv(['${ID}','custom:d-two'])`),one=run(`deckCsv('${ID}')`);
+run("openStudyView('import')");app.node('csvName').value='';csv(both);run('commitCsv()');assert.deepEqual(app.read('state.study.decks').slice(2).map(d=>d.level),['A2',undefined]);
+run("openStudyView('import')");app.node('csvName').value='One';csv(one);run('commitCsv()');const last=app.read('state.study.decks').at(-1);assert.equal(last.level,'A2');assert.deepEqual(Object.keys(last.cards[0]),['id','front','back','hint','note']);
+run("openDeckEditor();editor.name='New';setDeckLevel('C1');openDeckImport()");app.node('csvName').value='New';csv('a,b');run('commitCsv()');assert.equal(app.read('state.study.decks').at(-1).level,'C1','The level chosen before importing is kept');
+assert.throws(()=>run("parseCsv('a,b,c,d,e')"));assert.throws(()=>run("parseCsv('front,back,hint,note,x\\na,b,c,d,e')"));
+// The whole entry opens a deck; an archived one or an open swipe only moves the swipe.
+const tap=(id,left)=>run(`openDeck({closest:()=>({scrollLeft:${left},scrollWidth:500,scrollTo(){},querySelector(){}})},'${id}')`);
+start();tap(ID,200);assert.equal(run('studyView'),'custom');tap('custom:d-two',0);assert.equal(run('studyView'),'custom');tap(ID,0);assert.equal(run('studyView'),'card');assert.equal(run('activeSet'),ID);
 console.log('PASS: card editing with automatic saving, removal, new decks, importing into a deck, undo for every deck change, limits, failed storage, long decks, multiple selection, merging with history, and combined CSV and ZIP export.');

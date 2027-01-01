@@ -4,7 +4,7 @@
 const LANGUAGES=Object.keys(LOCALES);
 let appLang='en',cardLang='en';
 // English originals; other languages are layered on top, so anything untranslated stays English.
-const ENGLISH=JSON.parse(JSON.stringify({T,NOTES,REFERENCE_DATA,REGULAR_RULES,REGULAR_EXTRA,GRAMMAR_GROUPS,USAGE_CLOZE,TOUR,FAMILIES}));
+const ENGLISH=JSON.parse(JSON.stringify({T,NOTES,REFERENCE_DATA,REGULAR_RULES,REGULAR_EXTRA,GRAMMAR_GROUPS,USAGE_CLOZE,TOUR,FAMILIES,VOCABULARY:VOCABULARY.map(d=>d.name)}));
 function appTag(){return LOCALES[appLang].tag}
 function message(key,vars){
  const own=Object.hasOwn(LOCALES[appLang].messages,key),m=LOCALES[own?appLang:'en'].messages[key];
@@ -52,6 +52,7 @@ function localizeContent(){
  T.forEach((t,i)=>{const source=ENGLISH.T[i];t[1]=app.tenses?.[t[0]]||source[1];t[3]=app.moods?.[source[3]]||source[3]});
  TOUR.forEach((_,i)=>{TOUR[i]=app.tour?.[i]||ENGLISH.TOUR[i]});
  GRAMMAR_GROUPS.forEach((g,i)=>{g.name=app.groups?.[g.id]||ENGLISH.GRAMMAR_GROUPS[i].name});
+ VOCABULARY.forEach((d,i)=>{d.name=app.vocabulary?.[d.id]||ENGLISH.VOCABULARY[i]});
  FAMILIES.forEach((f,i)=>{const source=ENGLISH.FAMILIES[i];f.title=app.families?.[f.id]||source.title;f.note=cards.familyNotes?.[f.id]||source.note});
  for(const [id,[use,example,meaning]] of Object.entries(ENGLISH.NOTES)){const own=cards.notes?.[id];NOTES[id]=[own?.[0]||use,example,own?.[1]||meaning]}
  for(const [id,rule] of Object.entries(ENGLISH.REGULAR_RULES))REGULAR_RULES[id]=cards.regularRules?.[id]||rule;
