@@ -27,7 +27,7 @@ ConjuLibre helps you learn the Spanish spoken in Spain, *vosotros* included, and
 - Reflexive and other *-se* verbs, such as *quedar* and *quedarse*, as separate cards with their own meanings.
 - Choose the tenses, pronouns, verb frequency and verb types you want, or go straight to your weakest tenses and verbs.
 - Hear the answer, if your device has a Spanish (Spain) or Italian voice installed.
-- Italian (beta): 300 common verbs in ten tenses, including the *passato prossimo* and reflexive verbs such as *alzarsi*.
+- Italian (beta): 2,000 common verbs in ten tenses, including the *passato prossimo* and reflexive verbs such as *alzarsi*.
 
 **Practise grammar and your own vocabulary**
 - Spanish cards for connectors, word formation and grammar, including fill-in sentences. Italian has no grammar cards yet.

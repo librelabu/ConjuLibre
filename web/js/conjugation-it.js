@@ -51,6 +51,8 @@ const EXACT={
  uscire:{pres:A('esco esci esce usciamo uscite escono'),sub:A('esca esca esca usciamo usciate escano')},
  empire:{pres:A('empio empi empie empiamo empite empiono'),sub:A('empia empia empia empiamo empiate empiano')},
  compiere:{pres:A('compio compi compie compiamo compite compiono'),rem:A('compii compisti compì compimmo compiste compirono'),sub:A('compia compia compia compiamo compiate compiano'),voi:'compite',part:'compiuto',ger:'compiendo'},
+ seppellire:{part:'sepolto / seppellito'},
+ adempiere:{pres:A('adempio adempi adempie adempiamo adempite adempiono'),rem:A('adempii adempisti adempì adempimmo adempiste adempirono'),sub:A('adempia adempia adempia adempiamo adempiate adempiano'),voi:'adempite',part:'adempiuto',ger:'adempiendo'},
  cuocere:{pres:A('cuocio cuoci cuoce cuociamo cuocete cuociono'),strong:'coss',sub:A('cuocia cuocia cuocia cuociamo cuociate cuociano'),part:'cotto'},
  nuocere:{pres:A('nuoccio nuoci nuoce nuociamo nuocete nuocciono'),strong:'nocqu',sub:A('nuoccia nuoccia nuoccia nuociamo nuociate nuocciano'),part:'nuociuto'},
  spegnere:{pres:A('spengo spegni spegne spegniamo spegnete spengono'),strong:'spens',sub:A('spenga spenga spenga spegniamo spegniate spengano'),part:'spento'},
@@ -78,7 +80,7 @@ const DERIVED_BASE={};for(const [base,list] of Object.entries(DERIVED))for(const
 const OVERRIDE={
  prevedere:{future:'prevedr'},provvedere:{future:'provveder',part:'provvisto / provveduto'},sprovvedere:{future:'sprovveder'},
  convivere:{future:'convivr'},benedire:{tu:'benedici'},maledire:{tu:'maledici'},contraddire:{tu:'contraddici'},predire:{tu:'predici'},disdire:{tu:'disdici'},indire:{tu:'indici'},interdire:{tu:'interdici'},
- riavere:{pres:A('riho rihai riha riabbiamo riavete rihanno')},
+ riavere:{pres:A('riho/riò rihai/riài riha/rià riabbiamo riavete rihanno/riànno')},
  soddisfare:{pres:A('soddisfo/soddisfaccio soddisfi/soddisfai soddisfa soddisfacciamo soddisfate soddisfano/soddisfanno'),sub:A('soddisfi/soddisfaccia soddisfi/soddisfaccia soddisfi/soddisfaccia soddisfacciamo soddisfacciate soddisfino/soddisfacciano'),tu:'soddisfa'}
 };
 // Passato remoto stem and past participle of -ere verbs, by ending. The longest match wins.
@@ -87,10 +89,10 @@ const STRONG={
  idere:'is iso',stridere:'',scindere:'sciss scisso',udere:'us uso',adere:'as aso',ledere:'les leso',edere:'',chiedere:'chies chiesto',succedere:'success successo',concedere:'concess concesso',
  rodere:'ros roso',plodere:'plos ploso',fondere:'fus fuso',spondere:'spos sposto',scondere:'scos scosto',tundere:'tus tuso',perdere:'pers perso',mordere:'mors morso',ardere:'ars arso',espandere:'- espanso',
  leggere:'less letto',reggere:'ress retto',teggere:'tess tetto',figgere:'fiss fisso',sconfiggere:'sconfiss sconfitto',trafiggere:'trafiss trafitto',friggere:'friss fritto',fliggere:'fliss flitto',struggere:'struss strutto',
- ngere:'ns nto',stringere:'strins stretto',rgere:'rs rto',mergere:'mers merso',spargere:'spars sparso',spergere:'spers sperso',tergere:'ters terso',vergere:'- -',ergere:'ers erto',volgere:'vols volto',fulgere:'fuls fulso',indulgere:'induls indulto',
+ ngere:'ns nto',stringere:'strins stretto',restringere:'restrins ristretto',rgere:'rs rto',mergere:'mers merso',spargere:'spars sparso',spergere:'spers sperso',tergere:'ters terso',vergere:'- -',ergere:'ers erto',volgere:'vols volto',fulgere:'fuls fulso',indulgere:'induls indulto',
  dirigere:'diress diretto',erigere:'eress eretto',ligere:'less letto',esigere:'- esatto',transigere:'- transatto',redigere:'redass redatto',
  ncere:'ns nto',torcere:'tors torto',acere:'acqu aciuto',oscere:'obb osciuto',crescere:'crebb cresciuto',nascere:'nacqu nato',
- sumere:'suns sunto',consumere:'',primere:'press presso',redimere:'redens redento',mettere:'mis messo',flettere:'- flesso',riflettere:'- riflesso / riflettuto',nettere:'- nesso',correre:'cors corso',
+ sumere:'suns sunto',consumere:'',primere:'press presso',redimere:'redens redento',mettere:'mis messo',flettere:'- flesso',riflettere:'- riflettuto / riflesso',nettere:'- nesso',correre:'cors corso',
  scrivere:'scriss scritto',scuotere:'scoss scosso',percuotere:'percoss percosso',muovere:'moss mosso',solvere:'sols solto',volvere:'- voluto',piovere:'piovv piovuto',discutere:'discuss discusso',incutere:'incuss incusso',
  sistere:'- sistito',rompere:'rupp rotto',pellere:'puls pulso',eccellere:'eccels eccelso',nguere:'ns nto',ogliere:'ols olto',scegliere:'scels scelto',svellere:'svels svelto'
 };
@@ -195,10 +197,12 @@ function simple(v,t,i=0){
 let AUX={};
 const setAuxiliaries=x=>{AUX=x};
 const reflexive=v=>v.endsWith('rsi');
-const baseVerb=v=>reflexive(v)?v.slice(0,-2)+'e':v;
+// opporsi comes from opporre and distrarsi from distrarre, but mostrarsi from mostrare.
+const FROM_RRE=/(?:porsi|dursi|^(?:trarsi|attrarsi|astrarsi|distrarsi|ritrarsi|sottrarsi))$/;
+const baseVerb=v=>!reflexive(v)?v:v.slice(0,-2)+(FROM_RRE.test(v)?'re':'e');
 // Verbs used only in some persons, and verbs without a natural command.
-const ONLY={piovere:[2],succedere:[2,5]};
-const NO_COMMAND=new Set(A('potere dovere volere parere piacere sembrare costare valere esistere appartenere dipendere bastare durare significare succedere piovere capitare nascere'));
+const ONLY={piovere:[2],nevicare:[2],tuonare:[2,5],succedere:[2,5],accadere:[2,5],avvenire:[2,5],occorrere:[2,5],spettare:[2,5],ammontare:[2,5],trapelare:[2,5],avverarsi:[2,5]};
+const NO_COMMAND=new Set(A('potere dovere volere parere piacere sembrare costare valere esistere appartenere dipendere bastare durare significare succedere piovere capitare nascere nevicare tuonare accadere avvenire occorrere spettare ammontare trapelare avverarsi consistere risultare dispiacere derivare provenire importare scadere fluire sbocciare'));
 const CLITIC=A('mi ti si ci vi si');
 function perfect(v,i,participle){
  const aux=reflexive(v)?'e':AUX[v]||'a',plural=i>2,part=participle.split(' / ')[0].slice(0,-1);
@@ -210,6 +214,8 @@ function reflect(v,t,i,f){
  if(!reflexive(v)||!f||t==='part'||t==='pp')return f;
  if(t==='ger')return f+'si';
  if(t==='neg'&&i===1)return 'non '+v.slice(0,-2)+'ti';
+ // The short commands double the t: fa' + ti gives fatti.
+ if(t==='cmd'&&i===1&&/'/.test(f))return f.split(' / ').find(x=>x.endsWith("'")).slice(0,-1)+'tti';
  const no=t==='neg'?'non ':'';
  return variants(no?f.slice(4):f,x=>no+((t==='cmd'||t==='neg')&&[1,3,4].includes(i)?x+CLITIC[i]:CLITIC[i]+' '+x));
 }

@@ -10,19 +10,21 @@ const change=(app,id)=>{app.run(`location.reload=()=>{globalThis.reloaded=true};
 
 // 1. Conjugation.
 const spanish=open(profile(ids)),italian=change(spanish,'it');
-assert.equal(italian.run('STUDY_LANG'),'it');assert.equal(italian.run('verbs.length'),300);assert.equal(italian.run('STUDY_T.length'),10);
+assert.equal(italian.run('STUDY_LANG'),'it');assert.equal(italian.run('verbs.length'),2000);assert.equal(italian.run('STUDY_T.length'),10);
 const forms=`essere pres sono sei è siamo siete sono|avere pres ho hai ha abbiamo avete hanno|andare fut andrò andrai andrà andremo andrete andranno|finire pres finisco finisci finisce finiamo finite finiscono
 dormire pres dormo dormi dorme dormiamo dormite dormono|mangiare fut mangerò mangerai mangerà mangeremo mangerete mangeranno|cercare pres cerco cerchi cerca cerchiamo cercate cercano|uscire sub esca esca esca usciamo usciate escano
 prendere rem presi prendesti prese prendemmo prendeste presero|fare impf facevo facevi faceva facevamo facevate facevano|essere subimpf fossi fossi fosse fossimo foste fossero|tradurre pres traduco traduci traduce traduciamo traducete traducono
-scegliere pres scelgo scegli sceglie scegliamo scegliete scelgono|venire cond verrei verresti verrebbe verremmo verreste verrebbero`.split(/[|\n]/);
-for(const line of forms){const [v,t,...f]=line.split(' ');assert.deepEqual(italian.read(`[0,1,2,3,4,5].map(i=>form('${v}','${t}',i))`),f,v+' '+t)}
-for(const [v,t,i,f] of [['alzarsi','pp',0,'mi sono alzato/a'],['alzarsi','cmd',1,'alzati'],['alzarsi','neg',1,'non alzarti'],['alzarsi','cmd',3,'alziamoci'],['andare','pp',5,'sono andati/e'],['fare','pp',2,'ha fatto'],['parlare','neg',1,'non parlare'],['dire','cmd',1,"di'"],['piovere','pres',0,''],['potere','cmd',1,''],['vedere','part',0,'visto / veduto']])assert.equal(italian.run(`form('${v}','${t}',${i})`),f,v+' '+t);
+scegliere pres scelgo scegli sceglie scegliamo scegliete scelgono|opporsi pres mi+oppongo ti+opponi si+oppone ci+opponiamo vi+opponete si+oppongono|venire cond verrei verresti verrebbe verremmo verreste verrebbero`.split(/[|\n]/);
+for(const line of forms){const [v,t,...f]=line.split(' ').map(x=>x.replace('+',' '));assert.deepEqual(italian.read(`[0,1,2,3,4,5].map(i=>form('${v}','${t}',i))`),f,v+' '+t)}
+for(const [v,t,i,f] of [['alzarsi','pp',0,'mi sono alzato/a'],['alzarsi','cmd',1,'alzati'],['alzarsi','neg',1,'non alzarti'],['alzarsi','cmd',3,'alziamoci'],['andare','pp',5,'sono andati/e'],['fare','pp',2,'ha fatto'],['parlare','neg',1,'non parlare'],['dire','cmd',1,"di'"],['farsi','cmd',1,'fatti'],['distrarsi','pp',0,'mi sono distratto/a'],['opporsi','neg',1,'non opporti'],['mostrare','part',0,'mostrato'],['seppellire','part',0,'sepolto / seppellito'],['nevicare','pres',1,''],['piovere','pres',0,''],['potere','cmd',1,''],['vedere','part',0,'visto / veduto']])assert.equal(italian.run(`form('${v}','${t}',${i})`),f,v+' '+t);
 for(const v of ['parlare','finire','mangiare','pagare','lavarsi'])assert.equal(italian.run(`isIrreg('${v}')`),false,v);
 for(const v of ['essere','sedersi','prendere'])assert.equal(italian.run(`isIrreg('${v}')`),true,v);
 const odd=italian.read("verbs.flatMap(x=>[...STUDY_T.map(t=>t[0]),'ger','part'].flatMap(t=>[0,1,2,3,4,5].map(i=>form(x.v,t,i)).filter(f=>f&&!/^[a-zàèéìòù' \\/]+$/.test(f)||/undefined|  /.test(f)).map(f=>x.v+' '+t+' '+f)))");
 assert.deepEqual(odd,[]);
 for(const [person,f] of [[2,'è andato / ha corso'],[3,'è andata / ha corso'],[4,'è andato/a / ha corso']])assert.equal(italian.run(`agreedForm('è andato/a / ha corso',${person})`),f);
 assert.equal(italian.run("spokenForm('sono andato/a')"),'sono andato');assert.equal(italian.run('spokenForm("di\'")'),'di');
+
+assert.deepEqual(italian.read("['opporre','opporsi','alzare','alzarsi','mostrare'].map(otherForm)"),['opporsi','opporre','alzarsi','alzare','']);
 
 // 2. Every verb has a meaning in every card language, and every family verb is in the list.
 for(const l of ['en','de','fr'])assert.deepEqual(italian.read(`WORDS.filter(v=>!LOCALES.${l}.italian.glosses[v])`),[]);
@@ -51,9 +53,9 @@ for(const lang of ['en','de','fr','it'])for(const android of [false,true]){
 const SPANISH=['history','total','correct','daily','activity','study'],PRACTICE=['deckMode','reviewTenses','familyId','savedVerbs','verbForm','verbPrompt','limit','type','tenses','people','overrides'];
 const part=s=>JSON.stringify([...SPANISH.map(k=>s[k]),...PRACTICE.map(k=>s.settings[k])]);
 const before=part(stored(spanish));
-italian.run("for(let i=0;i<12;i++){flip();rate(i%3>0)}setting('limit',100);toggle('tenses','rem',true);saveVerb('andare');setDeckMode('saved');setGoal(100);setAppearance('theme','dark')");
+italian.run("for(let i=0;i<12;i++){flip();rate(i%3>0)}setting('limit',1500);toggle('tenses','rem',true);saveVerb('andare');setDeckMode('saved');setGoal(100);setAppearance('theme','dark')");
 const after=stored(italian);
-assert.equal(part(after),before);assert.equal(after.italian.total,12);assert.equal(after.italian.settings.limit,100);assert.deepEqual(after.italian.settings.savedVerbs,['andare']);
+assert.equal(part(after),before);assert.equal(after.italian.total,12);assert.equal(after.italian.settings.limit,1500);assert.deepEqual(after.italian.settings.savedVerbs,['andare']);
 assert.equal(after.settings.goal,100);assert.equal(after.settings.theme,'dark');
 // The daily goal is shared, so put it back before comparing today's Spanish activity.
 italian.run('setGoal(50)');
@@ -61,7 +63,7 @@ const back=change(italian,'es');
 assert.equal(back.run('STUDY_LANG'),'es');assert.equal(back.run('verbs.length'),spanish.run('verbs.length'));assert.equal(part(stored(back)),before);
 assert.deepEqual(back.read('state.history'),spanish.read('state.history'));assert.deepEqual(back.read('state.study'),spanish.read('state.study'));
 back.run('flip();rate(true)');
-const again=change(back,'it');assert.equal(again.run('state.total'),12);assert.equal(again.run('state.settings.limit'),100);assert.deepEqual(stored(again).italian.history,after.italian.history);
+const again=change(back,'it');assert.equal(again.run('state.total'),12);assert.equal(again.run('state.settings.limit'),1500);assert.deepEqual(stored(again).italian.history,after.italian.history);
 
 // 5. Backups: one file holds both languages; a backup from before Italian restores Spanish and keeps Italian.
 const restore=async(app,backup)=>{app.run('confirm=()=>true');await app.run(`importProgress({text:async()=>${JSON.stringify(JSON.stringify(backup))}})`);return stored(app)};

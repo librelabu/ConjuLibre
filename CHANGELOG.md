@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- Study Italian (beta): choose Spanish or Italian under Settings > Language. It includes 300 common verbs in ten tenses, with the passato prossimo, reflexive verbs, verb families, a reference of regular endings, and meanings in English, German and French.
+- Study Italian (beta): choose Spanish or Italian under Settings > Language. It includes 2,000 common verbs in ten tenses, with the passato prossimo, reflexive verbs, verb families, a reference of regular endings, and meanings in English, German and French.
 - Progress, decks and practice settings are kept separately for each studied language. One backup holds both, and older backups still work.
 - The Android app can read Italian answers aloud if an offline Italian voice is installed.
 

@@ -7,7 +7,7 @@ const STUDY_TAG=STUDY_LANG==='it'?'it-IT':'es-ES';
 // What a backup may contain for each language, whichever one is in use.
 const STUDY_CONTENT={
  es:{verbs:new Set([...WORDS,...[...PRONOMINAL_VARIANTS].map(v=>v+'se')]),tenses:new Set(T.map(t=>t[0])),people:12,limits:[50,100,200,300,500,1000,1500,2000]},
- it:{verbs:new Set(ITALIAN_DATA.verbs.map(v=>v[0])),tenses:new Set(ITALIAN_DATA.tenses.map(t=>t[0])),people:8,limits:[50,100,200,300]}
+ it:{verbs:new Set(ITALIAN_DATA.verbs.map(v=>v[0])),tenses:new Set(ITALIAN_DATA.tenses.map(t=>t[0])),people:8,limits:[50,100,200,300,500,1000,1500,2000]}
 };
 if(STUDY_LANG==='it'){
  const fill=(list,items)=>list.splice(0,list.length,...items);
