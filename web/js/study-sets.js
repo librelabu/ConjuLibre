@@ -23,7 +23,9 @@ function vocabularyCards(deck){
  return deck.cards.map(([n,front,back,note=''])=>({id:'v-'+n,front,back:meanings?.[n]||back,hint:'',note:notes?.[n]||note,lang:meanings?.[n]?cardLang:'en'}));
 }
 const VOCAB_CARDS=Object.fromEntries(Object.entries(VOCAB_BY_ID).map(([id,d])=>[id,vocabularyCards(d)]));
-const isVocab=id=>Object.hasOwn(VOCAB_BY_ID,id),vocabIds=()=>Object.keys(VOCAB_BY_ID);
+const isVocab=id=>Object.hasOwn(VOCAB_BY_ID,id);
+// Easiest level first; decks of one level keep their order.
+const vocabIds=()=>Object.keys(VOCAB_BY_ID).sort((a,b)=>DECK_LEVELS.indexOf(VOCAB_BY_ID[a].level)-DECK_LEVELS.indexOf(VOCAB_BY_ID[b].level));
 const MAX_CSV_BYTES=4*1024*1024,MAX_DECKS=200,MAX_DECK_CARDS=2000,MAX_TOTAL_CARDS=5000,MAX_TEXT_CHARS=1000000;
 const DECK_LEVELS=['A1','A2','B1','B2','C1','C2'];
 // Only a known level is stored, so decks without one stay as they were.

@@ -31,6 +31,8 @@ assert(Object.values(translated(app)).every(x=>x.meanings));
 // The list filters by level and by name, ignoring accents and case.
 const rows=()=>app.node('vocabularyRows').innerHTML,count=()=>rows().split('<button').length-1;
 app.run("openStudyView('hub');openStudyView('vocabulary')");assert.equal(count(),decks.length);
+// Decks are listed from the easiest level to the hardest, in both studied languages.
+const shown=()=>[...rows().matchAll(/>([ABC][12])</g)].map(m=>m[1]);assert.equal(shown().length,decks.length);assert.deepEqual(shown(),shown().sort());
 app.run("setVocabLevel('A1')");assert.equal(count(),decks.filter(d=>d.level==='A1').length);assert(!rows().includes('>A2<'));
 app.run("setVocabLevel('');vocabQuery='WEATHER';vocabularyRows()");assert.equal(count(),1);app.run("vocabQuery='zzz';vocabularyRows()");assert(rows().includes('No decks match'));app.run("vocabQuery=''");
 // Spanish comes first, and the direction can be switched.
@@ -58,7 +60,7 @@ const spanish={LOCALES:{es:{}}};vm.runInNewContext(read('locales/es/italian-voca
 checkDecks(italian,require('./fixtures/italian-vocabulary-ids.json'),own);
 for(const l of ['de','fr','es'])assert(own[l].meanings,l);
 assert(italian.every(d=>d.id.startsWith('it-')));assert(!italian.some(d=>decks.some(x=>x.id===d.id)));
-app.run("openStudyView('hub')");assert(html().includes("openStudyView('vocabulary')"));app.run("openStudyView('vocabulary')");assert.equal(count(),italian.length);
+app.run("openStudyView('hub')");assert(html().includes("openStudyView('vocabulary')"));app.run("openStudyView('vocabulary')");assert.equal(count(),italian.length);assert.equal(shown().length,italian.length);assert.deepEqual(shown(),shown().sort());
 const IT='vocab:it-weather-seasons';app.run(`chooseStudySet('${IT}');genericCard=setCards('${IT}').find(c=>c.front==='la neve');flipGeneric()`);
 assert(html().includes('snow')&&html().includes('IT → EN'));assert.match(html(),/generic-front [^>]*lang="it"/);assert.match(html(),/solution-word [^>]*lang="en"/);
 app.run("setLanguage('cardLanguage','de')");assert(html().includes('Schnee')&&html().includes('IT → DE'));
