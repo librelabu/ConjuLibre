@@ -2,6 +2,8 @@
 
 ## Unreleased
 - Use the app in Spanish (beta), and study Italian with Spanish meanings and explanations. While you study Spanish, card meanings stay in English, German, French or Italian.
+- Vocabulary for studying Italian: 74 included decks with 2,891 words and phrases, from A1 to B2. Meanings are in English, German, French and Spanish.
+- Vocabulary decks are listed by level, from A1 to B2.
 
 ## 1.7.0
 - New look: a teal, pink and purple app icon, and matching colours in the System, Light and Dark themes. Other themes and saved themes are unchanged.
