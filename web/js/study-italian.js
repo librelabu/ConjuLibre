@@ -8,5 +8,5 @@ if(STUDY_LANG==='it'){
  fill(STUDY_PEOPLE,P.map((_,i)=>i));STUDY_PEOPLE_IDS.clear();STUDY_PEOPLE.forEach(i=>STUDY_PEOPLE_IDS.add(i));
  normalizePeople=people=>Array.isArray(people)?[...new Set(people.filter(i=>STUDY_PEOPLE_IDS.has(i)))]:[...STUDY_PEOPLE];
  ITALIAN.setAuxiliaries(Object.fromEntries(ITALIAN_DATA.verbs.map(([v,aux])=>[v,aux||'a'])));
- form=ITALIAN.form;expected=ITALIAN.expected;isIrreg=ITALIAN.isIrregular;regular=ITALIAN.form;raw=ITALIAN.form;
+ form=ITALIAN.form;expected=ITALIAN.expected;isIrreg=ITALIAN.isIrregular;
 }

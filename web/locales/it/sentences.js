@@ -26,7 +26,7 @@
  const JOIN={di:'del',a:'al',da:'dal',in:'nel',su:'sul'};
  const contract=s=>s.replace(/(^| )(di|a|da|in|su) (il |lo |la |l’|i |gli |le )/,(_,gap,p,article)=>{const base=JOIN[p].slice(0,-1);return gap+{'il ':base+'l ','lo ':base+'llo ','la ':base+'lla ','l’':base+'ll’','i ':base+'i ','gli ':base+'gli ','le ':base+'lle '}[article]});
  LOCALES.it.examples={
-  forms,nouns:{},phrases:{},
+  forms,contract,nouns:{},phrases:{},
   sentence(tense,{phrase,object,companion,subject,steady,unwanted,liking}){
    if(!phrase.includes('_')&&(/^mettere (?:in |a |al |alle |all’)/.test(phrase)||/^rendere (?!omaggio)/.test(phrase))&&!/ (?:a|di|su|di)$/.test(phrase))phrase=phrase.replace(' ',' _ ');
    // "mi piacere": the thing liked is the subject.

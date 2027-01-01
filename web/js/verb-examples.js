@@ -1,6 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Example sentences for each verb page. The Spanish form always comes from the conjugation model.
+// Example sentences for each verb page. The studied form always comes from the conjugation model.
 // See data/verb-examples.js for how each verb gets its sentence ending.
+// Each studied language supplies its own sentence endings, nouns and sentence builder; verb-examples-it.js replaces
+// these with Italian. `tenses` names the tense to translate with, where the languages in locales/ use another ID.
+const EXAMPLE_STUDY={
+ lines:VERB_EXAMPLES,own:OWN_EXAMPLES,sentence:(v,t,spec)=>spanishExample(v,t,spec),tenses:{},
+ translations:language=>LOCALES[language].examples,gloss:(v,language)=>spanishGloss(v,language)
+};
 const EXAMPLE_FRAMES={
  pres:'Hoy {}.',pret:'Ayer {}.',impf:'Mientras {}, sonó el teléfono.',fut:'Mañana {}.',cond:'En esa situación, {}.',
  sub:'Es posible que {}.',subra:'Si {}, te lo diría.',subse:'Nadie esperaba que {}.',subf:'Si {}, se aplicará esta norma.',cmd:'{}.',neg:'{}.',inf:'{}.',ger:'{}.',part:'{}.'
@@ -8,7 +14,7 @@ const EXAMPLE_FRAMES={
 const upperFirst=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const verbExample={};
 function exampleSpec(v){
- const line=VERB_EXAMPLES[v];if(!line)return null;
+ const line=EXAMPLE_STUDY.lines[v];if(!line)return null;
  if(verbExample[v])return verbExample[v];
  let [text,flags='']=line.split('/'),subject=null;
  if(text.startsWith('T:')){const at=text.indexOf('+');subject=at<0?text.slice(2):text.slice(2,at);text=at<0?'':text.slice(at+1)}
@@ -36,25 +42,26 @@ function spanishExample(v,t,spec){
  const frame=t==='impf'&&spec.steady?'Antes {}.':EXAMPLE_FRAMES[t];
  return upperFirst(frame.replace('{}',()=>text));
 }
+function spanishGloss(v,language){
+ const base=baseVerb(v),g=language==='en'?{glosses:GLOSSES,pronominal:PRON_FORMS}:LOCALES[language];
+ return (v!==base&&PRONOMINAL_VARIANTS.has(base)?g.pronominal?.[base]?.[1]:g.glosses?.[base])||'';
+}
 // The first sense of a verb is its default translation; a language can choose a better one for the example.
 function examplePhrase(v,language){
- const own=LOCALES[language].examples.phrases[v];if(own)return own;
- const base=baseVerb(v),g=language==='en'?{glosses:GLOSSES,pronominal:PRON_FORMS}:LOCALES[language];
- const gloss=(v!==base&&PRONOMINAL_VARIANTS.has(base)?g.pronominal?.[base]?.[1]:g.glosses?.[base])||'';
- return gloss.split(';')[0].replace(/ ?\([^)]*\)/g,'').trim();
+ return EXAMPLE_STUDY.translations(language).phrases[v]||EXAMPLE_STUDY.gloss(v,language).split(';')[0].replace(/ ?\([^)]*\)/g,'').trim();
 }
-// Returns [Spanish, translation], or null where the verb is not normally used in that form.
+// Returns [studied language, translation], or null where the verb is not normally used in that form.
 function exampleFor(v,t){
- const language=LOCALES[cardLang].examples?cardLang:'en',examples=LOCALES[language].examples;
- const own=OWN_EXAMPLES[v];
- if(own)return own[t]?[own[t],examples.own?.[v]?.[t]||LOCALES.en.examples.own[v][t]]:null;
+ const language=LOCALES[cardLang].examples&&cardLang!==STUDY_LANG?cardLang:'en',examples=EXAMPLE_STUDY.translations(language);
+ const own=EXAMPLE_STUDY.own[v];
+ if(own)return own[t]?[own[t],examples.own?.[v]?.[t]||EXAMPLE_STUDY.translations('en').own[v][t]]:null;
  const spec=exampleSpec(v);
  if(!spec||spec.noCommand&&(t==='cmd'||t==='neg'))return null;
- const spanish=spanishExample(v,t,spec);if(!spanish)return null;
+ const studied=EXAMPLE_STUDY.sentence(v,t,spec);if(!studied)return null;
  const noun=id=>(examples.nouns[id]??''),object=noun(spec.noun);
  const thing=spec.subject&&(spec.subject==='_'?'_':noun(spec.subject));
- // "Me gusta la película": the thing liked becomes the object in the other languages, except in Italian.
- const phrase=examplePhrase(v,language),swap=spec.liking&&!/^mi /.test(phrase);
+ // "Me gusta la película": the thing liked becomes the object, except in Italian and Spanish ("mi piacere", "me gustar").
+ const phrase=examplePhrase(v,language),swap=spec.liking&&!/^m[ie] /.test(phrase);
  const companion=spec.preposition==='con'?object:'';
- return [spanish,upperFirst(examples.sentence(t,{phrase,object:swap?(/dolor|have a|avoir mal|avere mal|haben$/.test(phrase)?'':thing):companion?'':object,companion,subject:swap?null:thing,steady:spec.steady,unwanted:spec.unwanted&&!spec.liking,liking:spec.liking}))];
+ return [studied,upperFirst(examples.sentence(EXAMPLE_STUDY.tenses[t]||t,{phrase,object:swap?(/dolor|have a|avoir mal|avere mal|haben$/.test(phrase)?'':thing):companion?'':object,companion,subject:swap?null:thing,steady:spec.steady,unwanted:spec.unwanted&&!spec.liking,liking:spec.liking}))];
 }

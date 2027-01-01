@@ -2055,6 +2055,34 @@ notes:{
  "part": [
   "Sert à former le passé composé et s’emploie comme adjectif.",
   "La porte est fermée."
+ ],
+ "prog": [
+  "Stare + gérondif décrit une action en cours. Seuls le présent et l’imparfait de stare sont courants ; le gérondif ne change pas.",
+  "Je suis en train de travailler. / J’étais en train de travailler."
+ ],
+ "trap": [
+  "Pour une action achevée avant un autre événement passé.",
+  "J’étais déjà sorti quand tu as appelé."
+ ],
+ "traprem": [
+  "Rare et littéraire. Après quando, dopo che ou appena, pour une action achevée juste avant une autre au passato remoto.",
+  "Quand il eut fini, il sortit."
+ ],
+ "futa": [
+  "Pour une action achevée à un moment du futur, ou une supposition sur le passé.",
+  "À huit heures, j’aurai fini."
+ ],
+ "condp": [
+  "Pour une conséquence passée qui ne s’est pas réalisée, et pour le futur vu du passé : ha detto che sarebbe venuto.",
+  "J’y serais allé si j’avais pu."
+ ],
+ "subp": [
+  "Pour un événement achevé, après un verbe principal au présent ou au futur qui demande le subjonctif.",
+  "Je suis content que tu sois venu."
+ ],
+ "subtrap": [
+  "Pour un événement antérieur après un verbe principal au passé, et pour une condition irréelle dans le passé.",
+  "Si j’avais étudié, j’aurais réussi l’examen."
  ]
 },
 regularRules:{
@@ -2089,7 +2117,15 @@ families:{
  "ciare": "Orthographe · -ciare, -giare"
 },
 tenses:{"pres": "Présent", "pp": "Passé composé", "impf": "Imparfait", "rem": "Passé simple", "fut": "Futur", "cond": "Conditionnel", "sub": "Subjonctif présent", "subimpf": "Subjonctif imparfait", "cmd": "Impératif affirmatif", "neg": "Impératif négatif"},
+compounds:{"trap": "Plus-que-parfait", "traprem": "Passé antérieur", "futa": "Futur antérieur", "condp": "Conditionnel passé", "subp": "Subjonctif passé", "subtrap": "Subjonctif plus-que-parfait"},
 messages:{
+ "progressive.explain": "Utilise le présent ou l’imparfait de stare ci-dessous avec le gérondif de n’importe quel verbe. Il n’y a pas de cartes séparées.",
+ "progressive.hint": "stare + gérondif",
+ "perfect.formula": "{tense} de avere ou essere + participe",
+ "perfect.explain": "Conjugue avere ou essere au temps simple indiqué, puis ajoute un participe passé. Avec essere, le participe s’accorde avec le sujet. Le passato prossimo de chaque verbe montre son auxiliaire. Ces temps sont présentés ici à titre de référence.",
+ "perfect.hint": "avere / essere + participe",
+ "perfect.title": "Temps composés",
+ "reference.patternsHint": "Terminaisons : {language} → italien",
  "app.title": "ConjuLibre — Conjugaison italienne",
  "voice.android": "Installe ou sélectionne une voix italienne hors ligne dans les paramètres de synthèse vocale d’Android.",
  "voice.missing": "Aucune voix italienne locale disponible. Installe-en une dans les paramètres de l’appareil.",
@@ -2105,7 +2141,7 @@ messages:{
  "settings.frequencyHint": "Choisis l’étendue de la pratique normale. Cette limite ne s’applique pas aux favoris, aux paires difficiles ni aux familles de verbes, mais elle s’applique aux temps difficiles. Les verbes sont classés selon leur fréquence dans les sous-titres de films et de séries.",
  "settings.typeHint": "Irrégulier : au moins une forme diffère du modèle régulier. Les verbes avec -isc- et les changements d’orthographe réguliers comptent comme réguliers.",
  "settings.formHint": "Les verbes réfléchis comme alzarsi ont leurs propres sens et priorités.",
- "settings.tensesHint": "Le passé composé comprend l’auxiliaire. Les autres temps composés ne sont pas encore proposés.",
+ "settings.tensesHint": "Temps simples et passato prossimo. Les autres temps composés et stare + gérondif sont expliqués dans la liste des verbes, sans cartes séparées.",
  "settings.promptSpanish": "Italien seulement",
  "settings.limitAll": "Les 2 000",
  "settings.formPronominal": "Avec -si",
@@ -2114,6 +2150,6 @@ messages:{
  "about.accuracyText": "Les règles de conjugaison de l’app ont été comparées à {engine}Morph-it!{/engine}, et les différences pour les verbes proposés ont été examinées. Le passé composé, les formes réfléchies et les traductions n’ont pas été vérifiés de façon indépendante. L’étude de l’italien reste en bêta jusqu’à sa relecture par une personne qui parle couramment.",
  "appearance.speech": "Prononciation (italien)",
  "appearance.speechHint": "Le haut-parleur apparaît avec la réponse si l’appareil prend en charge la synthèse vocale. Une voix italienne locale doit être installée.",
- "language.cardsHint": "Sens des verbes et explications. Les verbes, les formes et les exemples restent toujours en italien."
+ "language.cardsHint": "Sens des verbes, cartes de grammaire et explications. Les verbes, formes et exemples italiens restent toujours en italien."
 }
 };

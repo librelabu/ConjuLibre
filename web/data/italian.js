@@ -17,6 +17,17 @@ tenses:[
  ["cmd", "Affirmative imperative", "Imperativo affermativo", "Imperative"],
  ["neg", "Negative imperative", "Imperativo negativo", "Imperative"]
 ],
+// Compound tenses shown in the library only: [id, English name, Italian name, tense of avere or essere].
+compounds:[
+ ["trap", "Pluperfect", "Trapassato prossimo", "impf"],
+ ["traprem", "Past anterior", "Trapassato remoto", "rem"],
+ ["futa", "Future perfect", "Futuro anteriore", "fut"],
+ ["condp", "Conditional perfect", "Condizionale passato", "cond"],
+ ["subp", "Perfect subjunctive", "Congiuntivo passato", "sub"],
+ ["subtrap", "Pluperfect subjunctive", "Congiuntivo trapassato", "subimpf"]
+],
+// Italian examples for the grammar sections, the same in every app language.
+sectionHints:{grammar:"Essere/stare, sapere/conoscere, di/da/a",constructions:"Stare per, finire di, riuscire a…",prepositions:"Dipendere da, pensare a, cercare di…"},
 examples:{
  "pres": "Abito a Roma.",
  "pp": "Ieri ho comprato un libro.",
@@ -30,7 +41,14 @@ examples:{
  "neg": "Non parlare così forte!",
  "inf": "Voglio imparare l’italiano.",
  "ger": "Sto leggendo un libro.",
- "part": "La porta è chiusa."
+ "part": "La porta è chiusa.",
+ "prog": "Sto lavorando. / Stavo lavorando.",
+ "trap": "Ero già uscito quando hai chiamato.",
+ "traprem": "Quando ebbe finito, uscì.",
+ "futa": "Per le otto avrò finito.",
+ "condp": "Sarei andato se avessi potuto.",
+ "subp": "Sono contento che tu sia venuto.",
+ "subtrap": "Se avessi studiato, avrei superato l’esame."
 },
 families:{
  "tenere":["tenere", "tenersi", "ottenere", "mantenere", "appartenere", "sostenere", "ritenere", "ritenersi", "contenere", "trattenere", "trattenersi", "intrattenere", "intrattenersi", "astenersi", "detenere"],

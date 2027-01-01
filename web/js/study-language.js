@@ -18,14 +18,21 @@ if(STUDY_LANG==='it'){
  swap(GLOSSES,en.glosses);swap(PRON_FORMS,{});
  swap(NOTES,Object.fromEntries(Object.entries(en.notes).map(([id,[use,meaning]])=>[id,[use,ITALIAN_DATA.examples[id],meaning]])));
  swap(REGULAR_RULES,en.regularRules);
- // There are no Italian grammar cards yet.
- for(const list of [REGULAR_EXTRA,REFERENCE_DATA,GRAMMAR_GROUPS])fill(list,[]);fill(VOCABULARY,en.vocabulary);swap(USAGE_CLOZE,{});
+ // Grammar sets and sections are the ones Spanish has, with Italian topics.
+ fill(REGULAR_EXTRA,en.regularExtra);fill(VOCABULARY,en.vocabulary);
+ const hints=ITALIAN_DATA.sectionHints;
+ fill(REFERENCE_DATA,en.reference.map(([id,title,hint,topics])=>[id,title,hints[id]||hint,topics]));
+ // A fill-in card takes its prompt and answer from one of the topic's examples.
+ const topicAt=Object.fromEntries(REFERENCE_DATA.flatMap(([id,,,topics])=>topics.map(t=>[id+':'+t[4],t])));
+ swap(USAGE_CLOZE,Object.fromEntries(Object.entries(en.cloze).map(([id,[gap,n]])=>{const [answer,prompt]=topicAt[id][2][n];return [id,[prompt,gap,answer]]})));
  fill(FAMILIES,Object.entries(ITALIAN_DATA.families).map(([id,verbs])=>({id,title:en.families[id],note:en.familyNotes[id],verbs})));
  swap(familyById,Object.fromEntries(FAMILIES.map(f=>[f.id,f])));
  for(const locale of Object.values(LOCALES)){
   const own=locale.italian;if(!own)continue;
   Object.assign(locale.messages,own.messages);
-  Object.assign(locale,{glosses:own.glosses,pronominal:{},notes:own.notes,regularRules:own.regularRules,regularExtra:undefined,patterns:undefined,vocabulary:own.vocabulary,families:own.families,familyNotes:own.familyNotes,tenses:own.tenses,moods:own.moods||locale.moods});
+  const sections=locale.sections&&Object.fromEntries(Object.entries(locale.sections).map(([id,[title,hint]])=>[id,[title,hints[id]||hint]]));
+  const cloze=own.topics&&Object.fromEntries(Object.entries(en.cloze).map(([id,[,n]])=>[id,own.topics[id][3][n]]));
+  Object.assign(locale,{sections,cloze,glosses:own.glosses,pronominal:{},notes:own.notes,regularRules:own.regularRules,regularExtra:own.regularExtra,patterns:own.patterns,topics:own.topics,vocabulary:own.vocabulary,families:own.families,familyNotes:own.familyNotes,tenses:own.tenses,moods:own.moods||locale.moods});
  }
 }
 // Progress, decks and practice settings belong to one studied language; everything else is shared.
