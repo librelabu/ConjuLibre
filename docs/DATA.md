@@ -50,7 +50,7 @@ node tools/compare-italian.cjs /path/to/package/dist/verbs.json
 
 ## Included vocabulary decks
 
-`web/locales/en/vocabulary.js` holds 74 Spanish vocabulary decks with English meanings and a CEFR level for each deck, written with the help of AI (ChatGPT) for this project. Corrections are welcome. The levels are a guide, not an official classification. Deck names are translated in `web/locales/<id>/vocabulary.js` (beta); the meanings are not translated yet. Deck IDs and card numbers are permanent because saved progress refers to them; `tests/vocabulary.cjs` checks them.
+`web/locales/en/vocabulary.js` holds 74 Spanish vocabulary decks with English meanings and a CEFR level for each deck, written with the help of AI (ChatGPT) for this project. Corrections are welcome. The levels are a guide, not an official classification. `web/locales/<id>/vocabulary.js` translates the deck names, meanings and notes into German, French and Italian. These translations were also written with AI and are beta until a fluent speaker has reviewed them. Deck IDs and card numbers are permanent because saved progress refers to them; `tests/vocabulary.cjs` checks them.
 
 ## Typography and visual themes
 

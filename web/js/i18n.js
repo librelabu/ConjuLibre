@@ -52,7 +52,7 @@ function localizeContent(){
  T.forEach((t,i)=>{const source=ENGLISH.T[i];t[1]=app.tenses?.[t[0]]||source[1];t[3]=app.moods?.[source[3]]||source[3]});
  TOUR.forEach((_,i)=>{TOUR[i]=app.tour?.[i]||ENGLISH.TOUR[i]});
  GRAMMAR_GROUPS.forEach((g,i)=>{g.name=app.groups?.[g.id]||ENGLISH.GRAMMAR_GROUPS[i].name});
- VOCABULARY.forEach((d,i)=>{d.name=app.vocabulary?.[d.id]||ENGLISH.VOCABULARY[i]});
+ VOCABULARY.forEach((d,i)=>{d.name=app.vocabulary?.names?.[d.id]||ENGLISH.VOCABULARY[i]});
  FAMILIES.forEach((f,i)=>{const source=ENGLISH.FAMILIES[i];f.title=app.families?.[f.id]||source.title;f.note=cards.familyNotes?.[f.id]||source.note});
  for(const [id,[use,example,meaning]] of Object.entries(ENGLISH.NOTES)){const own=cards.notes?.[id];NOTES[id]=[own?.[0]||use,example,own?.[1]||meaning]}
  for(const [id,rule] of Object.entries(ENGLISH.REGULAR_RULES))REGULAR_RULES[id]=cards.regularRules?.[id]||rule;
@@ -70,6 +70,7 @@ function localizeContent(){
  REGULAR_TOPICS.splice(0,REGULAR_TOPICS.length,...regularTopics());
  refById.regular[1]=tr('regular.title');refById.regular[2]=tr('regular.hint');
  for(const [id,g] of Object.entries(GRAMMAR_BY_ID))BUILTIN_CARDS[id]=grammarCards(g);
+ for(const [id,d] of Object.entries(VOCAB_BY_ID))VOCAB_CARDS[id]=vocabularyCards(d);
  if(genericCard)genericCard=allSetCards(activeSet).find(c=>c.id===genericCard.id)||null;
  for(const x of verbs)Object.assign(x,verbSense(x.v));
 }

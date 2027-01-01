@@ -17,7 +17,12 @@ function grammarCards(group){
 const BUILTIN_CARDS=Object.fromEntries(Object.entries(GRAMMAR_BY_ID).map(([id,g])=>[id,grammarCards(g)]));
 // Included vocabulary decks. They are not stored with the learner's own decks; only their progress is.
 const VOCAB_BY_ID=Object.fromEntries(VOCABULARY.map(d=>['vocab:'+d.id,d]));
-const VOCAB_CARDS=Object.fromEntries(Object.entries(VOCAB_BY_ID).map(([id,d])=>[id,d.cards.map(([n,front,back,note=''])=>({id:'v-'+n,front,back,hint:'',note}))]));
+// Meanings and notes follow the card language. A card that is not translated stays in English.
+function vocabularyCards(deck){
+ const own=LOCALES[cardLang].vocabulary,meanings=own?.meanings?.[deck.id],notes=own?.notes?.[deck.id];
+ return deck.cards.map(([n,front,back,note=''])=>({id:'v-'+n,front,back:meanings?.[n]||back,hint:'',note:notes?.[n]||note,lang:meanings?.[n]?cardLang:'en'}));
+}
+const VOCAB_CARDS=Object.fromEntries(Object.entries(VOCAB_BY_ID).map(([id,d])=>[id,vocabularyCards(d)]));
 const isVocab=id=>Object.hasOwn(VOCAB_BY_ID,id),vocabIds=()=>Object.keys(VOCAB_BY_ID);
 const MAX_CSV_BYTES=4*1024*1024,MAX_DECKS=200,MAX_DECK_CARDS=2000,MAX_TOTAL_CARDS=5000,MAX_TEXT_CHARS=1000000;
 const DECK_LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -210,7 +215,7 @@ function renderStudyDirectory(){
 function studiedCards(id){return Object.values(track(id).cards).filter(h=>h.known+h.missed>0).length}
 function renderVocabulary(){
  const levels=DECK_LEVELS.filter(l=>VOCABULARY.some(d=>d.level===l));
- main.innerHTML=studyBack()+`<h1>${trh('set.vocabulary')}</h1>${cardLang==='en'?'':`<p class="muted">${trh('vocabulary.english')}</p>`}<input class="search" type="search" placeholder="${trh('deck.searchHint')}" aria-label="${trh('deck.search')}" value="${H(vocabQuery)}" oninput="vocabQuery=this.value;vocabularyRows()"><div class="level-filter" role="group" aria-label="${trh('deck.level')}">${['',...levels].map(l=>`<button class="opt" id="vocab-level-${l}" aria-pressed="${vocabLevel===l}" onclick="setVocabLevel('${l}')">${l||trh('common.all')}</button>`).join('')}</div><div class="list ref-list" id="vocabularyRows"></div>`;
+ main.innerHTML=studyBack()+`<h1>${trh('set.vocabulary')}</h1><input class="search" type="search" placeholder="${trh('deck.searchHint')}" aria-label="${trh('deck.search')}" value="${H(vocabQuery)}" oninput="vocabQuery=this.value;vocabularyRows()"><div class="level-filter" role="group" aria-label="${trh('deck.level')}">${['',...levels].map(l=>`<button class="opt" id="vocab-level-${l}" aria-pressed="${vocabLevel===l}" onclick="setVocabLevel('${l}')">${l||trh('common.all')}</button>`).join('')}</div><div class="list ref-list" id="vocabularyRows"></div>`;
  vocabularyRows();
 }
 function setVocabLevel(level){vocabLevel=level;renderVocabulary();document.getElementById('vocab-level-'+level)?.focus({preventScroll:true})}
@@ -251,7 +256,7 @@ function switchDirection(){
 }
 function directionHTML(){
  if(!reversibleSet(activeSet))return '';
- const rev=reversedSet(activeSet),vocab=isVocab(activeSet),builtIn=!!GRAMMAR_BY_ID[activeSet],label=vocab?(rev?'EN → ES':'ES → EN'):builtIn?(rev?'ES → '+cardLang.toUpperCase():cardLang.toUpperCase()+' → ES'):(rev?tr('direction.backFront'):tr('direction.frontBack'));
+ const rev=reversedSet(activeSet),vocab=isVocab(activeSet),builtIn=!!GRAMMAR_BY_ID[activeSet],label=vocab||builtIn?(rev===vocab?cardLang.toUpperCase()+' → ES':'ES → '+cardLang.toUpperCase()):(rev?tr('direction.backFront'):tr('direction.frontBack'));
  return '<button class="focus-direction" onclick="switchDirection()" aria-label="'+trh('direction.current',{order:label})+'" title="'+trh('direction.switch')+'"><span aria-hidden="true">⇄</span> '+H(label)+'</button>';
 }
 function renderGenericStudy(){
@@ -259,8 +264,7 @@ function renderGenericStudy(){
  main.dataset.hasCard=String(!!genericCard);let c=genericCard;
  if(!c){main.innerHTML=genericGoalHTML()+'<section class="panel"><h2>'+trh('empty.cards')+'</h2><p class="muted">'+trh('empty.cardsHint')+'</p><button class="small" onclick="openStudyView(\'hub\')">'+trh('empty.choose')+'</button></section>';return}
  const sides=genericSides(c),reversed=reversedSet(activeSet),builtIn=!!c.section,vocab=isVocab(activeSet),spanishFront=vocab?!reversed:builtIn&&reversed;
- // Included vocabulary has English meanings in every card language for now.
- const meaningLang=vocab?'en':cardLang;
+ const meaningLang=vocab?c.lang:cardLang;
  const gap=builtIn&&c.hint.includes('___');
  const frontLang=builtIn||vocab?` lang="${spanishFront?'es':meaningLang}"`:'',backLang=builtIn||vocab?` lang="${spanishFront?meaningLang:'es'}"`:'';
  const ref=builtIn?`<button class="focus-reference" aria-label="${trh('card.openGrammar')}" title="${trh('card.openGrammar')}" onclick="openReference('${c.section}',${c.topicIndex})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg></button>`:'';

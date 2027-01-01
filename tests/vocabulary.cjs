@@ -14,8 +14,15 @@ for(const d of decks){
  for(const [n,es,en,note] of d.cards){assert(Number.isInteger(n)&&n>0&&n<10000);for(const t of note===undefined?[es,en]:[es,en,note])assert(t&&t===t.trim()&&t.length<=500,d.id+' '+n)}
 }
 for(const [id,cards] of Object.entries(released)){const d=decks.find(d=>d.id===id);assert(d,'Released deck is missing: '+id);const have=new Map(d.cards.map(c=>[c[0],c[1]]));for(const [n,es] of cards)assert(have.has(n),'Released card is missing: '+id+' '+n+' '+es)}
-// Every language names every deck.
-assert.deepEqual(app.read("Object.entries(LOCALES).filter(([l,x])=>l!=='en'&&JSON.stringify(Object.keys(x.vocabulary))!==JSON.stringify(VOCABULARY.map(d=>d.id))).map(x=>x[0])"),[]);
+// Every language translates every deck name, meaning and note, and nothing else.
+const shape=(decks,pick)=>Object.fromEntries(decks.map(d=>[d.id,pick(d)]).filter(([,n])=>n.length)),keys=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,Object.keys(v).map(Number)]));
+for(const l of app.read('Object.keys(LOCALES)').filter(l=>l!=='en')){
+ const own=app.read(`LOCALES.${l}.vocabulary`);
+ assert.deepEqual(Object.keys(own.names),decks.map(d=>d.id),l);
+ assert.deepEqual(keys(own.meanings),shape(decks,d=>d.cards.map(c=>c[0]).sort((a,b)=>a-b)),l+' meanings');
+ assert.deepEqual(keys(own.notes),shape(decks,d=>d.cards.filter(c=>c[3]).map(c=>c[0]).sort((a,b)=>a-b)),l+' notes');
+ for(const group of [own.names,...Object.values(own.meanings),...Object.values(own.notes)])for(const t of Object.values(group))assert(t&&t===t.trim()&&t.length<=500,l+' '+t);
+}
 // The list filters by level and by name, ignoring accents and case.
 const rows=()=>app.node('vocabularyRows').innerHTML,count=()=>rows().split('<button').length-1;
 app.run("openStudyView('hub');openStudyView('vocabulary')");assert.equal(count(),decks.length);
@@ -34,9 +41,11 @@ app=open(saved);assert.deepEqual(Object.keys(app.read('state.study.progress')[ID
 app.run("openStudyView('hub')");assert(html().includes('practiceLastStudiedVocabulary'));
 app.run("nav('history');setHistoryScope('vocabulary')");assert(html().includes('Weather &amp; Seasons'));assert(!html().includes('history-archive-toggle'));
 app.run(`selectHistoryDeck('${ID}')`);assert(html().includes('Card rankings'));
-// Other card languages are told that meanings are in English. Deck names follow the app language.
+// Deck names follow the app language and meanings the card language; changing it keeps the card and its progress.
 app=open({...profile(),settings:{...profile().settings,appLanguage:'de',cardLanguage:'de'}});app.run("openStudyView('vocabulary')");
-assert(html().includes('nur auf Englisch'));assert(rows().includes('Wetter und Jahreszeiten'));app.run("setLanguage('appLanguage','en')");assert(rows().includes('Weather &amp; Seasons'));
+assert(rows().includes('Wetter und Jahreszeiten'));app.run("setLanguage('appLanguage','en')");assert(rows().includes('Weather &amp; Seasons'));
+app.run(`chooseStudySet('${ID}');genericCard=setCards('${ID}').find(c=>c.front==='la nieve');flipGeneric()`);assert(html().includes('Schnee')&&html().includes('ES → DE'));assert.match(html(),/solution-word [^>]*lang="de"/);
+for(const [l,word] of [['fr','neige'],['it','neve'],['en','snow']]){app.run(`setLanguage('cardLanguage','${l}')`);assert.equal(app.run('genericCard.front'),'la nieve');assert(html().includes(word)&&html().includes('ES → '+l.toUpperCase()),l)}
 // Italian study has no vocabulary decks and leaves Spanish progress alone.
 app=open({...saved,studyLanguage:'it'});app.run("openStudyView('hub')");assert(!html().includes("openStudyView('vocabulary')"));app.run("nav('history')");assert(!html().includes("setHistoryScope('vocabulary')"));
 app.run('save()');assert.deepEqual(stored(app).study.progress[ID],saved.study.progress[ID]);

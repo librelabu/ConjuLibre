@@ -108,7 +108,6 @@ LOCALES.it={
   "set.vocabulary":"Vocabolario",
   "set.vocabularyHint":"{n} mazzi per livello, da A1 a B2",
   "set.vocabularyName":"Vocabolario: {name}",
-  "vocabulary.english":"Per ora i significati sono solo in inglese.",
   "set.noActive":"Nessun mazzo attivo",
   "set.firstDeck":"Crea il tuo primo mazzo",
   "set.verbsMode":"Coniugazione: {mode}",

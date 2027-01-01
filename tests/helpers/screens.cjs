@@ -42,6 +42,7 @@ function visit(fresh,sets){
  show('empty decks',"studyView='custom';renderStudy()");for(const s of ['verbs','grammar','vocabulary','custom'])show('empty history '+s,`page='history';historyScope='${s}';renderHistory()`);
  app=fresh();
  for(const v of ['grammar','vocabulary','custom','import'])show('study '+v,`page='study';studyView='${v}';renderStudy()`);
+ show('vocabulary card',"chooseStudySet('vocab:contrast-cause-conditions');genericCard=setCards(activeSet).find(c=>c.note);renderGenericStudy()");show('vocabulary revealed','flipGeneric()');show('vocabulary reversed','switchDirection()');app.run('switchDirection()');
  show('archived',"studyView='custom';showArchived=true;renderStudy()");show('deck export',"showArchived=false;renderStudy();document.getElementById('export-custom:d-one').hidden=true;openDeckExport('custom:d-one')");
  for(const [name,id] of [['new',''],['edit','custom:d-one']])show('deck editor '+name,`openDeckEditor('${id}')`);
  show('deck editor extras','showCardExtras(editor.cards[0].key);renderDeckEditor()');show('card removed','removeEditorCard(editor.cards[0].key)');show('card restored','undoDeckChange()');

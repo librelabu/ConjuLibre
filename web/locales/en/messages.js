@@ -100,7 +100,6 @@ LOCALES.en={
   "set.vocabulary":"Vocabulary",
   "set.vocabularyHint":"{n} decks by level, A1 to B2",
   "set.vocabularyName":"Vocabulary: {name}",
-  "vocabulary.english":"Meanings are only in English for now.",
   "set.noActive":"No active decks",
   "set.firstDeck":"Create your first deck",
   "set.verbsMode":"Verb conjugation: {mode}",

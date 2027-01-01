@@ -108,7 +108,6 @@ LOCALES.de={
   "set.vocabulary":"Wortschatz",
   "set.vocabularyHint":"{n} Decks nach Niveau, A1 bis B2",
   "set.vocabularyName":"Wortschatz: {name}",
-  "vocabulary.english":"Die Bedeutungen gibt es vorerst nur auf Englisch.",
   "set.noActive":"Keine aktiven Decks",
   "set.firstDeck":"Erstelle dein erstes Deck",
   "set.verbsMode":"Verbkonjugation: {mode}",

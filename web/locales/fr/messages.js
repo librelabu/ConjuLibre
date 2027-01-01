@@ -108,7 +108,6 @@ LOCALES.fr={
   "set.vocabulary":"Vocabulaire",
   "set.vocabularyHint":"{n} paquets par niveau, de A1 à B2",
   "set.vocabularyName":"Vocabulaire : {name}",
-  "vocabulary.english":"Les significations sont uniquement en anglais pour le moment.",
   "set.noActive":"Aucun paquet actif",
   "set.firstDeck":"Crée ton premier paquet",
   "set.verbsMode":"Conjugaison : {mode}",
