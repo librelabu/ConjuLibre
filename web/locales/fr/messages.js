@@ -611,6 +611,10 @@ LOCALES.fr={
   "custom.fix":"Améliorer le contraste",
 
   "language.title":"Langue",
+  "language.study":"Langue étudiée",
+  "language.studyShort":"J’apprends",
+  "language.studyHint":"La langue que tu pratiques. La progression, les paquets et les réglages de pratique sont séparés pour chaque langue. Les thèmes, l’objectif quotidien et la langue de l’app sont communs.",
+  "language.es":"espagnol",
   "language.app":"Langue de l’app",
   "language.appHint":"Menus, boutons et paramètres.",
   "language.cards":"Langue des cartes",

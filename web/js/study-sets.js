@@ -170,9 +170,9 @@ function renderStudyDirectory(){
   main.innerHTML=studyBack(tr('set.flashcards'))+'<h1>'+trh('set.title')+'</h1>'+studyGroup(
    studyRow(tr('set.verbs'),state.settings.deckMode==='normal'?tr('set.verbsHint'):tr('set.verbsReturn'),state.settings.deckMode==='normal'?"chooseStudySet('verbs')":"resumeNormal()")+
    (['saved','family'].includes(state.settings.deckMode)?studyRow(studySetLabel('verbs'),tr('set.continue'),"chooseStudySet('verbs')"):'')+
-   verbQuickOptions())+studyGroup(
+   verbQuickOptions())+(GRAMMAR_GROUPS.length?studyGroup(
    studyRow(tr('set.grammar'),tr('set.grammarHint'),"openStudyView('grammar')")+
-   grammarQuickOptions())+studyGroup(
+   grammarQuickOptions()):'')+studyGroup(
    studyRow(tr('set.custom'),activeDecks?tr('set.decks',{n:activeDecks}):state.study.decks.length?tr('set.noActive'):tr('set.firstDeck'),"openStudyView('custom')")+
    customQuickOptions())+'<section class="panel">'+launchSelect()+'</section>';
  }else if(studyView==='grammar'){

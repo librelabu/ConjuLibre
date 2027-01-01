@@ -611,6 +611,10 @@ LOCALES.de={
   "custom.fix":"Kontrast verbessern",
 
   "language.title":"Sprache",
+  "language.study":"Lernsprache",
+  "language.studyShort":"Ich lerne",
+  "language.studyHint":"Die Sprache, die du übst. Fortschritt, Decks und Übungseinstellungen werden für jede Sprache getrennt gespeichert. Designs, Tagesziel und App-Sprache gelten für beide.",
+  "language.es":"Spanisch",
   "language.app":"App-Sprache",
   "language.appHint":"Menüs, Schaltflächen und Einstellungen.",
   "language.cards":"Kartensprache",

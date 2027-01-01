@@ -33,6 +33,21 @@ python3 tools/compare-reference.py /path/to/conjugaciones.csv.gz
 
 For reports of errors, include the verb, person, tense, proposed correction and a reliable reference. Prefer primary sources, such as the [RAE dictionary](https://dle.rae.es/). New dataset contributions need documented redistribution terms compatible with their intended use.
 
+## Italian study (beta)
+
+The Italian rules in `web/js/conjugation-it.js`, meanings, notes and examples are original work of this project, written with the help of AI, and have not been reviewed by a fluent speaker.
+
+- **Selection and order:** 2,000 common verbs, including 316 reflexive verbs, chosen by hand from a ranked list, with some useful verbs that are rarer in subtitles. `data/ranking-it.csv` records the order, which also appears in `web/data/italian.js`. Both are distributed under **CC BY-SA 4.0**.
+  - Word counts: [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave, `content/2018/it/it_50k.txt`, from OpenSubtitles 2018, **CC BY-SA 4.0**.
+  - Word forms were matched to verbs with **Morph-it! 0.4.8** by Marco Baroni and Eros Zanchetta, **CC BY-SA 2.0 and LGPL**, as packaged in [italian-verbs-dict](https://www.npmjs.com/package/italian-verbs-dict) 3.4.0. Counts for forms shared by several verbs are divided by the frequency of their infinitives, so they are estimates. Verbs missing from that count, and verbs whose forms are mostly other words, such as *voltare* and *volta*, are estimated from their more distinctive forms; verbs without an estimate come last. Essere and avere are placed first. A reflexive verb follows its base verb and has the same count. Neither dataset is bundled.
+- **Comparison:** the rules were compared with all verbs in Morph-it!: 282342 of 283828 compared forms match (99.48%). Gerunds stored with an attached pronoun count as a match, and futures filed under the wrong person are skipped. Differences among the 2,000 verbs were reviewed: they are accepted alternatives, such as *siederò*, or errors in the reference, such as *cuocei*. Essere, avere, the auxiliary of the passato prossimo and reflexive forms are not covered by this comparison.
+
+To repeat it, unpack that npm package and run:
+
+```sh
+node tools/compare-italian.cjs /path/to/package/dist/verbs.json
+```
+
 ## Typography and visual themes
 
 Nunito: copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito), SIL Open Font License 1.1. The HTML embeds Regular and Bold as WOFF for offline use. The glyphs are unchanged; the font format was converted for web embedding. Full OFL is included in `LICENSES/OFL-1.1-Nunito.txt` and in the standalone HTML.

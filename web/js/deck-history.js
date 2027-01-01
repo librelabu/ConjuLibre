@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Grammar and custom-deck history.
 function historySelector(){
- return '<div class="optgrid study-history-tabs">'+[['verbs',tr('nav.verbs')],['grammar',tr('set.grammar')],['custom',tr('set.custom')]].map(([id,label])=>'<button class="opt" aria-pressed="'+(historyScope===id)+'" onclick="setHistoryScope(\''+id+'\')">'+label+'</button>').join('')+'</div>';
+ return '<div class="optgrid study-history-tabs">'+[['verbs',tr('nav.verbs')],['grammar',tr('set.grammar')],['custom',tr('set.custom')]].filter(([id])=>id!=='grammar'||GRAMMAR_GROUPS.length).map(([id,label])=>'<button class="opt" aria-pressed="'+(historyScope===id)+'" onclick="setHistoryScope(\''+id+'\')">'+label+'</button>').join('')+'</div>';
 }
 function setHistoryScope(scope){
  if(!['verbs','grammar','custom'].includes(scope))return;

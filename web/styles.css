@@ -574,6 +574,7 @@ body[data-page="study"] .focus-english.focus-english-only{font-family:Nunito,sys
 /* Language choices in Settings. */
 .language-fields{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
 .language-field{min-width:0}
+.language-field:first-child{grid-column:1/-1;margin-bottom:6px}
 .language-label{display:flex;align-items:center;font-weight:650}
 .info-button{width:44px;height:44px;margin:0 0 0 -4px;padding:0;border:0;background:none;display:grid;place-items:center}
 .info-button span{width:19px;height:19px;display:grid;place-items:center;border:1.5px solid var(--sub);border-radius:50%;color:var(--sub);font:700 12px/1 Georgia,serif}

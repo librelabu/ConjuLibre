@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Study Italian (beta): choose Spanish or Italian under Settings > Language. It includes 2,000 common verbs in ten tenses, with the passato prossimo, reflexive verbs, verb families, a reference of regular endings, and meanings in English, German and French.
+- Progress, decks and practice settings are kept separately for each studied language. One backup holds both, and older backups still work.
+- The Android app can read Italian answers aloud if an offline Italian voice is installed.
+
 ## 1.6.1
 - Flashcards adjust their height on small screens and enlarged displays, so the answer buttons and undo fit below them without overlapping or scrolling.
 - Long verbs and answers shrink to fit instead of splitting in the middle of a word.
