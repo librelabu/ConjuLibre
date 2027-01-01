@@ -30,7 +30,7 @@ ConjuLibre helps you learn the Spanish spoken in Spain, *vosotros* included, and
 - Italian (beta): 2,000 common verbs in ten tenses, including the *passato prossimo* and reflexive verbs such as *alzarsi*.
 
 **Practise grammar and your own vocabulary**
-- Spanish cards for connectors, word formation and grammar, including fill-in sentences. Italian has no grammar cards yet.
+- Cards for connectors, word formation and grammar in Spanish and Italian (beta), including fill-in sentences.
 - Included vocabulary from A1 to B2: 74 Spanish decks with 2,870 words and phrases, and 74 Italian decks (beta) with 2,891. Meanings follow your card language.
 - Your own decks. Write the cards in the app, or import them from a CSV file or pasted text. Mark each deck with a level from A1 to C2 if you like. Study them in either direction and export them whenever you like.
 

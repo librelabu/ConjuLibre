@@ -1,6 +1,6 @@
 
 // ConjuLibre. All application files are bundled locally; only the explicit allowlist is cached.
-const CACHE = 'conjulibre-646ea2662a445f35';
+const CACHE = 'conjulibre-5591245eafafc3ac';
 const ROOT = new URL('./', self.registration.scope).href;
 const ASSETS = [
   "./",
@@ -16,6 +16,7 @@ const ASSETS = [
   "./data/licenses.js",
   "./data/pronominal.js",
   "./data/tour-images.js",
+  "./data/verb-examples-it.js",
   "./data/verb-examples.js",
   "./data/verbs.js",
   "./icon-192.png",
@@ -56,8 +57,11 @@ const ASSETS = [
   "./js/study-sets.js",
   "./js/themes.js",
   "./js/tour.js",
+  "./js/verb-examples-it.js",
   "./js/verb-examples.js",
   "./locales/de/examples.js",
+  "./locales/de/italian-examples.js",
+  "./locales/de/italian-reference.js",
   "./locales/de/italian-vocabulary.js",
   "./locales/de/italian.js",
   "./locales/de/messages.js",
@@ -66,6 +70,8 @@ const ASSETS = [
   "./locales/de/verb-glosses.js",
   "./locales/de/vocabulary.js",
   "./locales/en/examples.js",
+  "./locales/en/italian-examples.js",
+  "./locales/en/italian-reference.js",
   "./locales/en/italian-vocabulary.js",
   "./locales/en/italian.js",
   "./locales/en/messages.js",
@@ -73,11 +79,16 @@ const ASSETS = [
   "./locales/en/sentences.js",
   "./locales/en/verb-glosses.js",
   "./locales/en/vocabulary.js",
+  "./locales/es/italian-examples.js",
+  "./locales/es/italian-reference.js",
   "./locales/es/italian-vocabulary.js",
   "./locales/es/italian.js",
   "./locales/es/messages.js",
+  "./locales/es/sentences.js",
   "./locales/es/vocabulary.js",
   "./locales/fr/examples.js",
+  "./locales/fr/italian-examples.js",
+  "./locales/fr/italian-reference.js",
   "./locales/fr/italian-vocabulary.js",
   "./locales/fr/italian.js",
   "./locales/fr/messages.js",

@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Grammar for studying Italian (beta): connectors, word formation, and grammar and usage, with 142 topics, fill-in sentences and a searchable reference. Explanations are in English, German, French and Spanish, with word patterns from each of these languages to Italian.
+- Italian verb pages show the verb itself in the example for each tense, as Spanish ones already do, in all four card languages.
+- The pages for avere, essere and stare explain the other Italian compound tenses and the progressive.
 - Use the app in Spanish (beta), and study Italian with Spanish meanings and explanations. While you study Spanish, card meanings stay in English, German, French or Italian.
 - Vocabulary for studying Italian: 74 included decks with 2,891 words and phrases, from A1 to B2. Meanings are in English, German, French and Spanish.
 - Vocabulary decks are listed by level, from A1 to B2.

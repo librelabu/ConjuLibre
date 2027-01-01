@@ -2055,6 +2055,34 @@ notes:{
  "part": [
   "Für das Passato prossimo und als Adjektiv.",
   "Die Tür ist geschlossen."
+ ],
+ "prog": [
+  "Stare + Gerundium beschreibt eine Handlung, die gerade abläuft. Üblich sind nur Präsens und Imperfetto von stare, das Gerundium bleibt gleich.",
+  "Ich arbeite gerade. / Ich arbeitete gerade."
+ ],
+ "trap": [
+  "Für Handlungen, die vor einem anderen Ereignis der Vergangenheit abgeschlossen waren.",
+  "Ich war schon hinausgegangen, als du angerufen hast."
+ ],
+ "traprem": [
+  "Selten und literarisch. Nach quando, dopo che oder appena, für eine Handlung unmittelbar vor einer anderen im Passato remoto.",
+  "Als er fertig war, ging er hinaus."
+ ],
+ "futa": [
+  "Für Handlungen, die zu einem zukünftigen Zeitpunkt abgeschlossen sein werden, oder für Vermutungen über die Vergangenheit.",
+  "Bis acht Uhr werde ich fertig sein."
+ ],
+ "condp": [
+  "Für Folgen in der Vergangenheit, die nicht eingetreten sind, und für die Zukunft aus Sicht der Vergangenheit: ha detto che sarebbe venuto.",
+  "Ich wäre hingegangen, wenn ich gekonnt hätte."
+ ],
+ "subp": [
+  "Für abgeschlossene Ereignisse nach einem Hauptverb im Präsens oder Futur, das den Congiuntivo verlangt.",
+  "Ich freue mich, dass du gekommen bist."
+ ],
+ "subtrap": [
+  "Für frühere Ereignisse nach einem Hauptverb in der Vergangenheit und für irreale Bedingungen in der Vergangenheit.",
+  "Wenn ich gelernt hätte, hätte ich die Prüfung bestanden."
  ]
 },
 regularRules:{
@@ -2090,7 +2118,15 @@ families:{
 },
 tenses:{"pres": "Präsens", "pp": "Passato prossimo (Perfekt)", "impf": "Imperfekt", "rem": "Passato remoto", "fut": "Futur", "cond": "Konditional", "sub": "Congiuntivo Präsens", "subimpf": "Congiuntivo Imperfekt", "cmd": "Bejahter Imperativ", "neg": "Verneinter Imperativ"},
 moods:{"Indicative": "Indikativ", "Subjunctive": "Congiuntivo", "Imperative": "Imperativ"},
+compounds:{"trap": "Plusquamperfekt", "traprem": "Trapassato remoto", "futa": "Futur II", "condp": "Konditional II", "subp": "Congiuntivo Perfekt", "subtrap": "Congiuntivo Plusquamperfekt"},
 messages:{
+ "progressive.explain": "Verwende Präsens oder Imperfetto von stare (unten) mit dem Gerundium eines beliebigen Verbs. Dafür gibt es keine eigenen Karten.",
+ "progressive.hint": "stare + Gerundium",
+ "perfect.formula": "{tense} von avere oder essere + Partizip",
+ "perfect.explain": "Konjugiere avere oder essere in der einfachen Zeit unten und füge ein Partizip hinzu. Mit essere richtet sich das Partizip nach dem Subjekt. Welches Hilfsverb ein Verb braucht, zeigt sein Passato prossimo. Diese Zeiten stehen nur hier zum Nachschlagen.",
+ "perfect.hint": "avere / essere + Partizip",
+ "perfect.title": "Zusammengesetzte Zeiten",
+ "reference.patternsHint": "Endungen: {language} → Italienisch",
  "app.title": "ConjuLibre — Italienische Verben üben",
  "voice.android": "Installiere oder wähle in den Android-Einstellungen für die Sprachausgabe eine Offline-Stimme für Italienisch.",
  "voice.missing": "Keine lokale Stimme für Italienisch verfügbar. Installiere eine in den Geräteeinstellungen.",
@@ -2106,7 +2142,7 @@ messages:{
  "settings.frequencyHint": "Lege den Umfang für das normale Üben fest. Für gemerkte Verben, schwache Paare und Verbfamilien gilt diese Grenze nicht, für die schwächsten Zeiten schon. Die Verben sind nach ihrer Häufigkeit in Film- und Fernsehuntertiteln sortiert.",
  "settings.typeHint": "Unregelmäßig heißt: Mindestens eine Form weicht vom regelmäßigen Muster ab. Verben mit -isc- und regelmäßige Änderungen der Schreibweise zählen als regelmäßig.",
  "settings.formHint": "Reflexive Verben wie alzarsi haben eigene Bedeutungen und eigene Prioritäten.",
- "settings.tensesHint": "Das Passato prossimo enthält das Hilfsverb. Andere zusammengesetzte Zeiten gibt es noch nicht.",
+ "settings.tensesHint": "Einfache Zeiten und das Passato prossimo. Andere zusammengesetzte Zeiten und stare + Gerundium werden in der Verbliste erklärt, aber nicht als eigene Karten geübt.",
  "settings.promptSpanish": "Nur Italienisch",
  "settings.limitAll": "Alle 2.000",
  "settings.formPronominal": "Mit -si",
@@ -2115,6 +2151,6 @@ messages:{
  "about.accuracyText": "Die eigenen Konjugationsregeln wurden mit {engine}Morph-it!{/engine} verglichen, Abweichungen bei den enthaltenen Verben wurden geprüft. Passato prossimo, reflexive Formen und Bedeutungen wurden nicht unabhängig geprüft. Italienisch bleibt in der Beta-Phase, bis jemand mit sehr guten Sprachkenntnissen es geprüft hat.",
  "appearance.speech": "Aussprache (Italienisch)",
  "appearance.speechHint": "Das Lautsprechersymbol erscheint nach dem Aufdecken, sofern dein Gerät Sprachausgabe unterstützt. Dafür muss eine lokale Stimme für Italienisch installiert sein.",
- "language.cardsHint": "Verbbedeutungen und Erklärungen. Italienische Verben, Formen und Beispiele bleiben immer auf Italienisch."
+ "language.cardsHint": "Verbbedeutungen, Grammatikkarten und Erklärungen. Italienische Verben, Formen und Beispiele bleiben immer auf Italienisch."
 }
 };

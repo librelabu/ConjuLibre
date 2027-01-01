@@ -36,7 +36,7 @@ for(const [settings,card] of [[{appLanguage:'de',cardLanguage:'it'},'de'],[{appL
 }
 
 // Every language with Italian content has the same notes, rules, families and tenses.
-for(const l of ['de','fr','es'])for(const k of ['notes','regularRules','familyNotes','families','tenses'])assert.deepEqual(italian.read(`Object.keys(LOCALES.${l}.italian.${k}).sort()`),italian.read(`Object.keys(LOCALES.en.italian.${k}).sort()`),l+' '+k);
+for(const l of ['de','fr','es'])for(const k of ['notes','regularExtra','regularRules','familyNotes','families','tenses'])assert.deepEqual(italian.read(`Object.keys(LOCALES.${l}.italian.${k}).sort()`),italian.read(`Object.keys(LOCALES.en.italian.${k}).sort()`),l+' '+k);
 {const saved=stored(italian);Object.assign(saved.settings,{appLanguage:'es',cardLanguage:'es'});const app=open(saved);assert.equal(app.run("verbMeaning('andare')"),'ir');assert.equal(app.run("verbMeaning('prendere')"),'tomar; coger')}
 
 // 3. No screen mentions Spanish, apart from the choice of study language, the choice of app icon and the general licence notices.
@@ -48,12 +48,13 @@ for(const [lang,cards] of [['en','en'],['de','de'],['fr','fr'],['it','it'],['es'
  for(const page of ['study','verbs','reference','history','settings']){
   app.run(`page='${page}';selected=null;refSection=null;render()`);
   const html=app.node('main').innerHTML.replace(/<pre[\s\S]*?<\/pre>/g,'').replace(/value="spanish"/g,'').replace(/<option value="es"[\s\S]*?<\/option>/g,'').replace(/<section[^>]*id="appIcon"[\s\S]*?<\/section>/,'').replace(ownLang,'');
-  assert.doesNotMatch(html,/Spanish|Spanisch|espagnol|spagnol|haber|undefined|lang="es"|grammar:/i,lang+' '+page);
+  assert.doesNotMatch(html,/Spanish|Spanisch|espagnol|spagnol|haber|undefined|lang="es"/i,lang+' '+page);
   if(cards!=='es')assert.doesNotMatch(html.replace(/<section class="panel" id="languageSettings">[\s\S]*?<\/section>/,''),/español/i,lang+' '+page);
  }
- app.run("openStudyView('hub')");assert(!app.node('main').innerHTML.includes("openStudyView('grammar')"));
+ app.run("openStudyView('hub')");assert(app.node('main').innerHTML.includes("openStudyView('grammar')"));
+ app.run("openStudyView('grammar')");assert.doesNotMatch(app.node('main').innerHTML.replace(ownLang,''),/Spanish|Spanisch|espagnol|spagnol|undefined/i,lang);
  app.run("openStudyView('vocabulary')");assert.doesNotMatch((app.node('main').innerHTML+app.node('vocabularyRows').innerHTML).replace(ownLang,''),/Spanish|Spanisch|espagnol|spagnol|undefined/i,lang);
- for(const v of ['essere','alzarsi','alzare','piovere']){app.run(`openVerb('${v}')`);assert.doesNotMatch(app.node('main').innerHTML.replace(ownLang,''),/Spanish|Spanisch|espagnol|spagnol|undefined|lang="es"/i)}
+ for(const v of ['essere','avere','stare','alzarsi','alzare','piovere']){app.run(`openVerb('${v}')`);assert.doesNotMatch(app.node('main').innerHTML.replace(ownLang,''),/Spanish|Spanisch|espagnol|spagnol|undefined|lang="es"/i)}
  app.run("openReference('regular',0)");assert.match(app.node('main').innerHTML,/finire/);assert.match(app.node('main').innerHTML,/Abito a Roma/);
 }
 

@@ -2055,6 +2055,34 @@ notes:{
  "part": [
   "Se usa en el passato prossimo y como adjetivo.",
   "La puerta está cerrada."
+ ],
+ "prog": [
+  "Stare + gerundio describe una acción en curso. Solo son habituales el presente y el imperfecto de stare; el gerundio no cambia.",
+  "Estoy trabajando. / Estaba trabajando."
+ ],
+ "trap": [
+  "Para acciones terminadas antes de otro hecho pasado.",
+  "Ya había salido cuando llamaste."
+ ],
+ "traprem": [
+  "Raro y literario. Tras quando, dopo che o appena, para una acción terminada justo antes de otra en passato remoto.",
+  "Cuando hubo terminado, salió."
+ ],
+ "futa": [
+  "Para acciones que estarán terminadas en un momento futuro o para suposiciones sobre el pasado.",
+  "Para las ocho habré terminado."
+ ],
+ "condp": [
+  "Para resultados pasados que no se dieron y para el futuro visto desde el pasado. A diferencia del español, se dice ha detto che sarebbe venuto («dijo que vendría»).",
+  "Habría ido si hubiera podido."
+ ],
+ "subp": [
+  "Para hechos terminados, tras un verbo principal en presente o futuro que pide subjuntivo.",
+  "Me alegra que hayas venido."
+ ],
+ "subtrap": [
+  "Para hechos anteriores tras un verbo principal en pasado y para condiciones irreales en el pasado.",
+  "Si hubiera estudiado, habría aprobado el examen."
  ]
 },
 regularRules:{
@@ -2089,7 +2117,15 @@ families:{
  "ciare": "Ortografía · -ciare, -giare"
 },
 tenses:{"pres": "Presente", "pp": "Pretérito perfecto compuesto", "impf": "Pretérito imperfecto", "rem": "Pretérito perfecto simple", "fut": "Futuro simple", "cond": "Condicional simple", "sub": "Presente de subjuntivo", "subimpf": "Imperfecto de subjuntivo", "cmd": "Imperativo afirmativo", "neg": "Imperativo negativo"},
+compounds:{"trap": "Pretérito pluscuamperfecto", "traprem": "Pretérito anterior", "futa": "Futuro compuesto", "condp": "Condicional compuesto", "subp": "Pretérito perfecto de subjuntivo", "subtrap": "Pluscuamperfecto de subjuntivo"},
 messages:{
+ "progressive.explain": "Usa el presente o el imperfecto de stare, más abajo, con el gerundio de cualquier verbo. No hay tarjetas aparte.",
+ "progressive.hint": "stare + gerundio",
+ "perfect.formula": "{tense} de avere o essere + participio",
+ "perfect.explain": "Conjuga avere o essere en el tiempo simple indicado y añade un participio. Con essere, el participio concuerda con el sujeto. El passato prossimo de cada verbo muestra qué auxiliar lleva. Estos tiempos son solo de consulta.",
+ "perfect.hint": "avere / essere + participio",
+ "perfect.title": "Tiempos compuestos",
+ "reference.patternsHint": "Terminaciones: {language} → italiano",
  "app.title": "ConjuLibre — Conjugación italiana",
  "voice.android": "Instala o selecciona una voz italiana sin conexión en los ajustes de síntesis de voz de Android.",
  "voice.missing": "No hay ninguna voz local en italiano. Instala una en los ajustes del dispositivo.",
@@ -2105,7 +2141,7 @@ messages:{
  "settings.frequencyHint": "Elige la amplitud de la práctica normal. Los verbos guardados, los pares difíciles y las familias no tienen este límite; los tiempos difíciles sí. Los verbos están ordenados según su frecuencia en subtítulos de cine y televisión.",
  "settings.typeHint": "Irregular significa que alguna forma difiere de su modelo regular. Los verbos con -isc- y los cambios de ortografía regulares cuentan como regulares.",
  "settings.formHint": "Los verbos reflexivos como alzarsi tienen significados y prioridades propios.",
- "settings.tensesHint": "El passato prossimo incluye el auxiliar. Aún no se incluyen los demás tiempos compuestos.",
+ "settings.tensesHint": "Tiempos simples y passato prossimo. Los demás tiempos compuestos y stare + gerundio se explican en la lista de verbos, sin tarjetas aparte.",
  "settings.promptSpanish": "Solo italiano",
  "settings.limitAll": "Los 2000",
  "settings.formPronominal": "Reflexiva / pronominal (-si)",
@@ -2114,6 +2150,6 @@ messages:{
  "about.accuracyText": "Las reglas de conjugación propias de la app se han comparado con {engine}Morph-it!{/engine}, y se han revisado las diferencias de los verbos incluidos. El passato prossimo, las formas reflexivas y los significados no se han comprobado de manera independiente. El estudio del italiano seguirá en fase beta hasta que lo revise una persona que lo hable con fluidez.",
  "appearance.speech": "Pronunciación (italiano)",
  "appearance.speechHint": "El altavoz aparece al mostrar la respuesta si el dispositivo permite la síntesis de voz. Hace falta una voz local en italiano.",
- "language.cardsHint": "Significados de los verbos y explicaciones. Los verbos, las formas y los ejemplos en italiano se quedan siempre en italiano."
+ "language.cardsHint": "Significados de los verbos, tarjetas de gramática y explicaciones. Los verbos, las formas y los ejemplos italianos siempre se quedan en italiano."
 }
 };

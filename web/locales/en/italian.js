@@ -2055,6 +2055,34 @@ notes:{
  "part": [
   "Used for the passato prossimo and as an adjective.",
   "The door is closed."
+ ],
+ "prog": [
+  "Stare + gerund describes an action in progress. Only the present and imperfect of stare are usual; the gerund stays the same.",
+  "I am working. / I was working."
+ ],
+ "trap": [
+  "For actions completed before another past event.",
+  "I had already gone out when you called."
+ ],
+ "traprem": [
+  "Rare and literary; after quando, dopo che or appena, for an action completed just before another in the passato remoto.",
+  "When he had finished, he went out."
+ ],
+ "futa": [
+  "For actions complete by a future point, or guesses about the past.",
+  "By eight I will have finished."
+ ],
+ "condp": [
+  "For past outcomes that did not happen, and for the future seen from the past: ha detto che sarebbe venuto.",
+  "I would have gone if I had been able to."
+ ],
+ "subp": [
+  "For completed events after a present or future main verb that takes the subjunctive.",
+  "I’m glad you have come."
+ ],
+ "subtrap": [
+  "For earlier events after a past main verb, and for unreal past conditions.",
+  "If I had studied, I would have passed the exam."
  ]
 },
 regularRules:{
@@ -2090,6 +2118,13 @@ families:{
 },
 tenses:{"pres": "Present", "pp": "Present perfect", "impf": "Imperfect", "rem": "Past historic", "fut": "Future", "cond": "Conditional", "sub": "Present subjunctive", "subimpf": "Imperfect subjunctive", "cmd": "Affirmative imperative", "neg": "Negative imperative"},
 messages:{
+ "progressive.explain": "Use the present or imperfect of stare below with any verb’s gerund. No separate progressive flashcards.",
+ "progressive.hint": "stare + gerund",
+ "perfect.formula": "{tense} of avere or essere + participle",
+ "perfect.explain": "Conjugate avere or essere in the simple tense below, then add a past participle. With essere, the participle agrees with the subject. Each verb’s passato prossimo shows which auxiliary it takes. These tenses are reference-only.",
+ "perfect.hint": "avere / essere + participle",
+ "perfect.title": "Compound tenses",
+ "reference.patternsHint": "{language} endings → Italian endings",
  "app.title": "ConjuLibre — Italian conjugation trainer",
  "voice.android": "Install or select an offline Italian voice in Android text-to-speech settings.",
  "voice.missing": "No local Italian voice available. Install one in device settings.",
@@ -2105,7 +2140,7 @@ messages:{
  "settings.frequencyHint": "Choose the size of regular practice. Saved verbs, weak pairs and verb families ignore the popularity limit; weakest-tense practice uses it. Verbs are ordered by frequency in film and television subtitles.",
  "settings.typeHint": "Irregular means any form differs from its regular model. Verbs with -isc- and regular spelling changes count as regular.",
  "settings.formHint": "Reflexive verbs such as alzarsi have their own meanings and review rankings.",
- "settings.tensesHint": "The passato prossimo includes the auxiliary. Other compound tenses are not included yet.",
+ "settings.tensesHint": "Simple tenses and the passato prossimo. Other compound tenses and stare + gerund are explained in the library, not tested as separate cards.",
  "settings.promptSpanish": "Italian only",
  "settings.limitAll": "All 2,000",
  "settings.formPronominal": "Reflexive / pronominal (-si)",
@@ -2114,6 +2149,6 @@ messages:{
  "about.accuracyText": "The independent rule-based engine was compared with {engine}Morph-it!{/engine}, and differences in the included verbs were reviewed. The passato prossimo, reflexive forms and meanings have not been independently checked. Italian study stays in beta until a fluent speaker has reviewed it.",
  "appearance.speech": "Pronunciation (Italian)",
  "appearance.speechHint": "The speaker appears when an answer is revealed, where device speech is supported. Requires an installed local Italian voice.",
- "language.cardsHint": "Verb meanings and explanations. Italian verbs, forms and examples always stay in Italian."
+ "language.cardsHint": "Verb meanings, grammar cards and explanations. Italian verbs, forms and examples always stay in Italian."
 }
 };

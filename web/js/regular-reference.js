@@ -12,7 +12,7 @@ REFERENCE_DATA.unshift(['regular',tr('regular.title'),tr('regular.hint'),REGULAR
 const refById=Object.fromEntries(REFERENCE_DATA.map(c=>[c[0],c]));
 let regularRefMode='endings';
 function regularReferenceForm(v,id,i,mode){
- const form=regular(v,id,i);
+ const form=(STUDY_LANG==='it'?ITALIAN.form:regular)(v,id,i);
  if(!form)return '—';
  if(mode==='examples')return form;
  if(STUDY_LANG==='it')return form.split(' / ').map(f=>f.replace(/^non /,'').replace(new RegExp('(^| )'+v.slice(0,-3)),'$1-')).join(' / ');

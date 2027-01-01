@@ -8,14 +8,14 @@ const STUDY_PEOPLE_IDS=new Set(STUDY_PEOPLE);
 function normalizePeople(people){return Array.isArray(people)?[...new Set(people.map(i=>i===6?5:i===8?7:i).filter(i=>STUDY_PEOPLE_IDS.has(i)))]:[...STUDY_PEOPLE]}
 const PL=['yo','tú','él / ella / usted','nosotros/as','vosotros/as','ellos / ellas / ustedes'];
 const set=s=>new Set(s.split(' '));
-const EIE=set('pensar empezar recordar perder comenzar entender sentar cerrar defender preferir advertir pretender atender negar acordar despertar adquirir recomendar extender tender encender invertir confesar apretar encerrar mentir herir asentir temblar enterrar sembrar regir divertir descender arrepentir hervir asentar quebrar alentar transferir verter acertar reventar revertir ingerir calentar sustentar gobernar atravesar manifestar concentrar desplegar concretar renovar');
+const EIE=set('pensar empezar recordar perder comenzar entender sentar cerrar defender preferir advertir pretender atender negar acordar despertar adquirir recomendar extender tender encender invertir confesar apretar encerrar mentir herir asentir temblar enterrar sembrar regir divertir descender arrepentir hervir asentar quebrar alentar transferir verter acertar reventar revertir ingerir calentar sustentar gobernar atravesar manifestar concentrar desplegar concretar renovar nevar acrecentar adherir diferir');
 // Correct lexical sets; exceptions to broad-looking families are explicit.
 for(const v of ['recordar','acordar','adquirir','regir','concentrar','concretar','renovar','pretender'])EIE.delete(v);
-const OUE=set('poder encontrar contar volver mostrar morir mover recordar acordar sonar costar probar comprobar promover devolver soltar colgar soñar volar apostar reforzar envolver doler acostar oler renovar rodar forzar llover morder esforzar colar poblar cocer remover volcar disolver revolver rogar conmover avergonzar demostrar aprobar resolver almorzar');
+const OUE=set('poder encontrar contar volver mostrar morir mover recordar acordar sonar costar probar comprobar promover devolver soltar colgar soñar volar apostar reforzar envolver doler acostar oler renovar rodar forzar llover morder esforzar colar poblar cocer remover volcar disolver revolver rogar conmover avergonzar demostrar aprobar resolver almorzar sobrevolar trocar tronar revolcar');
 const EI=set('pedir seguir conseguir servir repetir elegir medir despedir vestir perseguir competir rendir concebir corregir regir proseguir impedir reír sonreír freír');
-const IRRED=set('sentir preferir advertir convertir referir requerir sugerir invertir mentir herir asentir divertir arrepentir hervir transferir revertir ingerir');
+const IRRED=set('sentir preferir advertir convertir referir requerir sugerir invertir mentir herir asentir divertir arrepentir hervir transferir revertir ingerir adherir diferir');
 for(const v of IRRED)EIE.add(v);
-const ACCI=set('enviar confiar ampliar variar guiar desviar criar aliviar enfriar desafiar vaciar');
+const ACCI=set('enviar confiar ampliar variar guiar desviar criar aliviar enfriar desafiar vaciar malcriar aliar expiar desconfiar');
 const ACCU=set('actuar situar efectuar evaluar continuar interactuar acentuar');
 const PRON=set('atrever arrepentir quejar percatar apoderar');
 // Curated, attested pronominal keys are stored in data/verbs.js.
@@ -46,7 +46,7 @@ jugar:{pres:A('juego juegas juega jugamos jugáis juegan'),sub:A('juegue juegues
 reír:{pres:A('río ríes ríe reímos reís ríen'),pret:A('reí reíste rio reímos reísteis rieron'),sub:A('ría rías ría riamos riáis rían'),ger:'riendo',part:'reído'},
 freír:{pres:A('frío fríes fríe freímos freís fríen'),pret:A('freí freíste frio freímos freísteis frieron'),sub:A('fría frías fría friamos friáis frían'),ger:'friendo',part:'frito / freído'},
 abrir:{part:'abierto'},escribir:{part:'escrito'},cubrir:{part:'cubierto'},romper:{part:'roto'},morir:{part:'muerto'},volver:{part:'vuelto'},resolver:{part:'resuelto'},disolver:{part:'disuelto'},imprimir:{part:'impreso / imprimido'},proveer:{part:'provisto / proveído'},satisfacer:{pres:A('satisfago satisfaces satisface satisfacemos satisfacéis satisfacen'),sub:A('satisfaga satisfagas satisfaga satisfagamos satisfagáis satisfagan'),pret:A('satisfice satisficiste satisfizo satisficimos satisficisteis satisficieron'),future:'satisfar',part:'satisfecho',cmd:A('- satisfaz - - - -')},
-predecir:{future:'predecir',part:'predicho'},prever:{part:'previsto'},suscribir:{part:'suscrito'},inscribir:{part:'inscrito'},describir:{part:'descrito'},descubrir:{part:'descubierto'},adquirir:{pres:A('adquiero adquieres adquiere adquirimos adquirís adquieren'),sub:A('adquiera adquieras adquiera adquiramos adquiráis adquieran')},
+predecir:{future:'predecir',part:'predicho'},prever:{part:'previsto'},suscribir:{part:'suscrito'},inscribir:{part:'inscrito'},describir:{part:'descrito'},descubrir:{part:'descubierto'},reabrir:{part:'reabierto'},bendecir:{future:'bendecir',part:'bendecido',cmd:A('- bendice - - - -')},maldecir:{future:'maldecir',part:'maldecido',cmd:A('- maldice - - - -')},adquirir:{pres:A('adquiero adquieres adquiere adquirimos adquirís adquieren'),sub:A('adquiera adquieras adquiera adquiramos adquiráis adquieran')},
 };
 const inherited=['tener','venir','poner','hacer','decir','salir','valer','traer','caer','oír','ver','reír','volver','escribir','cubrir'];
 const regEnd={pres:[A('o as a amos áis an'),A('o es e emos éis en'),A('o es e imos ís en')],pret:[A('é aste ó amos asteis aron'),A('í iste ió imos isteis ieron'),A('í iste ió imos isteis ieron')],impf:[A('aba abas aba ábamos abais aban'),A('ía ías ía íamos íais ían'),A('ía ías ía íamos íais ían')],sub:[A('e es e emos éis en'),A('a as a amos áis an'),A('a as a amos áis an')]};
@@ -85,9 +85,9 @@ function stressPenult(s){
  if(nuclei.length<2)return s;
  let i=nuclei[nuclei.length-2].mark;return s.slice(0,i)+('áéíóú'['aeiou'.indexOf(s[i])]||s[i])+s.slice(i+1);
 }
-function reflex(v,t,i,f){
- if(!isPronominal(v)||!f)return f;
- const base=baseVerb(v),p=A('me te se nos os se')[i];
+function reflex(v,t,i,f){return isPronominal(v)&&f?withPronoun(baseVerb(v),t,i,f):f}
+function withPronoun(base,t,i,f){
+ const p=A('me te se nos os se')[i];
  return f.split(' / ').map(word=>{
   if(t==='neg')return 'no '+p+' '+word.slice(3);
   if(t==='cmd'){

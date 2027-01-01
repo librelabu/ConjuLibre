@@ -4,7 +4,7 @@ ConjuLibre ships in English, German (beta), French (beta), Italian (beta) and Sp
 
 ## Separate language concerns
 
-- **Study language**: Spanish (Spain) or Italian. Most of this guide describes Spanish study. Text that differs for Italian study is in `web/locales/<id>/italian.js`, and `web/js/study-language.js` puts it in place. The Spanish infinitives, conjugated forms, pronouns and example sentences remain Spanish.
+- **Study language**: Spanish (Spain) or Italian. Most of this guide describes Spanish study. Text that differs for Italian study is in the `italian*.js` files in `web/locales/<id>/` (interface and verb meanings, grammar, example sentences, vocabulary), and `web/js/study-language.js` puts it in place. The Spanish infinitives, conjugated forms, pronouns and example sentences remain Spanish.
 - **Interface language**: Navigation, settings, feedback, accessibility labels and explanatory text. A device locale may choose a sensible default; the user should be able to override it.
 - **Learning language**: English definitions, grammar explanations and example translations can be replaced by Portuguese, Catalan or other languages. Bilingual search should use Spanish plus the selected learning language. This is the *card language* in Settings; the interface language is the *app language*.
 - **Pronunciation**: The answer voice is es-ES or it-IT, following the study language.
@@ -19,7 +19,7 @@ ConjuLibre ships in English, German (beta), French (beta), Italian (beta) and Sp
 
 New users follow the device language when it is available. Existing users keep English until they choose otherwise. Changes apply immediately.
 
-**Keep review identifiers independent of translations.** Every built-in grammar topic and card has a permanent ID stored in `web/locales/en/reference.js`, equal to the ID used by earlier releases, so existing progress and backups keep working. Displayed text can be reworded or translated freely. Never change, reuse or remove a released ID; give new topics and examples new unique IDs. Map translations to these IDs. `tests/grammar-ids.cjs` checks every released ID, progress, topic selections and backup restore.
+**Keep review identifiers independent of translations.** Every built-in grammar topic and card has a permanent ID stored in `web/locales/en/reference.js`, equal to the ID used by earlier releases, so existing progress and backups keep working. Displayed text can be reworded or translated freely. Never change, reuse or remove a released ID; give new topics and examples new unique IDs. Map translations to these IDs. `tests/grammar-ids.cjs` checks every released ID, progress, topic selections and backup restore. Italian grammar follows the same rules in `italian-reference.js`, checked by `tests/italian-content.cjs`.
 
 ## Adding a language
 
