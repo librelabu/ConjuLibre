@@ -19,6 +19,8 @@ const shape=(decks,pick)=>Object.fromEntries(decks.map(d=>[d.id,pick(d)]).filter
 for(const l of app.read('Object.keys(LOCALES)').filter(l=>l!=='en')){
  const own=app.read(`LOCALES.${l}.vocabulary`);
  assert.deepEqual(Object.keys(own.names),decks.map(d=>d.id),l);
+ // Meanings of Spanish words are never shown in Spanish, so Spanish has deck names only.
+ if(l==='es'){assert(Object.values(own.names).every(t=>t&&t===t.trim()));continue}
  assert.deepEqual(keys(own.meanings),shape(decks,d=>d.cards.map(c=>c[0]).sort((a,b)=>a-b)),l+' meanings');
  assert.deepEqual(keys(own.notes),shape(decks,d=>d.cards.filter(c=>c[3]).map(c=>c[0]).sort((a,b)=>a-b)),l+' notes');
  for(const group of [own.names,...Object.values(own.meanings),...Object.values(own.notes)])for(const t of Object.values(group))assert(t&&t===t.trim()&&t.length<=500,l+' '+t);

@@ -27,25 +27,32 @@ assert.equal(italian.run("spokenForm('sono andato/a')"),'sono andato');assert.eq
 assert.deepEqual(italian.read("['opporre','opporsi','alzare','alzarsi','mostrare'].map(otherForm)"),['opporsi','opporre','alzarsi','alzare','']);
 
 // 2. Every verb has a meaning in every card language, and every family verb is in the list.
-for(const l of ['en','de','fr'])assert.deepEqual(italian.read(`WORDS.filter(v=>!LOCALES.${l}.italian.glosses[v])`),[]);
+for(const l of ['en','de','fr','es'])assert.deepEqual(italian.read(`WORDS.filter(v=>!LOCALES.${l}.italian.glosses[v])`),[]);
 assert.deepEqual(italian.read('FAMILIES.flatMap(f=>f.verbs).filter(v=>!byVerb[v])'),[]);
 assert.deepEqual(italian.read("Object.values(LOCALES).map(l=>Object.keys(l.italian.messages).sort().join()).filter((k,i,a)=>k!==a[0])"),[]);
 // Meanings are never shown in Italian while Italian is studied.
-for(const [settings,card] of [[{appLanguage:'de',cardLanguage:'it'},'de'],[{appLanguage:'it',cardLanguage:'it'},'en'],[{appLanguage:'it',cardLanguage:'fr'},'fr']]){
+for(const [settings,card] of [[{appLanguage:'de',cardLanguage:'it'},'de'],[{appLanguage:'it',cardLanguage:'it'},'en'],[{appLanguage:'it',cardLanguage:'fr'},'fr'],[{appLanguage:'es',cardLanguage:'es'},'es'],[{appLanguage:'en',cardLanguage:'es'},'es']]){
  const saved=stored(italian);Object.assign(saved.settings,settings);const app=open(saved);assert.equal(app.run('cardLang'),card);assert.equal(app.run('appLang'),settings.appLanguage);
 }
 
+// Every language with Italian content has the same notes, rules, families and tenses.
+for(const l of ['de','fr','es'])for(const k of ['notes','regularRules','familyNotes','families','tenses'])assert.deepEqual(italian.read(`Object.keys(LOCALES.${l}.italian.${k}).sort()`),italian.read(`Object.keys(LOCALES.en.italian.${k}).sort()`),l+' '+k);
+{const saved=stored(italian);Object.assign(saved.settings,{appLanguage:'es',cardLanguage:'es'});const app=open(saved);assert.equal(app.run("verbMeaning('andare')"),'ir');assert.equal(app.run("verbMeaning('prendere')"),'tomar; coger')}
+
 // 3. No screen mentions Spanish, apart from the choice of study language, the choice of app icon and the general licence notices.
-for(const lang of ['en','de','fr','it'])for(const android of [false,true]){
- const saved=stored(italian);saved.settings.appLanguage=saved.settings.cardLanguage=lang;
+for(const [lang,cards] of [['en','en'],['de','de'],['fr','fr'],['it','it'],['es','es'],['es','fr']])for(const android of [false,true]){
+ // Spanish meanings are marked lang="es" when they are in use.
+ const ownLang=cards==='es'?/ lang="es"/g:'';
+ const saved=stored(italian);saved.settings.appLanguage=lang;saved.settings.cardLanguage=cards;
  const app=open(saved,{android});
  for(const page of ['study','verbs','reference','history','settings']){
   app.run(`page='${page}';selected=null;refSection=null;render()`);
-  const html=app.node('main').innerHTML.replace(/<pre[\s\S]*?<\/pre>/g,'').replace(/value="spanish"/g,'').replace(/<option value="es"[\s\S]*?<\/option>/g,'').replace(/<section[^>]*id="appIcon"[\s\S]*?<\/section>/,'');
+  const html=app.node('main').innerHTML.replace(/<pre[\s\S]*?<\/pre>/g,'').replace(/value="spanish"/g,'').replace(/<option value="es"[\s\S]*?<\/option>/g,'').replace(/<section[^>]*id="appIcon"[\s\S]*?<\/section>/,'').replace(ownLang,'');
   assert.doesNotMatch(html,/Spanish|Spanisch|espagnol|spagnol|haber|undefined|lang="es"|grammar:/i,lang+' '+page);
+  if(cards!=='es')assert.doesNotMatch(html.replace(/<section class="panel" id="languageSettings">[\s\S]*?<\/section>/,''),/español/i,lang+' '+page);
  }
  app.run("openStudyView('hub')");assert(!app.node('main').innerHTML.includes("openStudyView('grammar')"));
- for(const v of ['essere','alzarsi','alzare','piovere']){app.run(`openVerb('${v}')`);assert.doesNotMatch(app.node('main').innerHTML,/Spanish|Spanisch|espagnol|spagnol|undefined|lang="es"/i)}
+ for(const v of ['essere','alzarsi','alzare','piovere']){app.run(`openVerb('${v}')`);assert.doesNotMatch(app.node('main').innerHTML.replace(ownLang,''),/Spanish|Spanisch|espagnol|spagnol|undefined|lang="es"/i)}
  app.run("openReference('regular',0)");assert.match(app.node('main').innerHTML,/finire/);assert.match(app.node('main').innerHTML,/Abito a Roma/);
 }
 

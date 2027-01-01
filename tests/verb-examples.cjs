@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict');
 const {scripts,read}=require('../scripts/lib/web-source.cjs');
 const {boot}=require('./helpers/screens.cjs');
-const app=boot({scripts,read}),languages=app.read('Object.keys(LOCALES)'),tenses=[...app.read('STUDY_T.map(t=>t[0])'),'inf','ger','part'];
+const app=boot({scripts,read}),languages=app.read('Object.keys(LOCALES)').filter(l=>l!=='es') /* never a card language here */,tenses=[...app.read('STUDY_T.map(t=>t[0])'),'inf','ger','part'];
 
 // 1. The lists are complete: no unknown verbs, nouns or phrases, and every noun in every language.
 const verbs=app.read('verbs.map(v=>v.v)'),specs=app.read('VERB_EXAMPLES'),nouns=Object.keys(app.read('EXAMPLE_NOUNS')),own=app.read('Object.keys(OWN_EXAMPLES)');

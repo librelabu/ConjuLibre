@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Use the app in Spanish (beta), and study Italian with Spanish meanings and explanations. While you study Spanish, card meanings stay in English, German, French or Italian.
+
 ## 1.7.0
 - New look: a teal, pink and purple app icon, and matching colours in the System, Light and Dark themes. Other themes and saved themes are unchanged.
 - Choose the app icon under Settings > Appearance & behaviour: teal, Spanish or Italian colours, each in a flat or glossy Aqua style. On the web it applies when the app is added to the home screen.
