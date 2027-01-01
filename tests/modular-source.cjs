@@ -11,7 +11,8 @@ const html=buildStandalone(),embedded=[...html.matchAll(/<script>\n([\s\S]*?)<\/
 assert.equal(embedded.length,scripts.length);
 for(let i=0;i<scripts.length;i++){
  const name=scripts[i];
- if(name!=='data/tour-images.js')assert.equal(embedded[i],read(name),name);
+ if(name==='js/app-icon.js')assert.equal(embedded[i].replace(/data:image\/png;base64,[^"]+/g,''),read(name).replace(/\.\/icon[^"']*-192\.png(?=")/g,''),name);
+ else if(name!=='data/tour-images.js')assert.equal(embedded[i],read(name),name);
  else {
   const local=JSON.parse(vm.runInNewContext(read(name)+'\nJSON.stringify(TOUR_IMAGES)'));
   const portable=JSON.parse(vm.runInNewContext(embedded[i]+'\nJSON.stringify(TOUR_IMAGES)'));

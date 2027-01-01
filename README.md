@@ -43,6 +43,7 @@ ConjuLibre helps you learn the Spanish spoken in Spain, *vosotros* included, and
 
 **Make it yours**
 - Light, dark and colourful themes, or save your own, plus two text sizes and a choice of what opens at launch.
+- Six app icons: teal, Spanish or Italian colours, each flat or glossy.
 
 ## Languages
 

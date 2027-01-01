@@ -12,6 +12,7 @@ function buildStandalone(){
  for(const name of scripts){
   let code=read(name);
   if(name==='data/tour-images.js')code=code.replace(/"\.\/(assets\/tour\/[^"]+\.png)"/g,(_,file)=>JSON.stringify(dataURL(file,'image/png')));
+  if(name==='js/app-icon.js')code=code.replace(/":"\.\/(icon[^"]*\.png)"/g,(_,file)=>'":'+JSON.stringify(dataURL(file,'image/png')));
   assert(!/<\/script/i.test(code),'Script cannot safely be embedded: '+name);
   html=html.replace('<script src="./'+name+'"></script>',()=>'<script>\n'+code+'</script>');
  }

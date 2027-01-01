@@ -5,8 +5,10 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.database.Cursor;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
@@ -31,12 +33,13 @@ import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import org.json.JSONException;
 import org.json.JSONObject;
 import java.util.Locale;
 import java.util.Set;
 
-public final class MainActivity extends Activity {
+public final class AppActivity extends Activity {
     private static final String APP_URL = "file:///android_asset/index.html";
     private static final int PICK_CSV = 41;
     private static final int EXPORT_CSV = 42;
@@ -55,7 +58,7 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(Color.rgb(16, 19, 26));
+        root.setBackgroundColor(Color.rgb(21, 17, 31));
         if (Build.VERSION.SDK_INT >= 30) {
             getWindow().setDecorFitsSystemWindows(false);
             root.setOnApplyWindowInsetsListener((view, insets) -> {
@@ -71,7 +74,7 @@ public final class MainActivity extends Activity {
             });
         }
         web = new WebView(this);
-        web.setBackgroundColor(Color.rgb(16, 19, 26));
+        web.setBackgroundColor(Color.rgb(21, 17, 31));
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
         WebSettings settings = web.getSettings();
@@ -88,6 +91,7 @@ public final class MainActivity extends Activity {
         settings.setUserAgentString(settings.getUserAgentString() + " ConjuLibreAndroid/1.0");
         web.addJavascriptInterface(new LocalSpeech(), "ConjuLibreSpeech");
         web.addJavascriptInterface(new LocalFiles(), "ConjuLibreFiles");
+        web.addJavascriptInterface(new LocalIcon(), "ConjuLibreIcon");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -100,6 +104,36 @@ public final class MainActivity extends Activity {
         });
         web.loadUrl(APP_URL);
         initSpeech();
+    }
+
+    /**
+     * The home screen icon. The manifest has one launcher entry per icon, and only one is enabled.
+     * The first keeps the name of the original activity, so icons already on a home screen still work.
+     */
+    private final class LocalIcon {
+        private final String[] ids = {"flat", "aqua", "es-flat", "es-aqua", "it-flat", "it-aqua"};
+        private final String[] entries = {"MainActivity", "IconAqua", "IconEsFlat", "IconEsAqua", "IconItFlat", "IconItAqua"};
+
+        @JavascriptInterface public void show(String id) {
+            int chosen = Arrays.asList(ids).indexOf(id);
+            if (chosen < 0) return;
+            runOnUiThread(() -> {
+                if (web == null || !APP_URL.equals(web.getUrl())) return;
+                // The new one first, so there is never a moment without any.
+                turn(chosen, true);
+                for (int i = 0; i < entries.length; i++) if (i != chosen) turn(i, false);
+            });
+        }
+        private void turn(int index, boolean on) {
+            PackageManager packages = getPackageManager();
+            ComponentName entry = new ComponentName(AppActivity.this, "org.conjulibre.app." + entries[index]);
+            int now = packages.getComponentEnabledSetting(entry);
+            boolean isOn = now == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
+                    ? index == 0 : now == PackageManager.COMPONENT_ENABLED_STATE_ENABLED;
+            if (isOn != on) packages.setComponentEnabledSetting(entry,
+                    on ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED : PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                    PackageManager.DONT_KILL_APP);
+        }
     }
 
     /**
@@ -368,7 +402,7 @@ public final class MainActivity extends Activity {
         TextToSpeech engine = tts;
         tts = null;
         if (engine != null) { engine.stop(); engine.shutdown(); }
-        if (web != null) { web.removeJavascriptInterface("ConjuLibreSpeech"); web.removeJavascriptInterface("ConjuLibreFiles"); web.destroy(); web = null; }
+        if (web != null) { web.removeJavascriptInterface("ConjuLibreSpeech"); web.removeJavascriptInterface("ConjuLibreFiles"); web.removeJavascriptInterface("ConjuLibreIcon"); web.destroy(); web = null; }
         super.onDestroy();
     }
 }

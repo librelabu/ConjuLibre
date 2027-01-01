@@ -35,13 +35,13 @@ for(const [settings,card] of [[{appLanguage:'de',cardLanguage:'it'},'de'],[{appL
  const saved=stored(italian);Object.assign(saved.settings,settings);const app=open(saved);assert.equal(app.run('cardLang'),card);assert.equal(app.run('appLang'),settings.appLanguage);
 }
 
-// 3. No screen mentions Spanish, apart from the choice of study language and the general licence notices.
+// 3. No screen mentions Spanish, apart from the choice of study language, the choice of app icon and the general licence notices.
 for(const lang of ['en','de','fr','it'])for(const android of [false,true]){
  const saved=stored(italian);saved.settings.appLanguage=saved.settings.cardLanguage=lang;
  const app=open(saved,{android});
  for(const page of ['study','verbs','reference','history','settings']){
   app.run(`page='${page}';selected=null;refSection=null;render()`);
-  const html=app.node('main').innerHTML.replace(/<pre[\s\S]*?<\/pre>/g,'').replace(/value="spanish"/g,'').replace(/<option value="es"[\s\S]*?<\/option>/g,'');
+  const html=app.node('main').innerHTML.replace(/<pre[\s\S]*?<\/pre>/g,'').replace(/value="spanish"/g,'').replace(/<option value="es"[\s\S]*?<\/option>/g,'').replace(/<section[^>]*id="appIcon"[\s\S]*?<\/section>/,'');
   assert.doesNotMatch(html,/Spanish|Spanisch|espagnol|spagnol|haber|undefined|lang="es"|grammar:/i,lang+' '+page);
  }
  app.run("openStudyView('hub')");assert(!app.node('main').innerHTML.includes("openStudyView('grammar')"));
