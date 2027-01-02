@@ -1,6 +1,6 @@
 
 // ConjuLibre. All application files are bundled locally; only the explicit allowlist is cached.
-const CACHE = 'conjulibre-25d7da312044385b';
+const CACHE = 'conjulibre-1dbb313e68a11fee';
 const ROOT = new URL('./', self.registration.scope).href;
 const ASSETS = [
   "./",
