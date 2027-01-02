@@ -936,7 +936,7 @@ phrases:{
 "abjurar":"abiurare",
 "chasquear":"schioccare",
 "relampaguear":"lampeggiare",
-"prorratear":"ripartire _ in proporzione",
+"prorratear":"suddividere _ in proporzione",
 "desteñir":"scolorire",
 "opositar":"fare il concorso per",
 "reimplantar":"reintrodurre",
