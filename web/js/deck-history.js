@@ -57,7 +57,9 @@ function historyCardRows(){
  const id=historyDeck,grammar=historyScope==='grammar',stats=genericDeckStats(id),q=searchNorm(historyCardQuery);
  let rows=stats.cards.filter(c=>searchNorm([c.front,c.back,c.topic||''].join(' ')).includes(q));
  const total=c=>c.h?c.h.known+c.h.missed:0,accuracy=c=>total(c)?c.h.known/total(c):-1;
- rows.sort((a,b)=>historyCardSort==='alpha'?a.front.localeCompare(b.front):historyCardSort==='recent'?(b.h?.last||0)-(a.h?.last||0)||a.front.localeCompare(b.front):historyCardSort==='reviewed'?total(b)-total(a)||a.front.localeCompare(b.front):(total(a)===0)-(total(b)===0)||accuracy(a)-accuracy(b)||total(b)-total(a)||a.front.localeCompare(b.front));
+ // Vocabulary goes by the word itself, not its article.
+ const key=c=>grammar?c.front:sortKey(c.front);
+ rows.sort((a,b)=>historyCardSort==='alpha'?key(a).localeCompare(key(b)):historyCardSort==='recent'?(b.h?.last||0)-(a.h?.last||0)||key(a).localeCompare(key(b)):historyCardSort==='reviewed'?total(b)-total(a)||key(a).localeCompare(key(b)):(total(a)===0)-(total(b)===0)||accuracy(a)-accuracy(b)||total(b)-total(a)||key(a).localeCompare(key(b)));
  const list=document.getElementById('historyCardRows');
  if(list)list.innerHTML=rows.slice(0,historyCardVisible).map(c=>'<div class="deck-ranking-row"><span><strong>'+H(c.front)+'</strong>'+(grammar&&c.topic?'<small>'+H(c.topic)+'</small>':'')+'<small>'+H(c.back)+'</small></span><span class="historymetrics"><b>'+(total(c)?tr('deckHistory.correct',{accuracy:pct(accuracy(c))}):tr('stars.0'))+'</b><br>'+trh('count.reviews',{n:total(c)})+'</span></div>').join('')||'<p class="muted history-note">'+trh('deckHistory.noCards')+'</p>';
  const count=document.getElementById('historyCardCount');if(count)count.textContent=tr('count.cards',{n:rows.length});

@@ -20,6 +20,11 @@ function searchCounts(){
 // Articles are ignored when sorting: la nieve under N, l’hiver under H.
 const ARTICLES={es:/^(?:(?:el|la|los|las)(?:\/(?:el|la|los|las))? )/i,it:/^(?:(?:il|lo|la|i|gli|le) |l’)/i,fr:/^(?:(?:le|la|les) |l’)/i}[STUDY_LANG];
 const wordKey=front=>front.replace(ARTICLES,'').replace(/^[^\p{L}\p{N}]+/u,'');
+// Sorting also looks past un and a or al, as in un momento, a la derecha or à l’heure, unless nothing else is left.
+const SORT_PREFIX={es:/^(?:al |(?:a )?(?:(?:el|la|los|las|un|una|unos|unas)(?:\/(?:el|la|los|las|una))? )?|a lo )/i,
+ it:/^(?:(?:al|allo|alla|ai|agli|alle) |all’|(?:ad? )?(?:(?:il|lo|la|i|gli|le|un|uno|una) |l’|un’)?)/i,
+ fr:/^(?:(?:au|aux) |(?:à )?(?:(?:le|la|les|un|une) |l’)?)/i}[STUDY_LANG];
+function sortKey(front){const rest=front.replace(SORT_PREFIX,'');return /^\p{L}/u.test(rest)?rest:front.replace(/^[^\p{L}\p{N}]+/u,'')}
 function firstLetter(text){return Array.from(searchNorm(text))[0]?.toUpperCase()||''}
 // divertido/a is also found as divertida.
 const withEndings=front=>front.replace(/(\p{L}+)\/(as?|e|i)(?!\p{L})/gu,(all,word,end)=>all+' '+word.replace(/[oei]s?$/,'')+end);
@@ -28,7 +33,7 @@ let wordIndex=null,wordIndexLang='';
 function allWords(){
  if(wordIndex&&wordIndexLang===cardLang)return wordIndex;
  wordIndexLang=cardLang;
- return wordIndex=vocabIds().flatMap(id=>VOCAB_CARDS[id].map(c=>({deck:id,level:VOCAB_BY_ID[id].level,card:c,key:wordKey(c.front),text:'; '+plainText([wordKey(c.front),withEndings(c.front),c.back].join(';'))+' ;'})));
+ return wordIndex=vocabIds().flatMap(id=>VOCAB_CARDS[id].map(c=>({deck:id,level:VOCAB_BY_ID[id].level,card:c,key:sortKey(c.front),text:'; '+plainText([wordKey(c.front),withEndings(c.front),c.back].join(';'))+' ;'})));
 }
 // The word or meaning itself comes first, then whole words, beginnings of words and any other match.
 function wordMatch(text,q){return text.includes('; '+q+' ;')?0:text.includes(' '+q+' ')?1:text.includes(' '+q)?2:text.includes(q)?3:-1}
@@ -86,6 +91,9 @@ const scrollRoom=()=>document.documentElement.scrollHeight-window.innerHeight;
 function placeScrollHandle(){
  const track=document.getElementById('scrollTrack'),handle=document.getElementById('scrollHandle');if(!track||!handle)return;
  track.hidden=!(scrollRoom()>window.innerHeight*3);if(track.hidden)return;
+ // The handle starts level with the first row, but always keeps some room to move.
+ const list=document.getElementById(listTarget).getBoundingClientRect().top+window.scrollY,bottom=track.getBoundingClientRect().bottom;
+ track.style.top=Math.max(8,Math.min(list,bottom-220))+'px';
  handle.style.transform=`translateY(${Math.max(0,Math.min(1,window.scrollY/scrollRoom()))*(track.clientHeight-handle.offsetHeight)}px)`;
 }
 function showScrollHandle(){

@@ -22,6 +22,12 @@ const labels=()=>app.read('listItems.map(listLabel)'),ordered=(app,l)=>app.run(`
 assert.deepEqual([...new Set(labels())],['A1','A2','B1','B2']);
 app.run("state.settings.wordSort='alphabetical';save();wordRows()");assert(labels().every(l=>/^[A-ZÑ]$/.test(l)));assert(ordered(app));
 assert.equal(app.read("listItems.map(w=>[w.card.front,listLabel(w)]).find(x=>x[0]==='la nieve')")[1],'N');
+// Phrases go by their first real word; a word that is only an article or preposition stays as it is.
+const keys=(app,list)=>app.read(JSON.stringify(list)+'.map(sortKey)');
+assert.deepEqual(keys(app,['la nieve','a la derecha','al horno','un momento','el abogado / la abogada','a','la','lo siento','algún / alguno/a']),['nieve','derecha','horno','momento','abogado / la abogada','a','la','lo siento','algún / alguno/a']);
+app.run("state.study.progress['vocab:weather-seasons']={cards:{},days:{},last:1};nav('history');setHistoryScope('vocabulary');selectHistoryDeck('vocab:weather-seasons');sortHistoryCards('alpha')");
+const ranked=[...app.node('historyCardRows').innerHTML.matchAll(/<strong>(.*?)</g)].map(m=>m[1]);assert(ranked.length>10);assert.deepEqual(ranked,[...ranked].sort((a,b)=>app.run(`sortKey(${JSON.stringify(a)}).localeCompare(sortKey(${JSON.stringify(b)}))`)));
+app.run("nav('verbs')");
 const saved=JSON.parse(app.memory['conjulibre-es-v1']);assert.equal(saved.settings.wordSort,'alphabetical');
 app.run("setLibraryKind('verbs')");assert.deepEqual(labels().slice(0,2),['1','2']);
 app.run("state.settings.librarySort='alphabetical';listRows()");assert(ordered(app));
@@ -33,6 +39,7 @@ app=open({settings:{...profile().settings,wordSort:'x'}});assert.equal(app.run('
 for(const [lang,word,article] of [['it','snow','la neve'],['fr','winter','l’hiver']]){
  app=open({studyLanguage:lang});app.run("nav('verbs');setLibraryKind('vocabulary')");assert.equal(find(app,word)[0],article);assert.equal(find(app,article)[0],article);
  app.run("query='';state.settings.wordSort='alphabetical';wordRows()");assert(ordered(app),lang);
+ assert.deepEqual(keys(app,lang==='it'?['l’acqua','alla fine','all’estero','un’altra','lo zio','la']:['l’eau','à la charge de','à l’est','au lieu de','une paire','un / une','là']),lang==='it'?['acqua','fine','estero','altra','zio','la']:['eau','charge de','est','lieu de','paire','un / une','là']);
  // Meanings follow the card language.
  app.run("setLanguage('cardLanguage','de')");assert.equal(find(app,lang==='it'?'Schnee':'Winter')[0],article);
 }
