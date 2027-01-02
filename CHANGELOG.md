@@ -1,8 +1,11 @@
 # Changelog
 
 ## Unreleased
+
+## 2.0.1
 - Sorting vocabulary from A to Z goes by the word itself in phrases too: “a la derecha” is under D and “un momento” under M. The card rankings in History do the same.
 - The scroll handle of long lists starts where the list starts.
+- History performance bars show how much has been studied, with the percentage showing how many answers were correct.
 
 ## 2.0.0
 - Study French: choose Spanish, Italian or French under Settings > Language. It includes 2,000 common verbs in ten tenses, with the passé composé, reflexive verbs, verb families, a reference of regular endings and an example sentence for each verb in each tense.
