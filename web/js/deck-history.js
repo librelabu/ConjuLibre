@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Grammar and custom-deck history.
 function historySelector(){
- const tabs=[['verbs',tr('nav.verbs')],['grammar',tr('set.grammar')],['vocabulary',tr('set.vocabulary')],['custom',tr('set.custom')]].filter(([id])=>id==='grammar'?GRAMMAR_GROUPS.length:id!=='vocabulary'||VOCABULARY.length);
+ const tabs=[['verbs',tr('library.verbs')],['grammar',tr('set.grammar')],['vocabulary',tr('set.vocabulary')],['custom',tr('set.custom')]].filter(([id])=>id==='grammar'?GRAMMAR_GROUPS.length:id!=='vocabulary'||VOCABULARY.length);
  return '<div class="optgrid study-history-tabs'+(tabs.length>3?' four':'')+'">'+tabs.map(([id,label])=>'<button class="opt" aria-pressed="'+(historyScope===id)+'" onclick="setHistoryScope(\''+id+'\')">'+label+'</button>').join('')+'</div>';
 }
 function setHistoryScope(scope){
  if(!['verbs','grammar','vocabulary','custom'].includes(scope))return;
- historyScope=scope;historyDeck='';historyDeckQuery='';historyCardQuery='';historyCardVisible=50;renderHistory();
+ historyScope=scope;historyDeck='';historyDeckQuery='';historyCardQuery='';historyCardVisible=50;historyOpenGroup='';renderHistory();
 }
 function historyDeckChoices(){
  if(historyScope==='vocabulary')return vocabIds().sort((a,b)=>track(b).last-track(a).last);
@@ -36,7 +36,7 @@ function genericActivityHTML(stats){
 function genericBreakdownRow(d,recent=false){
  const name=H(d.name)+(d.archived?' <span class="muted">'+trh('deck.archivedTag')+'</span>':'');
  const ratio=recent?d.recentAccuracy:d.accuracy;
- return '<button type="button" class="'+(recent?'weak-tense-row':'coverage-row')+' history-tense-link" onclick="selectHistoryDeck(\''+d.id+'\')"><span class="row"><span class="history-tense-name">'+name+'</span><b>'+pct(ratio)+'</b><span class="ref-chevron" aria-hidden="true">›</span></span>'+(recent?historyBar(ratio*100,'var(--ui)')+'<span class="muted">'+trh('count.reviews',{n:d.recent.toLocaleString(appTag())})+'</span>':'<span class="row muted"><span>'+trh('coverage.cards',{n:d.reviewed.length.toLocaleString(appTag()),total:d.cards.length.toLocaleString(appTag())})+'</span><span>'+trh('count.reviews',{n:d.reviews.toLocaleString(appTag())})+'</span></span>'+historyBar(d.cards.length?d.reviewed.length/d.cards.length*100:0,'var(--ui)'))+'</button>';
+ return '<button type="button" class="'+(recent?'weak-tense-row':'coverage-row')+' history-tense-link" onclick="selectHistoryDeck(\''+d.id+'\')"><span class="row"><span class="history-tense-name">'+name+'</span><b>'+pct(ratio)+'</b><span class="ref-chevron" aria-hidden="true">›</span></span>'+(recent?historyBar(ratio*100,'var(--ui)')+'<span class="muted">'+trh('count.reviews',{n:d.recent.toLocaleString(appTag())})+'</span>':'<span class="row muted"><span>'+trh('coverage.cards',{n:d.reviewed.length.toLocaleString(appTag()),total:d.cards.length.toLocaleString(appTag())})+'</span><span>'+trh('count.reviews',{n:d.reviews.toLocaleString(appTag())})+'</span></span>'+accuracyBar(ratio))+'</button>';
 }
 function historyBreakdownRows(stats=historyDeckChoices().map(genericDeckStats)){
  const query=searchNorm(historyDeckQuery);
@@ -48,9 +48,7 @@ function renderGenericOverview(choices){
  main.innerHTML='<h1>'+trh('nav.history')+'</h1>'+historySelector()+
  (historyScope!=='custom'?'':`<button type="button" class="history-archive history-archive-toggle" role="switch" aria-checked="${historyIncludeArchived}" onclick="setHistoryArchived(!historyIncludeArchived)"><span>${trh('deckHistory.archived')}</span><span class="archive-switch-track" aria-hidden="true"></span></button>`)+
  genericActivityHTML(stats)+'<section class="panel"><h2>'+trh(grammar?'deckHistory.weakestSets':'deckHistory.weakestDecks')+'</h2><p class="muted history-subtitle">'+trh('weak.periodSet')+'</p>'+(weak.length?'<div class="weak-tense-list">'+weak.map(d=>genericBreakdownRow(d,true)).join('')+'</div>':'<p class="muted history-note">'+(stats.some(d=>d.recent>=10)?tr('weak.noneSet'):tr('weak.needSet'))+'</p>')+'</section>'+
- '<details class="panel history-coverage" open><summary>'+(grammar?tr('deckHistory.grammar'):tr('deckHistory.decks'))+'</summary><p class="muted history-note">'+trh('deckHistory.hint')+'</p>'+
- (grammar?'':'<input class="search" type="search" placeholder="'+trh('deckHistory.find')+'" aria-label="'+trh('deckHistory.findLabel')+'" value="'+H(historyDeckQuery)+'" oninput="filterHistoryDecks(this.value)">')+
- '<div class="coverage-list" id="historyDeckRows">'+historyBreakdownRows(stats)+'</div></details>';
+ breakdownHTML(stats);
 }
 function weakestGenericSets(stats){
  return stats.filter(d=>d.recent>=10&&d.recentMissed>0).sort((a,b)=>a.recentAccuracy-b.recentAccuracy||b.recent-a.recent).slice(0,5);

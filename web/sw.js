@@ -1,6 +1,6 @@
 
 // ConjuLibre. All application files are bundled locally; only the explicit allowlist is cached.
-const CACHE = 'conjulibre-8be53584a66bcdd7';
+const CACHE = 'conjulibre-78f8622d6923eb5d';
 const ROOT = new URL('./', self.registration.scope).href;
 const ASSETS = [
   "./",
@@ -13,6 +13,7 @@ const ASSETS = [
   "./assets/tour/verbs.png",
   "./data/families.js",
   "./data/french.js",
+  "./data/grammar-levels.js",
   "./data/italian.js",
   "./data/licenses.js",
   "./data/pronominal.js",
@@ -20,7 +21,9 @@ const ASSETS = [
   "./data/verb-examples-fr.js",
   "./data/verb-examples-it.js",
   "./data/verb-examples.js",
+  "./data/verb-levels.js",
   "./data/verbs.js",
+  "./data/vocabulary-themes.js",
   "./icon-192.png",
   "./icon-512.png",
   "./icon-maskable.png",
@@ -46,6 +49,7 @@ const ASSETS = [
   "./icons/it-flat-apple.png",
   "./icons/it-flat-maskable.png",
   "./js/app-icon.js",
+  "./js/breakdown.js",
   "./js/conjugation-fr.js",
   "./js/conjugation-it.js",
   "./js/conjugation.js",
@@ -70,6 +74,7 @@ const ASSETS = [
   "./js/verb-examples-fr.js",
   "./js/verb-examples-it.js",
   "./js/verb-examples.js",
+  "./js/word-search.js",
   "./locales/de/examples.js",
   "./locales/de/french-examples.js",
   "./locales/de/french-reference.js",
