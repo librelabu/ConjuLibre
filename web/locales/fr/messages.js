@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // French interface text. Missing messages fall back to English.
 LOCALES.fr={
- name:'Français',tag:'fr-FR',beta:true,
+ name:'Français',tag:'fr-FR',
  infinitive:'{meaning}',separator:' ; ',
  tenses:{pres:'Présent',pret:'Passé simple',impf:'Imparfait',fut:'Futur',cond:'Conditionnel',perf:'Passé composé',plup:'Plus-que-parfait',ant:'Passé antérieur',futp:'Futur antérieur',condp:'Conditionnel passé',sub:'Subjonctif présent',subra:'Subjonctif imparfait (-ra)',subse:'Subjonctif imparfait (-se)',subf:'Subjonctif futur',subp:'Subjonctif passé',subpra:'Subjonctif plus-que-parfait (-ra)',subpse:'Subjonctif plus-que-parfait (-se)',subfp:'Subjonctif futur antérieur',cmd:'Impératif affirmatif',neg:'Impératif négatif'},
  moods:{Indicative:'Indicatif',Subjunctive:'Subjonctif',Imperative:'Impératif'},
@@ -652,7 +652,7 @@ LOCALES.fr={
   "language.system":"Système ({name})",
   "language.noteSame":"L’app et les cartes sont en {name}. Tu peux changer cela dans les paramètres.",
   "language.noteDifferent":"L’app est en {app} et les cartes en {cards}. Tu peux changer cela dans les paramètres.",
-  "language.beta":"Cette traduction est en version bêta. Les corrections sont les bienvenues sur {repo}GitHub{/repo}.",
+  "language.corrections":"Les traductions ont été réalisées avec l’IA. Les corrections sont les bienvenues sur {repo}GitHub{/repo}.",
   "language.en":"anglais",
   "language.de":"allemand",
   "language.fr":"français",

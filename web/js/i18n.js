@@ -99,7 +99,7 @@ function setLanguage(setting,value){
  document.getElementById(setting)?.focus?.({preventScroll:true});
 }
 function studyLanguageFieldHTML(){
- const name=id=>tr('language.'+id)+(id==='es'?'':' (Beta)');
+ const name=id=>tr('language.'+id);
  return languageFieldHTML('studyLanguage','study',upperFirst(name(STUDY_LANG)),'setStudyLanguage(this.value)',STUDY_LANGUAGES.map(id=>`<option value="${id}" ${id===STUDY_LANG?'selected':''}>${H(upperFirst(name(id)))}</option>`).join(''));
 }
 // Each button shows the language in use. The real select lies invisibly on top, so a tap opens the device's own list.
@@ -109,7 +109,7 @@ function languageFieldHTML(id,name,shown,change,options){
 function languageFieldsHTML(){
  return [['appLanguage','app',appLang,systemLanguage()],['cardLanguage','cards',cardLang,systemLanguage()===STUDY_LANG?'en':systemLanguage()]].map(([id,name,used,system])=>{
   const choices=['system',...LANGUAGES.filter(l=>id==='appLanguage'||l!==STUDY_LANG)],chosen=choices.includes(state.settings[id])?state.settings[id]:used;
-  return languageFieldHTML(id,name,LOCALES[used].name,`setLanguage('${id}',this.value)`,choices.map(l=>`<option value="${l}" ${chosen===l?'selected':''}>${l==='system'?trh('language.system',{name:LOCALES[system].name}):H(LOCALES[l].name+(LOCALES[l].beta?' (Beta)':''))}</option>`).join(''));
+  return languageFieldHTML(id,name,LOCALES[used].name,`setLanguage('${id}',this.value)`,choices.map(l=>`<option value="${l}" ${chosen===l?'selected':''}>${l==='system'?trh('language.system',{name:LOCALES[system].name}):H(LOCALES[l].name)}</option>`).join(''));
  }).join('');
 }
 function toggleLanguageHint(id){
@@ -117,7 +117,7 @@ function toggleLanguageHint(id){
  hint.dataset.about=id;hint.hidden=!open;hint.textContent=open?tr({studyLanguage:'language.studyHint',appLanguage:'language.appHint',cardLanguage:'language.cardsHint'}[id]):'';
  for(const other of ['studyLanguage','appLanguage','cardLanguage'])document.getElementById(other+'-info').setAttribute('aria-expanded',String(open&&other===id));
 }
-function languagePanelHTML(){return LANGUAGES.length>1?`<section class="panel" id="languageSettings"><h2>${trh('language.title')}</h2><div class="language-fields">${studyLanguageFieldHTML()}${languageFieldsHTML()}</div><p class="muted" id="languageHint" role="status" hidden></p>${LOCALES[appLang].beta||LOCALES[cardLang].beta?`<p class="muted">${trh('language.beta',{},{repo:'<a href="https://github.com/librelabu/ConjuLibre/issues">'})}</p>`:''}</section>`:''}
+function languagePanelHTML(){return LANGUAGES.length>1?`<section class="panel" id="languageSettings"><h2>${trh('language.title')}</h2><div class="language-fields">${studyLanguageFieldHTML()}${languageFieldsHTML()}</div><p class="muted" id="languageHint" role="status" hidden></p>${appLang!=='en'||cardLang!=='en'?`<p class="muted">${trh('language.corrections',{},{repo:'<a href="https://github.com/librelabu/ConjuLibre/issues">'})}</p>`:''}</section>`:''}
 // Closing line of the tour: which languages are in use and where to change them.
 function languageNoteHTML(){
  if(LANGUAGES.length<2)return '';

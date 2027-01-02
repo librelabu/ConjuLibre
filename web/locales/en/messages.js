@@ -649,7 +649,7 @@ LOCALES.en={
   "language.system":"System ({name})",
   "language.noteSame":"Your app and card language is {name}. You can change this in Settings.",
   "language.noteDifferent":"Your app language is {app} and your card language is {cards}. You can change this in Settings.",
-  "language.beta":"This translation is in beta. Corrections are welcome on {repo}GitHub{/repo}.",
+  "language.corrections":"Translations were made with AI. Corrections are welcome on {repo}GitHub{/repo}.",
   "language.en":"English",
   "language.de":"German",
   "language.fr":"French",

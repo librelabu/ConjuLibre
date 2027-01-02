@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// The included French vocabulary decks: names, meanings and notes by deck ID and card number (beta).
+// The included French vocabulary decks: names, meanings and notes by deck ID and card number.
 LOCALES.de.french.vocabulary={
  names:{
   "fr-core-pronouns-determiners":"Grundlagen: Pronomen und Begleiter",

@@ -2,7 +2,7 @@
 // Spanish interface text. Missing messages fall back to English.
 // Spanish is only a card language while Italian is studied, so its card content is in italian.js.
 LOCALES.es={
- name:'Español',tag:'es-ES',beta:true,
+ name:'Español',tag:'es-ES',
  infinitive:'{meaning}',
  tenses:{pres:'Presente',pret:'Pretérito perfecto simple',impf:'Pretérito imperfecto',fut:'Futuro simple',cond:'Condicional simple',perf:'Pretérito perfecto compuesto',plup:'Pretérito pluscuamperfecto',ant:'Pretérito anterior',futp:'Futuro compuesto',condp:'Condicional compuesto',sub:'Presente de subjuntivo',subra:'Imperfecto de subjuntivo (-ra)',subse:'Imperfecto de subjuntivo (-se)',subf:'Futuro simple de subjuntivo',subp:'Perfecto de subjuntivo',subpra:'Pluscuamperfecto de subjuntivo (-ra)',subpse:'Pluscuamperfecto de subjuntivo (-se)',subfp:'Futuro compuesto de subjuntivo',cmd:'Imperativo afirmativo',neg:'Imperativo negativo'},
  moods:{Indicative:'Indicativo',Subjunctive:'Subjuntivo',Imperative:'Imperativo'},
@@ -656,7 +656,7 @@ LOCALES.es={
   "language.system":"Sistema ({name})",
   "language.noteSame":"El idioma de la app y de las tarjetas es: {name}. Puedes cambiarlo en los ajustes.",
   "language.noteDifferent":"Idioma de la app: {app}. Idioma de las tarjetas: {cards}. Puedes cambiarlos en los ajustes.",
-  "language.beta":"Esta traducción está en fase beta. Puedes enviar correcciones en {repo}GitHub{/repo}.",
+  "language.corrections":"Las traducciones se han hecho con IA. Puedes enviar correcciones en {repo}GitHub{/repo}.",
   "language.en":"inglés",
   "language.de":"alemán",
   "language.fr":"francés",

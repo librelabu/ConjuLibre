@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // German interface text. Missing messages fall back to English.
 LOCALES.de={
- name:'Deutsch',tag:'de-DE',beta:true,
+ name:'Deutsch',tag:'de-DE',
  infinitive:'{meaning}',
  tenses:{pres:'Präsens',pret:'Indefinido',impf:'Imperfekt',fut:'Futur',cond:'Konditional',perf:'Perfekt',plup:'Plusquamperfekt',ant:'Pretérito anterior',futp:'Futur II',condp:'Konditional II',sub:'Subjuntivo Präsens',subra:'Subjuntivo Imperfekt (-ra)',subse:'Subjuntivo Imperfekt (-se)',subf:'Subjuntivo Futur',subp:'Subjuntivo Perfekt',subpra:'Subjuntivo Plusquamperfekt (-ra)',subpse:'Subjuntivo Plusquamperfekt (-se)',subfp:'Subjuntivo Futur II',cmd:'Bejahter Imperativ',neg:'Verneinter Imperativ'},
  moods:{Indicative:'Indikativ',Subjunctive:'Subjuntivo',Imperative:'Imperativ'},
@@ -652,7 +652,7 @@ LOCALES.de={
   "language.system":"System ({name})",
   "language.noteSame":"App und Karten sind auf {name} eingestellt. Das kannst du in den Einstellungen ändern.",
   "language.noteDifferent":"Die App ist auf {app} eingestellt, die Karten auf {cards}. Das kannst du in den Einstellungen ändern.",
-  "language.beta":"Diese Übersetzung ist noch in der Beta-Phase. Korrekturen sind auf {repo}GitHub{/repo} willkommen.",
+  "language.corrections":"Die Übersetzungen wurden mit KI erstellt. Korrekturen sind auf {repo}GitHub{/repo} willkommen.",
   "language.en":"Englisch",
   "language.de":"Deutsch",
   "language.fr":"Französisch",

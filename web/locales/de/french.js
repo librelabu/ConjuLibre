@@ -2146,9 +2146,9 @@ messages:{
  "settings.promptSpanish": "Nur Französisch",
  "settings.limitAll": "Alle 2.000",
  "settings.formPronominal": "Mit se",
- "about.summary": "{app}ConjuLibre {version}{/app} · Frei und quelloffen (GPL-3.0-only). Keine Werbung, keine Konten, kein Tracking. Französisch als Lernsprache ist in der Beta-Phase.",
+ "about.summary": "{app}ConjuLibre {version}{/app} · Frei und quelloffen (GPL-3.0-only). Keine Werbung, keine Konten, kein Tracking.",
  "about.frequencyText": "Die Verben sind nach {data}FrequencyWords{/data} sortiert, einer Wortzählung aus OpenSubtitles, {licence}CC BY-SA 4.0{/licence}. Die Wortformen wurden mit {source}Lefff{/source} von Benoît Sagot (LGPL-LR) den Verben zugeordnet. Auswahl und Rangliste stehen unter CC BY-SA 4.0. Formen, die zu mehreren Verben gehören, sind geschätzt. Das ist keine endgültige Liste der 2.000 häufigsten Verben.",
- "about.accuracyText": "Die eigenen Konjugationsregeln wurden mit {engine}Lefff{/engine} verglichen, Abweichungen bei den enthaltenen Verben wurden geprüft. Die Wahl des Hilfsverbs, reflexive Formen und Bedeutungen wurden nicht unabhängig geprüft. Französisch bleibt in der Beta-Phase, bis jemand mit sehr guten Sprachkenntnissen es geprüft hat.",
+ "about.accuracyText": "Die eigenen Konjugationsregeln wurden mit {engine}Lefff{/engine} verglichen, Abweichungen bei den enthaltenen Verben wurden geprüft. Die Wahl des Hilfsverbs, reflexive Formen und Bedeutungen wurden nicht unabhängig geprüft.",
  "appearance.speech": "Aussprache (Französisch)",
  "appearance.speechHint": "Das Lautsprechersymbol erscheint nach dem Aufdecken, sofern dein Gerät Sprachausgabe unterstützt. Dafür muss eine lokale Stimme für Französisch installiert sein.",
  "language.cardsHint": "Verbbedeutungen, Grammatikkarten und Erklärungen. Französische Verben, Formen und Beispiele bleiben immer auf Französisch."

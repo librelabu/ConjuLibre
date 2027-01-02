@@ -22,7 +22,7 @@ const visible=html=>html.replace(/^#.*$/gm,' ').replace(/<span class="(?:diff|so
 // 1. No English left on any screen or in any dialog. English-only words come from the source text itself.
 const base=boot({scripts,read});
 const spanish=new Set(base.run("[...verbs.map(v=>v.v),...P,...PL,...REGULAR_PEOPLE,...T.map(t=>t[2]),...REGULAR_EXTRA.map(t=>t[4]),...REFERENCE_DATA.flatMap(s=>s[3].flatMap(t=>t[2].map(e=>e[0]))),...Object.values(NOTES).map(n=>n[1]),...Object.values(USAGE_CLOZE).flatMap(v=>[v[1],v[2]])].join(' ')").toLowerCase().match(/\p{L}+/gu));
-const allowed=new Set(['conjulibre','english','deutsch','français','italiano','español','beta','han']); // product name, language name, a Spanish form read aloud
+const allowed=new Set(['conjulibre','english','deutsch','français','italiano','español','han']); // product name, language name, a Spanish form read aloud
 for(let d=1;d<8;d++)for(const o of [{weekday:'long'},{month:'long'}])allowed.add(new Date(2026,11,d).toLocaleDateString('de-DE',o).toLowerCase());
 const found=new Map();
 for(const android of [false,true])for(const [label,html] of visit(()=>start('xx','yy',{android}),sets)){
@@ -55,7 +55,7 @@ app.run("finishTour();setLanguage('appLanguage','xx')");assert.deepEqual(langs(a
 assert.deepEqual(langs(boot({scripts,read,inject,saved:JSON.parse(app.memory['conjulibre-es-v1'])})),['xx','yy']);
 // With one language there is nothing to choose.
 app=boot({scripts:scripts.filter(name=>!/^locales\/(?!en\/)/.test(name)),read});assert(!last(app).includes('tourLanguage'));app.run('finishTour()');app.run("page='settings';render()");assert(!app.node('main').innerHTML.includes('languageSettings'));
-app=start('en','en');app.run("page='settings';render()");assert(app.node('main').innerHTML.includes('languageSettings'));
+app=start('en','en');app.run("page='settings';render()");assert(app.node('main').innerHTML.includes('languageSettings'));assert(!/\bbeta\b/i.test(app.node('main').innerHTML));
 // Each info button explains its own language; a second tap closes it.
 {
  const hint=app.node('languageHint'),tap=id=>app.run(`toggleLanguageHint('${id}')`);hint.hidden=true;
