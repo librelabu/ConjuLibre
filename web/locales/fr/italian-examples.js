@@ -98,6 +98,7 @@ exampleNouns:{
 "difficile_r":"difficile"
 },
 examplePhrases:{
+"risentirsi":"reparler",
 "stare":"être",
 "farsi":"se doucher",
 "pensare":"penser à",
@@ -227,7 +228,7 @@ examplePhrases:{
 "sfuggire":"échapper à",
 "indicare":"signaler",
 "abbracciare":"étreindre",
-"abbracciarsi":"s’étreindre",
+"abbracciarsi":"échanger une étreinte",
 "bagnare":"arroser",
 "violare":"enfreindre",
 "marciare":"défiler dans",

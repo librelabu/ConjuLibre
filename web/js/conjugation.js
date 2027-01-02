@@ -196,6 +196,15 @@ for (const v of ['ascender','renegar','plegar','desherbar','enmendar']) EIE.add(
 for (const v of ['soldar','atronar']) OUE.add(v);
 for (const v of ['tatuar','rehusar','exceptuar']) ACCU.add(v);
 ACCI.add('amnistiar');
+// Verbs outside the study list that appear in the Spanish translations of the Italian and French examples.
+for (const v of ['conferir','desatender']) EIE.add(v);
+IRRED.add('conferir'); EI.add('expedir');
+for (const v of ['desaprobar','moler']) OUE.add(v);
+exact.degollar={pres:A('degüello degüellas degüella degollamos degolláis degüellan'),sub:A('degüelle degüelles degüelle degollemos degolléis degüellen')};
+exact.contradecir={...exact.contradecir,cmd:A('- contradice - - - -')};
+exact.fiar={pres:A('fío fías fía fiamos fiais fían'),sub:A('fíe fíes fíe fiemos fieis fíen'),pret:A('fie fiaste fio fiamos fiasteis fiaron')};
+exact.entreabrir={part:'entreabierto'};
+exact.entrever={pres:A('entreveo entrevés entrevé entrevemos entrevéis entrevén'),sub:A('entrevea entreveas entrevea entreveamos entreveáis entrevean'),impf:A('entreveía entreveías entreveía entreveíamos entreveíais entreveían'),part:'entrevisto'};
 exact.oír.future='oir'; exact.reír.future='reir'; exact.freír.future='freir'; exact.sonreír.future='sonreir';
 exact.reír.sub[4]='riais'; exact.freír.sub[4]='friais'; exact.sonreír.pret[2]='sonrió';
 exact.pudrir={part:'podrido'};

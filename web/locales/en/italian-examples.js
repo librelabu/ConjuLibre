@@ -99,6 +99,12 @@ exampleNouns:{
 "control":"the check"
 },
 examplePhrases:{
+"allattare":"suckle",
+"incendiare":"set _ on fire",
+"ribattere":"argue _ in reply",
+"obiettare":"argue",
+"consolarsi":"console oneself",
+"abbracciarsi":"share a hug",
 "stare":"be",
 "farsi":"shower",
 "dovere":"owe",
@@ -230,7 +236,7 @@ examplePhrases:{
 "trasformarsi":"be transformed",
 "ritirarsi":"withdraw from",
 "vergognarsi":"be ashamed of",
-"fallire":"fail in",
+"fallire":"fail",
 "regolare":"regulate",
 "reggersi":"hold on to",
 "dichiararsi":"declare one’s love to",

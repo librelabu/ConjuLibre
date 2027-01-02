@@ -564,6 +564,8 @@ nouns:{
 "de_recursos":"keine Mittel"
 },
 phrases:{
+"desnutrir":"auszehren",
+"preseleccionar":"in die engere Wahl nehmen",
 "estar":"sein",
 "ser":"sein",
 "poder":"können",
@@ -974,7 +976,7 @@ phrases:{
 "testificar":"aussagen gegen",
 "atesorar":"in Ehren halten",
 "rociar":"besprühen",
-"disuadir":"abbringen",
+"disuadir":"davon abbringen",
 "canjear":"einlösen",
 "exonerar":"entlasten",
 "revalidar":"verteidigen",

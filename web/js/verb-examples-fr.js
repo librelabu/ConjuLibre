@@ -42,7 +42,7 @@ if(STUDY_LANG==='fr'){
    const own=reflexive?v===FRENCH.AWAY?(third?'s’en ':'m’en ')+ger:FRENCH.elide(third?'se':'me',ger):me?liked(ger):ger;
    text=`en ${own}${adverb}${end}, ${subject?subject+(PLURAL.test(subject)?' ont':' a'):'j’ai'} surpris tout le monde`;
   }else if(['pp','pqp','part'].includes(t)){const f=past(t==='part'?'pp':t);if(!f)return '';text=say(f)}
-  else{const f=simple(t);if(!f)return '';text=t==='cmd'||t==='neg'?f.replace(/chez moi$/,'chez toi'):say(f)}
+  else{const f=simple(t);if(!f)return '';text=t==='cmd'||t==='neg'?f.replace(/chez moi$/,'chez toi').replace(/ m(?=(?:on|a|es) )/g,' t'):say(f)}
   const frame=(t==='impf'&&spec.steady?'Avant, {}.':FRAMES[t]).replace('{}',()=>text);
   return upperFirst(frame).replace(/que (?=(?:il|elle|un|une)\b)/,'qu’').replace(/'/g,'’');
  };

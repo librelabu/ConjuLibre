@@ -9,6 +9,7 @@
 - The Android app can read French answers aloud if an offline French voice is installed.
 - Translation check in all five languages: verb meanings, example sentences, vocabulary decks, grammar cards and app text were checked and corrected, for example “merluza” (nasello), “cuyo” (dont le / dont la) and “pretendere” (to demand).
 - Corrections to the new French study content: “je hâte” without elision, both auxiliaries for repasser, and clearer meanings and example translations in every card language, for example “bin ich der Meister geworden” and “è sbocciato”.
+- Example sentences corrected in every tense for Spanish, Italian and French: negative commands (“Triff deinen Freund nicht”, “ton ami”), lasting states (“I used to remember the name”), word order in German, and verb forms such as “riempiendo” (riempire), “muelo” (moler) and “expido” (expedir).
 - More natural example sentences: German separable and reflexive verbs, French and Italian compound tenses with être and essere, English irregular forms, and Spanish commands such as “detente”.
 - Vocabulary search: the Verbs tab is now called Words and switches between verbs and the included vocabulary. Search in either language, filter by level, sort by level or from A to Z, and tap a word for its note and deck.
 - Long verb and vocabulary lists show a scroll handle. Drag it to see the rank, level or letter you are at.

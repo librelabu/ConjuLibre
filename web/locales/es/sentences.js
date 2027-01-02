@@ -28,7 +28,7 @@ LOCALES.es.examples={
    case 'cond':return `En esa situación, ${say(make('cond'))}.`;
    case 'sub':return `Es posible que ${say(make('sub'))}.`;
    case 'subra':return `Si ${say(make('subra'))}, te lo diría.`;
-   case 'cmd':case 'neg':return cap(say(make(tense)))+'.';
+   case 'cmd':case 'neg':return cap(say(make(tense))).replace(/ mi /g,' tu ')+'.';
    case 'inf':return cap(third?say('puede '+attached):`${unwanted?'no ':''}quiero ${attached}${tail}`)+'.';
    case 'ger':{
     const ger=raw(v,'ger',who),be=steady?(third?'sigue':'sigo'):third?'está':'estoy';
