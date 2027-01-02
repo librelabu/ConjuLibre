@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// The included Italian vocabulary decks: names, meanings and notes by deck ID and card number (beta).
+// The included Italian vocabulary decks: names, meanings and notes by deck ID and card number.
 LOCALES.fr.italian.vocabulary={
  names:{
   "it-core-pronouns-determiners":"Bases : pronoms et déterminants",

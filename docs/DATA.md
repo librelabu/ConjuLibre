@@ -33,7 +33,7 @@ python3 tools/compare-reference.py /path/to/conjugaciones.csv.gz
 
 For reports of errors, include the verb, person, tense, proposed correction and a reliable reference. Prefer primary sources, such as the [RAE dictionary](https://dle.rae.es/). New dataset contributions need documented redistribution terms compatible with their intended use.
 
-## Italian study (beta)
+## Italian study
 
 The Italian rules in `web/js/conjugation-it.js`, meanings, notes and examples are original work of this project, written with the help of AI, and have not been reviewed by a fluent speaker.
 
@@ -48,7 +48,7 @@ To repeat it, unpack that npm package and run:
 node tools/compare-italian.cjs /path/to/package/dist/verbs.json
 ```
 
-## French study (beta)
+## French study
 
 The French rules in `web/js/conjugation-fr.js`, meanings, notes and examples are original work of this project, written with the help of AI, and have not been reviewed by a fluent speaker.
 
@@ -65,13 +65,13 @@ node tools/compare-french.cjs /path/to/package/dist/conjugations.json
 
 ## Included vocabulary decks
 
-`web/locales/en/vocabulary.js` holds 74 Spanish vocabulary decks with English meanings and a CEFR level for each deck, written with the help of AI (ChatGPT) for this project. Corrections are welcome. The levels are a guide, not an official classification. `web/locales/<id>/vocabulary.js` translates the deck names, meanings and notes into German, French and Italian. These translations were also written with AI and are beta until a fluent speaker has reviewed them. Deck IDs and card numbers are permanent because saved progress refers to them; `tests/vocabulary.cjs` checks them.
+`web/locales/en/vocabulary.js` holds 74 Spanish vocabulary decks with English meanings and a CEFR level for each deck, written with the help of AI (ChatGPT) for this project. Corrections are welcome. The levels are a guide, not an official classification. `web/locales/<id>/vocabulary.js` translates the deck names, meanings and notes into German, French and Italian. These translations were also written with AI and have not been reviewed by a fluent speaker. Deck IDs and card numbers are permanent because saved progress refers to them; `tests/vocabulary.cjs` checks them.
 
-`web/locales/en/italian-reference.js` holds the Italian grammar reference and its cards, and `web/locales/<id>/italian-reference.js` the German, French and Spanish explanations and word patterns. `web/data/verb-examples-it.js` says how each Italian verb builds its example sentences, and `web/locales/<id>/italian-examples.js` translates them. All of this was written with the help of AI (Claude) and is beta until a fluent speaker has reviewed it. `tests/fixtures/italian-grammar-ids.json` lists the permanent grammar card IDs for each card language; only add to it.
+`web/locales/en/italian-reference.js` holds the Italian grammar reference and its cards, and `web/locales/<id>/italian-reference.js` the German, French and Spanish explanations and word patterns. `web/data/verb-examples-it.js` says how each Italian verb builds its example sentences, and `web/locales/<id>/italian-examples.js` translates them. All of this was written with the help of AI (Claude) and has not been reviewed by a fluent speaker. `tests/fixtures/italian-grammar-ids.json` lists the permanent grammar card IDs for each card language; only add to it.
 
-`web/locales/en/italian-vocabulary.js` holds 74 decks with 2,891 cards for studying Italian. They follow the same topics and levels, with Italian words, articles and everyday expressions in place of the Spanish ones, and were written with the help of AI (Claude). `web/locales/<id>/italian-vocabulary.js` has the German, French and Spanish meanings. The Spanish ones are used once Spanish is an app and card language. All of it is beta until a fluent speaker has reviewed it. `tests/fixtures/italian-vocabulary-ids.json` lists the permanent deck IDs, which start with `it-`, and card numbers.
+`web/locales/en/italian-vocabulary.js` holds 74 decks with 2,891 cards for studying Italian. They follow the same topics and levels, with Italian words, articles and everyday expressions in place of the Spanish ones, and were written with the help of AI (Claude). `web/locales/<id>/italian-vocabulary.js` has the German, French and Spanish meanings. The Spanish ones are used once Spanish is an app and card language. None of it has been reviewed by a fluent speaker. `tests/fixtures/italian-vocabulary-ids.json` lists the permanent deck IDs, which start with `it-`, and card numbers.
 
-The French grammar and examples are organised in the same way, in `web/locales/<id>/french-reference.js`, `web/data/verb-examples-fr.js` and `web/locales/<id>/french-examples.js`, with explanations in English, German, Spanish and Italian. `web/locales/en/french-vocabulary.js` holds 74 decks with 2,894 cards on the same topics and levels, with IDs that start with `fr-`. A note gives the gender of nouns whose article does not show it, such as *l’eau*. All of it was written with the help of AI (Claude) and is beta until a fluent speaker has reviewed it. The permanent IDs are in `tests/fixtures/french-grammar-ids.json` and `tests/fixtures/french-vocabulary-ids.json`.
+The French grammar and examples are organised in the same way, in `web/locales/<id>/french-reference.js`, `web/data/verb-examples-fr.js` and `web/locales/<id>/french-examples.js`, with explanations in English, German, Spanish and Italian. `web/locales/en/french-vocabulary.js` holds 74 decks with 2,894 cards on the same topics and levels, with IDs that start with `fr-`. A note gives the gender of nouns whose article does not show it, such as *l’eau*. All of it was written with the help of AI (Claude) and has not been reviewed by a fluent speaker. The permanent IDs are in `tests/fixtures/french-grammar-ids.json` and `tests/fixtures/french-vocabulary-ids.json`.
 
 ## Levels and themes
 
@@ -79,7 +79,7 @@ The French grammar and examples are organised in the same way, in `web/locales/<
 
 ## Translation check
 
-In January 2027 the English, German, French, Italian and Spanish texts were checked with the help of AI (Claude). This does not replace a fluent speaker, so they stay beta.
+In January 2027 the English, German, French, Italian and Spanish texts were checked with the help of AI (Claude). This does not replace a review by a fluent speaker.
 
 - **Coverage:** app text, grammar cards and reference pages were read in every language. The example sentence of every verb was read in every tense, for Spanish, Italian and French, with its translations. Verb meanings and vocabulary were compared with the open dictionaries of [FreeDict](https://freedict.org/), Ding and [Apertium](https://www.apertium.org/), and entries these did not confirm were read one by one.
 - **French study:** every verb meaning, auxiliary, vocabulary card and grammar topic was read in English, German, Spanish and Italian. Vocabulary and meanings were not compared with the open dictionaries above.

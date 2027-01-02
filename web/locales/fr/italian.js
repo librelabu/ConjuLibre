@@ -2143,9 +2143,9 @@ messages:{
  "settings.promptSpanish": "Italien seulement",
  "settings.limitAll": "Les 2 000",
  "settings.formPronominal": "Avec -si",
- "about.summary": "{app}ConjuLibre {version}{/app} · Libre et open source (GPL-3.0-only). Sans publicité, sans compte et sans suivi. L’étude de l’italien est en version bêta.",
+ "about.summary": "{app}ConjuLibre {version}{/app} · Libre et open source (GPL-3.0-only). Sans publicité, sans compte et sans suivi.",
  "about.frequencyText": "Les verbes sont classés d’après {data}FrequencyWords{/data}, un comptage de mots issu d’OpenSubtitles, {licence}CC BY-SA 4.0{/licence}. Les formes ont été reliées aux verbes avec {source}Morph-it!{/source} de Marco Baroni et Eros Zanchetta (CC BY-SA 2.0 et LGPL). La sélection et le classement sont distribués sous CC BY-SA 4.0. Les formes communes à plusieurs verbes sont estimées. Ce n’est pas une liste définitive des 2 000 verbes les plus courants.",
- "about.accuracyText": "Les règles de conjugaison de l’app ont été comparées à {engine}Morph-it!{/engine}, et les différences pour les verbes proposés ont été examinées. Le passé composé, les formes réfléchies et les traductions n’ont pas été vérifiés de façon indépendante. L’étude de l’italien reste en bêta jusqu’à sa relecture par une personne qui parle couramment.",
+ "about.accuracyText": "Les règles de conjugaison de l’app ont été comparées à {engine}Morph-it!{/engine}, et les différences pour les verbes proposés ont été examinées. Le passé composé, les formes réfléchies et les traductions n’ont pas été vérifiés de façon indépendante.",
  "appearance.speech": "Prononciation (italien)",
  "appearance.speechHint": "Le haut-parleur apparaît avec la réponse si l’appareil prend en charge la synthèse vocale. Une voix italienne locale doit être installée.",
  "language.cardsHint": "Sens des verbes, cartes de grammaire et explications. Les verbes, formes et exemples italiens restent toujours en italien."
