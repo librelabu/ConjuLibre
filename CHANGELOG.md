@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Translation check in all five languages: verb meanings, example sentences, vocabulary decks, grammar cards and app text were checked and corrected, for example “merluza” (nasello), “cuyo” (dont le / dont la) and “pretendere” (to demand).
+- More natural example sentences: German separable and reflexive verbs, French and Italian compound tenses with être and essere, English irregular forms, and Spanish commands such as “detente”.
+
 ## 1.8.0
 - Grammar for studying Italian (beta): connectors, word formation, and grammar and usage, with 142 topics, fill-in sentences and a searchable reference. Explanations are in English, German, French and Spanish, with word patterns from each of these languages to Italian.
 - Italian verb pages show the verb itself in the example for each tense, as Spanish ones already do, in all four card languages.

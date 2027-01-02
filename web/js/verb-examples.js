@@ -47,6 +47,7 @@ function spanishGloss(v,language){
  return (v!==base&&PRONOMINAL_VARIANTS.has(base)?g.pronominal?.[base]?.[1]:g.glosses?.[base])||'';
 }
 // The first sense of a verb is its default translation; a language can choose a better one for the example.
+// A phrase ending in ! is complete as it stands and takes no noun: "se tromper de chemin!".
 function examplePhrase(v,language){
  return EXAMPLE_STUDY.translations(language).phrases[v]||EXAMPLE_STUDY.gloss(v,language).split(';')[0].replace(/ ?\([^)]*\)/g,'').trim();
 }
@@ -61,7 +62,7 @@ function exampleFor(v,t){
  const noun=id=>(examples.nouns[id]??''),object=noun(spec.noun);
  const thing=spec.subject&&(spec.subject==='_'?'_':noun(spec.subject));
  // "Me gusta la película": the thing liked becomes the object, except in Italian and Spanish ("mi piacere", "me gustar").
- const phrase=examplePhrase(v,language),swap=spec.liking&&!/^m[ie] /.test(phrase);
- const companion=spec.preposition==='con'?object:'';
- return [studied,upperFirst(examples.sentence(EXAMPLE_STUDY.tenses[t]||t,{phrase,object:swap?(/dolor|have a|avoir mal|avere mal|haben$/.test(phrase)?'':thing):companion?'':object,companion,subject:swap?null:thing,steady:spec.steady,unwanted:spec.unwanted&&!spec.liking,liking:spec.liking}))];
+ const chosen=examplePhrase(v,language),whole=chosen.endsWith('!'),phrase=whole?chosen.slice(0,-1):chosen,swap=spec.liking&&!/^m[ie] /.test(phrase);
+ const companion=!whole&&spec.preposition==='con'?object:'';
+ return [studied,upperFirst(examples.sentence(EXAMPLE_STUDY.tenses[t]||t,{phrase,object:whole?'':swap?(/dolor|have a|avoir mal|avere mal|haben$/.test(phrase)?'':thing):companion?'':object,companion,subject:swap?null:thing,steady:spec.steady,unwanted:spec.unwanted&&!spec.liking,liking:spec.liking}))];
 }

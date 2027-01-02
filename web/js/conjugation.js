@@ -96,6 +96,8 @@ function withPronoun(base,t,i,f){
    if(base==='ir'&&i===4&&word==='id')return 'idos';
    if(i===3)return stressPenult(word.slice(0,-1))+p;
    if(i===4)return (base.endsWith('ir')?word.slice(0,-2)+'í':word.slice(0,-1))+p;
+   // Stressed on its last syllable, the verb loses its accent: impón → imponte, detén → detente.
+   if(i===1&&/[áéíóú]n$/.test(word))return word.replace(/[áéíóú](?=n$)/,c=>'aeiou'['áéíóú'.indexOf(c)])+p;
    return stressPenult(word)+p;
   }
   if(t==='ger')return stressPenult(word)+'se';

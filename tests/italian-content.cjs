@@ -34,7 +34,7 @@ for(const id of languages){
 // 3. Known sentences: auxiliaries, agreement, contractions, reflexive verbs and verbs like piacere.
 const known={'aprire pres':'Oggi apro la finestra.','andare pp':'Ieri sono andato al mercato.','passare pp':'Ieri sono passato per la piazza.','nascere pp':'Ieri il neonato è nato.','uscire neg':'Non uscire di casa.','piacere pp':'Ieri mi è piaciuto il film.','alzarsi cmd':'Alzati dal divano.','lavorare impf':'Mentre lavoravo a casa, è squillato il telefono.','abbaiare inf':'Il cane può abbaiare.'};
 for(const [key,text] of Object.entries(known)){const [v,t]=key.split(' ');assert.equal(app.read(`(cardLang='en',exampleFor('${v}','${t}'))`)?.[0],text,key)}
-for(const [l,key,text] of [['en','arrabbiarsi part','I have got angry with the neighbour.'],['de','rivelarsi pp','Gestern hat die Prüfung sich als schwierig erwiesen.'],['fr','russare part','J’ai beaucoup ronflé.'],['es','nevicare pres','Hoy nieva.']]){const [v,t]=key.split(' ');assert.equal(app.read(`(cardLang='${l}',exampleFor('${v}','${t}'))`)?.[1],text,key)}
+for(const [l,key,text] of [['en','arrabbiarsi part','I have got angry with the neighbour.'],['de','rivelarsi pp','Gestern hat sich die Prüfung als schwierig erwiesen.'],['fr','russare part','J’ai beaucoup ronflé.'],['es','nevicare pres','Hoy nieva.']]){const [v,t]=key.split(' ');assert.equal(app.read(`(cardLang='${l}',exampleFor('${v}','${t}'))`)?.[1],text,key)}
 app.run("cardLang='en';finishTour();openVerb('aprire')");assert.match(app.node('main').innerHTML,/Oggi apro la finestra\./);
 
 // 4. Grammar: the same sets and sections as Spanish, and IDs that never change once released.

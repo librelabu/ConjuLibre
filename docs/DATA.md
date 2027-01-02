@@ -56,6 +56,14 @@ node tools/compare-italian.cjs /path/to/package/dist/verbs.json
 
 `web/locales/en/italian-vocabulary.js` holds 74 decks with 2,891 cards for studying Italian. They follow the same topics and levels, with Italian words, articles and everyday expressions in place of the Spanish ones, and were written with the help of AI (Claude). `web/locales/<id>/italian-vocabulary.js` has the German, French and Spanish meanings. The Spanish ones are used once Spanish is an app and card language. All of it is beta until a fluent speaker has reviewed it. `tests/fixtures/italian-vocabulary-ids.json` lists the permanent deck IDs, which start with `it-`, and card numbers.
 
+## Translation check
+
+In January 2027 the English, German, French, Italian and Spanish texts were checked with the help of AI (Claude). This does not replace a fluent speaker, so they stay beta.
+
+- **Coverage:** app text, grammar cards and reference pages were read in every language. The example sentence of every verb was read in one past tense, with samples of the other tenses after corrections. Verb meanings and vocabulary were compared with the open dictionaries of [FreeDict](https://freedict.org/), Ding and [Apertium](https://www.apertium.org/), and entries these did not confirm were read one by one.
+- **Grammar:** example sentences and translated verb forms were checked with [LanguageTool](https://languagetool.org/).
+- **Doubtful cases** were looked up in the [RAE dictionaries](https://dle.rae.es/), [Duden](https://www.duden.de/), [DWDS](https://www.dwds.de/), [Larousse](https://www.larousse.fr/), [PONS](https://it.pons.com/), [Treccani](https://www.treccani.it/), the OQLF’s [Vitrine linguistique](https://vitrinelinguistique.oqlf.gouv.qc.ca/) and [Merriam-Webster](https://www.merriam-webster.com/). No text or data from these sources is included in the app.
+
 ## Typography and visual themes
 
 Nunito: copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito), SIL Open Font License 1.1. The HTML embeds Regular and Bold as WOFF for offline use. The glyphs are unchanged; the font format was converted for web embedding. Full OFL is included in `LICENSES/OFL-1.1-Nunito.txt` and in the standalone HTML.
