@@ -5,7 +5,7 @@ const A=s=>s.split(' ');
 const PEOPLE=['je','tu','il / elle / on','nous','vous','ils / elles'];
 const variants=(f,change)=>f.split(' / ').map(change).join(' / ');
 // Verbs and forms that begin with an aspirated h keep je, me, te, se and ne whole.
-const ASPIRATED=/^h(?:a(?:ch|ï|i[sntr]|let|ndic|nt|pp|rc|rnach|sard|t|uss)|e(?:nn|urt)|i(?:ss|érarch)|o(?:ch|nn(?!o)|qu)|u(?:[eéèrl]|an|it|ai|[aâ]))/;
+const ASPIRATED=/^h(?:ât|a(?:ch|ï|i[sntr]|let|ndic|nt|pp|rc|rnach|sard|t|uss)|e(?:nn|urt)|i(?:ss|érarch)|o(?:ch|nn(?!o)|qu)|u(?:[eéèrl]|an|it|ai|[aâ]))/;
 const vowel=w=>/^(?:[aeiouàâéèêëîïôöùûüœæ]|y(?![aeo])|h)/i.test(w)&&!ASPIRATED.test(w);
 const elide=(word,next)=>vowel(next)?word.slice(0,-1)+'’'+next:word+' '+next;
 

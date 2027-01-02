@@ -303,7 +303,7 @@ glosses:{
 "cuisiner":"cucinare",
 "réaliser":"realizzare",
 "se réaliser":"realizzarsi; avverarsi",
-"arranger":"sistemare; convenire",
+"arranger":"sistemare; fare comodo",
 "s’arranger":"sistemarsi; aggiustarsi",
 "mener":"condurre; guidare",
 "menacer":"minacciare",
