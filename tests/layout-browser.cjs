@@ -152,9 +152,13 @@ const testScript=`(async function(){
   if(main.textContent.includes('Import CSV')||main.textContent.includes('Last studied deck'))throw Error('Empty deck directory has unnecessary shortcuts');
   openStudyView('vocabulary');
   if(document.querySelectorAll('#vocabularyRows .ref-row').length!==VOCABULARY.length||main.scrollWidth>main.clientWidth+1)throw Error('Vocabulary list missing or overflowing');
-  setVocabGroup('theme');document.querySelector('.theme-group').open=true;
-  if(document.querySelectorAll('.theme-group').length!==Object.keys(VOCAB_THEMES).length||main.scrollWidth>main.clientWidth+1)throw Error('Themes missing or overflowing');
-  setVocabGroup('level');
+  document.getElementById('groupThemes').click();
+  if(document.querySelectorAll('#vocabularyRows .ref-row').length!==Object.keys(VOCAB_THEMES).length||main.scrollWidth>main.clientWidth+1)throw Error('Themes missing or overflowing');
+  document.querySelector('#vocabularyRows .ref-row').click();
+  if(studyView!=='theme'||document.querySelectorAll('#vocabularyRows .ref-row').length!==8||main.scrollWidth>main.clientWidth+1)throw Error('Theme page missing or overflowing');
+  goBack();for(let i=0;i<80&&studyView!=='vocabulary';i++)await new Promise(resolve=>setTimeout(resolve,25));
+  if(studyView!=='vocabulary'||document.querySelectorAll('#vocabularyRows .ref-row').length!==Object.keys(VOCAB_THEMES).length)throw Error('Back did not return to the themes');
+  document.getElementById('groupThemes').click();
   openStudyView('custom');openStudyView('import');
   document.getElementById('csvName').value='Health';
   document.getElementById('csvField').value='tab';csvOptionsChanged();

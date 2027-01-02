@@ -34,13 +34,17 @@ app.run("setHistoryGroup('deck')");assert(panel().includes('historyDeckRows'));a
 // Verb rankings can be sorted by level.
 app.run("histFilter='all';histVisible=3000;histSort='level';historyRows()");const order=[...app.node('histRows').innerHTML.matchAll(/class="tag">([ABC]\d)</g)].map(m=>m[1]);
 assert.equal(order.length,app.run('verbs.length'));assert.deepEqual(order,[...order].sort());
-// Choosing vocabulary: themes open to decks, follow the level filter, and give way to search results.
-const rows=()=>app.node('vocabularyRows').innerHTML;
-app.run("openStudyView('vocabulary');setVocabGroup('theme')");assert.equal(rows().split('<details').length-1,14);assert.equal(rows().split('chooseStudySet').length-1,74);
-app.run("setVocabLevel('A1')");assert(!rows().includes('Body &amp; health')&&rows().includes('Basics')&&!rows().includes('>A2<'));
-app.run("setVocabLevel('');vocabQuery='nature';vocabularyRows()");assert(!rows().includes('<details'));assert.equal(rows().split('chooseStudySet').length-1,4);
-// The level of the set being studied is in the top bar. Verbs, and decks without one, show none.
-app.run("chooseStudySet('vocab:weather-seasons')");assert.match(html(),/study-set-label">Vocabulary: Weather &amp; Seasons<\/span><span class="tag">A2</);assert(html().includes('current: Vocabulary: Weather &amp; Seasons · A2'));
-app.run("chooseStudySet('custom:d-one')");assert(!/study-selector.*class="tag"/.test(html()));
-app.run("getCustom('custom:d-one').level='B1';renderStudy()");assert.match(html(),/study-set-label">[^<]*<\/span><span class="tag">B1</);
+// Choosing vocabulary: one list as before, or themes that open on a page of their own.
+const rows=()=>app.node('vocabularyRows').innerHTML,decks=()=>rows().split('chooseStudySet').length-1,themes=()=>rows().split('openVocabTheme').length-1;
+app.run("openStudyView('vocabulary')");assert.equal(decks(),74);assert(html().includes('role="switch" aria-checked="false"'));
+app.run('toggleVocabThemes()');assert.equal(themes(),14);assert.equal(decks(),0);
+assert.equal(boot({scripts,read,saved:JSON.parse(app.memory['conjulibre-es-v1'])}).run('state.settings.groupThemes'),true,'The choice is remembered');
+app.run("openVocabTheme('food')");assert.equal(app.run('studyView'),'theme');assert(html().includes('Food &amp; cooking')&&!html().includes('groupThemes'));assert.equal(decks(),6);
+app.run("setVocabLevel('B1')");assert.equal(decks(),2);app.run('goBack()');assert.equal(app.run('studyView'),'vocabulary');assert(!rows().includes('Basics'),'The level filter follows');
+app.run("setVocabLevel('');vocabQuery='nature';vocabularyRows()");assert.equal(decks(),4);app.run("vocabQuery=''");
+app.run("navigateTo({page:'study',verb:null,studyView:'theme',theme:'zzz',scroll:0})");assert.equal(app.run('studyView'),'vocabulary','An unknown theme falls back to the list');
+// The level and theme are below the card, not in the top bar. Own decks show a level if they have one.
+app.run("chooseStudySet('vocab:weather-seasons')");assert(html().includes('<p class="card-summary">Level A2 · Nature &amp; environment</p>'));assert.match(html(),/study-set-label">Vocabulary: Weather &amp; Seasons<\/span><span class="study-set-icon"/);
+app.run("chooseStudySet('custom:d-one')");assert(!html().includes('card-summary'));
+app.run("getCustom('custom:d-one').level='B1';renderStudy()");assert(html().includes('<p class="card-summary">Level B1</p>'));
 console.log('Levels and themes passed.');
