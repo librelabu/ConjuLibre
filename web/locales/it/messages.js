@@ -238,6 +238,7 @@ LOCALES.it={
   "count.cards":{"one":"{n} carta","other":"{n} carte"},
   "count.reviews":{"one":"{n} ripasso","other":"{n} ripassi"},
   "count.verbs":{"one":"{n} verbo","other":"{n} verbi"},
+  "count.words":{"one":"{n} parola","other":"{n} parole"},
 
   "weak.periodTense":"Ultimi 30 giorni · almeno 10 risposte per tempo",
   "weak.pairs":{"one":"{n} coppia verbo–tempo difficile","other":"{n} coppie verbo–tempo difficili"},
@@ -257,7 +258,7 @@ LOCALES.it={
   "coverage.cards":"{n} / {total} carte",
 
   "nav.history":"Cronologia",
-  "nav.verbs":"Verbi",
+  "nav.verbs":"Parole",
   "nav.reference":"Schede",
   "nav.settings":"Impostazioni",
   "nav.label":"Navigazione principale",
@@ -295,9 +296,6 @@ LOCALES.it={
   "library.all":"Tutti",
   "library.saved":"Salvati",
   "library.save":"Salva il verbo",
-  "library.eyebrow":"Schede di coniugazione",
-  "library.title":"Elenco dei verbi",
-  "library.summary":"2000 verbi di base · {n} voci",
   "library.search":"Cerca un verbo in spagnolo o in {language}",
   "library.sort":"Ordina l’elenco",
   "library.popularity":"Frequenza",
@@ -309,7 +307,10 @@ LOCALES.it={
   "library.irregular":"Irregolare",
   "library.savedCount":{"one":"{n} verbo salvato","other":"{n} verbi salvati"},
   "library.studySaved":"Esercitati",
+  "library.verbs":"Verbi",
   "library.noMatch":"Nessun verbo trovato.",
+  "library.noWords":"Nessuna parola trovata.",
+  "library.studyDeck":"Esercitati: {name}",
 
   "deckHistory.studied":"{n} / {total} carte studiate",
   "deckHistory.hint":"Precisione totale e numero di carte studiate. Tocca una serie per vedere il dettaglio delle carte.",

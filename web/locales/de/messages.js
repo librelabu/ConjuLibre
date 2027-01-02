@@ -238,6 +238,7 @@ LOCALES.de={
   "count.cards":{"one":"{n} Karte","other":"{n} Karten"},
   "count.reviews":{"one":"{n} Wiederholung","other":"{n} Wiederholungen"},
   "count.verbs":{"one":"{n} Verb","other":"{n} Verben"},
+  "count.words":{"one":"{n} Wort","other":"{n} Wörter"},
 
   "weak.periodTense":"Letzte 30 Tage · mindestens 10 Antworten pro Zeitform",
   "weak.pairs":{"one":"{n} schwaches Paar aus Verb und Zeitform","other":"{n} schwache Paare aus Verb und Zeitform"},
@@ -257,7 +258,7 @@ LOCALES.de={
   "coverage.cards":"{n} / {total} Karten",
 
   "nav.history":"Verlauf",
-  "nav.verbs":"Verben",
+  "nav.verbs":"Wörter",
   "nav.reference":"Referenz",
   "nav.settings":"Einstellungen",
   "nav.label":"Hauptnavigation",
@@ -295,9 +296,6 @@ LOCALES.de={
   "library.all":"Alle",
   "library.saved":"Gemerkt",
   "library.save":"Verb merken",
-  "library.eyebrow":"Konjugationsreferenz",
-  "library.title":"Verbliste",
-  "library.summary":"2.000 Grundverben · {n} Lerneinträge",
   "library.search":"Verben auf Spanisch oder {language} suchen",
   "library.sort":"Verbliste sortieren",
   "library.popularity":"Häufigkeit",
@@ -309,7 +307,10 @@ LOCALES.de={
   "library.irregular":"Unregelmäßig",
   "library.savedCount":{"one":"{n} gemerktes Verb","other":"{n} gemerkte Verben"},
   "library.studySaved":"Gemerkte üben",
+  "library.verbs":"Verben",
   "library.noMatch":"Keine passenden Verben.",
+  "library.noWords":"Keine passenden Wörter.",
+  "library.studyDeck":"Üben: {name}",
 
   "deckHistory.studied":"{n} / {total} Karten gelernt",
   "deckHistory.hint":"Gesamte Trefferquote und Anzahl gelernter Karten. Tippe auf ein Set, um die einzelnen Karten zu sehen.",
