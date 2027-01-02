@@ -1618,7 +1618,7 @@ glosses:{
 "meditare":"meditieren; nachdenken",
 "ridire":"noch einmal sagen; einwenden",
 "rincorrere":"hinterherlaufen",
-"conferire":"verleihen; beraten",
+"conferire":"verleihen; sich beraten",
 "influire":"Einfluss haben (auf)",
 "abbinare":"kombinieren; zuordnen",
 "distogliere":"abwenden; ablenken",

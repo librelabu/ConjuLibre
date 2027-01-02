@@ -84,10 +84,10 @@ const REFERENCE_DATA=[
  ["pronouns","Pronouns","Direct, indirect, reflexive & placement",[
   ["Direct object pronouns","Me, te, lo/la, nos, os, los/las replace a direct object. Third-person forms generally agree with the object’s gender and number.",[["Veo la película. → La veo.","I see the film. → I see it."],["Leo los libros. → Los leo.","I read the books. → I read them."],["Os espero.","I’m waiting for you (plural informal)."]],"","ahust"],
   ["Indirect object pronouns","Me, te, le, nos, os, les normally indicate a recipient or other indirect object.",[["Le doy el libro.","I give him/her the book."],["Os escribo mañana.","I’ll write to you tomorrow (plural informal)."],["Les envié un mensaje.","I sent them a message."]],"Le and les do not distinguish gender.","10qsula"],
-  ["Combining pronouns","The indirect object pronoun comes before the direct object pronoun. Le and les become se before lo, la, los or las.",[["Se lo doy.","I give it to them."],["Me la mandaron.","They sent it to me."],["Te los enseño.","I’ll show them to you."]],"The recipient can be clarified with a él, a ella, a ellos, etc.","k6s2qr"],
+  ["Combining pronouns","The indirect object pronoun comes before the direct object pronoun. Le and les become se before lo, la, los or las.",[["Se lo doy.","I give it to him/her/them."],["Me la mandaron.","They sent it to me."],["Te los enseño.","I’ll show them to you."]],"The recipient can be clarified with a él, a ella, a ellos, etc.","k6s2qr"],
   ["Reflexive pronouns","Me, te, se, nos, os, se can indicate that the subject acts on itself or are required by a pronominal verb.",[["Me lavo.","I wash myself."],["Nos levantamos temprano.","We get up early."],["Os vais a casa.","You’re going home (plural informal)."]],"","i4c5rp"],
   ["Reciprocal pronouns","Nos, os and se can also describe people doing things to each other.",[["Nos conocemos desde hace años.","We’ve known each other for years."],["Se ayudan mucho.","They help each other a lot."]],"Context distinguishes reciprocal from reflexive meanings.","1xadxbv"],
-  ["Before a finite verb","Object pronouns normally precede an ordinary conjugated verb.",[["Te quiero.","I love you."],["No lo entiendo.","I don’t understand it."],["Se lo conté.","I told them about it."]],"","oixzj5"],
+  ["Before a finite verb","Object pronouns normally precede an ordinary conjugated verb.",[["Te quiero.","I love you."],["No lo entiendo.","I don’t understand it."],["Se lo conté.","I told him/her/them about it."]],"","oixzj5"],
   ["With an infinitive","With a standalone infinitive, attach the pronoun. In many verb + infinitive constructions, it can also precede the conjugated verb.",[["Quiero verlo. / Lo quiero ver.","I want to see it."],["Antes de irme.","Before I leave."],["Voy a decírtelo.","I’m going to tell you (it)."]],"","1roz9fd"],
   ["With a gerund","Attach pronouns to a gerund, or with a progressive construction place them before the conjugated auxiliary. Add accents where needed.",[["Estoy leyéndolo. / Lo estoy leyendo.","I’m reading it."],["Sigo buscándote.","I’m still looking for you."]],"","19qg9s1"],
   ["Affirmative commands","Attach object and reflexive pronouns to positive commands; add a written accent where required.",[["Dímelo.","Tell me (it)."],["Siéntate.","Sit down."],["Decidme.","Tell me (plural informal)."]],"","rmdyif"],
@@ -356,7 +356,7 @@ const USAGE_CLOZE={
   "Le doy el libro."
  ],
  "pronouns:k6s2qr": [
-  "I give it to them.",
+  "I give it to him/her/them.",
   "___ doy.",
   "Se lo doy."
  ],

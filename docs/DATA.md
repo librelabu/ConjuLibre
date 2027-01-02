@@ -73,6 +73,14 @@ node tools/compare-french.cjs /path/to/package/dist/conjugations.json
 
 The French grammar and examples are organised in the same way, in `web/locales/<id>/french-reference.js`, `web/data/verb-examples-fr.js` and `web/locales/<id>/french-examples.js`, with explanations in English, German, Spanish and Italian. `web/locales/en/french-vocabulary.js` holds 74 decks with 2,894 cards on the same topics and levels, with IDs that start with `fr-`. A note gives the gender of nouns whose article does not show it, such as *l’eau*. All of it was written with the help of AI (Claude) and is beta until a fluent speaker has reviewed it. The permanent IDs are in `tests/fixtures/french-grammar-ids.json` and `tests/fixtures/french-vocabulary-ids.json`.
 
+## Translation check
+
+In January 2027 the English, German, French, Italian and Spanish texts were checked with the help of AI (Claude). This does not replace a fluent speaker, so they stay beta.
+
+- **Coverage:** app text, grammar cards and reference pages were read in every language. The example sentence of every verb was read in one past tense, with samples of the other tenses after corrections. Verb meanings and vocabulary were compared with the open dictionaries of [FreeDict](https://freedict.org/), Ding and [Apertium](https://www.apertium.org/), and entries these did not confirm were read one by one.
+- **Grammar:** example sentences and translated verb forms were checked with [LanguageTool](https://languagetool.org/).
+- **Doubtful cases** were looked up in the [RAE dictionaries](https://dle.rae.es/), [Duden](https://www.duden.de/), [DWDS](https://www.dwds.de/), [Larousse](https://www.larousse.fr/), [PONS](https://it.pons.com/), [Treccani](https://www.treccani.it/), the OQLF’s [Vitrine linguistique](https://vitrinelinguistique.oqlf.gouv.qc.ca/) and [Merriam-Webster](https://www.merriam-webster.com/). No text or data from these sources is included in the app.
+
 ## Typography and visual themes
 
 Nunito: copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito), SIL Open Font License 1.1. The HTML embeds Regular and Bold as WOFF for offline use. The glyphs are unchanged; the font format was converted for web embedding. Full OFL is included in `LICENSES/OFL-1.1-Nunito.txt` and in the standalone HTML.

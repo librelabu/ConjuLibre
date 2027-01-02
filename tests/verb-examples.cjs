@@ -2,7 +2,7 @@
 // Every verb page shows the verb itself in its examples, in every card language.
 const assert=require('node:assert/strict');
 const {scripts,read}=require('../scripts/lib/web-source.cjs');
-const {boot}=require('./helpers/screens.cjs');
+const {boot,profile}=require('./helpers/screens.cjs');
 const app=boot({scripts,read}),languages=app.read('Object.keys(LOCALES)').filter(l=>l!=='es') /* never a card language here */,tenses=[...app.read('STUDY_T.map(t=>t[0])'),'inf','ger','part'];
 
 // 1. The lists are complete: no unknown verbs, nouns or phrases, and every noun in every language.
@@ -33,10 +33,10 @@ for(const id of languages){
 
 // 3. Known sentences: contractions, word order, reflexive verbs, things as subjects and verbs like gustar.
 const known={
- en:{'abrir pres':'Today I am opening the window.','irse part':'I have left the party.','ladrar inf':'The dog can bark.','valer ger':'The painting is still worth a lot.','inclinar neg':'Don’t tilt your head.'},
- de:{'asistir neg':'Nimm nicht an der Besprechung teil.','cenar part':'Ich habe zu Hause zu Abend gegessen.','enfrentar subra':'Wenn ich mich dem Problem stellen würde, würde ich es dir sagen.','deslizar part':'Ich habe den Finger gleiten lassen.','ladrar part':'Der Hund hat gebellt.'},
- fr:{'hablar pres':'Aujourd’hui, je parle avec le professeur.','irse pret':'Hier, je suis parti de la fête.','coleccionar neg':'Ne collectionne pas de timbres.','penetrar part':'La lumière a pénétré dans la grotte.'},
- it:{'asistir inf':'Voglio partecipare alla riunione.','irse neg':'Non andartene dalla festa.','depender fut':'Domani dipenderò dall’aiuto.','penetrar inf':'La luce può penetrare nella grotta.'}
+ en:{'abrir pres':'Today I am opening the window.','irse part':'I have left the party.','ladrar inf':'The dog can bark.','valer ger':'The painting is still worth a lot.','inclinar neg':'Don’t tilt your head.','soportar pret':'Yesterday I bore the noise.','aprovechar part':'I have made the most of the time.','mentir part':'The witness has told a lie.','dotar ger':'I am equipping the laboratory.'},
+ de:{'asistir neg':'Nimm nicht an der Besprechung teil.','cenar part':'Ich habe zu Hause zu Abend gegessen.','enfrentar subra':'Wenn ich mich dem Problem stellen würde, würde ich es dir sagen.','deslizar part':'Ich habe den Finger gleiten lassen.','ladrar part':'Der Hund hat gebellt.','evolucionar pres':'Heute entwickelt sich die Situation.','restablecer pres':'Heute stelle ich die Ruhe wieder her.','subir part':'Ich bin die Treppe hinaufgegangen.','poder subse':'Niemand erwartete, dass ich ausgehen könnte.','estudiar neg':'Lerne keine Geschichte.'},
+ fr:{'hablar pres':'Aujourd’hui, je parle avec le professeur.','irse pret':'Hier, je suis parti de la fête.','coleccionar neg':'Ne collectionne pas de timbres.','penetrar part':'La lumière a pénétré dans la grotte.','equivocarse pret':'Hier, je me suis trompé de numéro.','opositar pret':'Hier, j’ai passé le concours pour le poste.','convertirse pret':'Hier, je suis devenu le héros.','hipar sub':'Il est possible que je hoquette.'},
+ it:{'asistir inf':'Voglio partecipare alla riunione.','irse neg':'Non andartene dalla festa.','depender fut':'Domani dipenderò dall’aiuto.','penetrar inf':'La luce può penetrare nella grotta.','zarpar pret':'Ieri la nave è salpata.','suspender pret':'Ieri sono stato bocciato all’esame.'}
 };
 for(const [id,list] of Object.entries(known))for(const [key,text] of Object.entries(list)){const [v,t]=key.split(' ');assert.equal(app.read(`(cardLang='${id}',exampleFor('${v}','${t}'))`)?.[1],text,key)}
 
@@ -47,4 +47,15 @@ assert.match(html,/Hoy abro la ventana\./);assert.match(html,/Quiero abrir la ve
 app.run("openVerb('ladrar')");html=app.node('main').innerHTML;
 assert.match(html,/Hoy ladra el perro\./);assert(html.includes(app.read("tr('detail.noExample')")));
 app.run("openVerb('haber')");assert(app.node('main').innerHTML.includes(app.read('NOTES.perf[1]')));
+// 5. The same while Italian is studied, with Spanish among the card languages.
+const italian=boot({scripts,read,saved:{...JSON.parse(boot({scripts,read,saved:profile()}).memory['conjulibre-es-v1']),studyLanguage:'it'}});
+const studied={
+ en:{'affermarsi pp':'Yesterday the artist established themselves.','scusarsi cmd':'Apologise to the neighbour.'},
+ de:{'rivestirsi pp':'Gestern habe ich mich zu Hause wieder angezogen.','fraintendere pp':'Gestern habe ich die Nachricht missverstanden.'},
+ fr:{'comportarsi pp':'Hier, je me suis bien comporté.','fraintendere inf':'Je ne veux pas mal comprendre le message.','scoraggiarsi pp':'Hier, l’équipe s’est découragée.'},
+ es:{'richiamare pp':'Ayer volví a llamar al vecino.','rivestirsi pp':'Ayer me vestí otra vez en casa.'}
+};
+for(const [id,list] of Object.entries(studied))for(const [key,text] of Object.entries(list)){const [v,t]=key.split(' ');assert.equal(italian.read(`(cardLang='${id}',exampleFor('${v}','${t}'))`)?.[1],text,key)}
+for(const [verb,command] of [['detener','detente'],['imponer','imponte'],['poner','ponte'],['sentar','siéntate']])assert.equal(app.read(`withPronoun('${verb}','cmd',1,raw('${verb}','cmd',1))`),command);
+
 console.log(`Verb examples passed: ${verbs.length} verbs, ${tenses.length} forms, ${languages.length} languages.`);

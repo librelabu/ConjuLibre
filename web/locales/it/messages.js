@@ -388,7 +388,7 @@ LOCALES.it={
 
   "perfect.title":"Tempi composti",
   "perfect.hint":"haber + participio",
-  "perfect.explain":"Coniuga haber con le forme semplici qui sotto e aggiungi un participio passato. Il participio non cambia mai secondo la persona o il genere. Queste costruzioni sono solo di consultazione.",
+  "perfect.explain":"Coniuga haber con le forme semplici qui sotto e aggiungi un participio passato. Il participio non cambia mai in base alla persona o al genere. Queste costruzioni sono solo di consultazione.",
   "perfect.formula":"{tense} di haber + participio",
 
   "progressive.title":"Forme progressive",
