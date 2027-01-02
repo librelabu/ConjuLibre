@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.9.0
 - Study French (beta): choose Spanish, Italian or French under Settings > Language. It includes 2,000 common verbs in ten tenses, with the passé composé, reflexive verbs, verb families, a reference of regular endings and an example sentence for each verb in each tense.
 - Grammar for studying French: connectors, word formation, and grammar and usage, with 145 topics, fill-in sentences and a searchable reference.
 - Vocabulary for studying French: 74 included decks with 2,894 words and phrases, from A1 to B2.
