@@ -78,6 +78,7 @@ The French grammar and examples are organised in the same way, in `web/locales/<
 In January 2027 the English, German, French, Italian and Spanish texts were checked with the help of AI (Claude). This does not replace a fluent speaker, so they stay beta.
 
 - **Coverage:** app text, grammar cards and reference pages were read in every language. The example sentence of every verb was read in one past tense, with samples of the other tenses after corrections. Verb meanings and vocabulary were compared with the open dictionaries of [FreeDict](https://freedict.org/), Ding and [Apertium](https://www.apertium.org/), and entries these did not confirm were read one by one.
+- **French study:** every verb meaning, auxiliary, vocabulary card and grammar topic was read in English, German, Spanish and Italian, together with the passé composé example of every verb. Vocabulary and meanings were not compared with the open dictionaries above.
 - **Grammar:** example sentences and translated verb forms were checked with [LanguageTool](https://languagetool.org/).
 - **Doubtful cases** were looked up in the [RAE dictionaries](https://dle.rae.es/), [Duden](https://www.duden.de/), [DWDS](https://www.dwds.de/), [Larousse](https://www.larousse.fr/), [PONS](https://it.pons.com/), [Treccani](https://www.treccani.it/), the OQLF’s [Vitrine linguistique](https://vitrinelinguistique.oqlf.gouv.qc.ca/) and [Merriam-Webster](https://www.merriam-webster.com/). No text or data from these sources is included in the app.
 
