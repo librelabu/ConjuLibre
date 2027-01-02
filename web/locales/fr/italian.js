@@ -2131,7 +2131,6 @@ messages:{
  "voice.missing": "Aucune voix italienne locale disponible. Installe-en une dans les paramètres de l’appareil.",
  "set.verbsHint": "2 000 verbes · 10 temps",
  "search.languages": "Chercher en italien ou en {language}…",
- "library.summary": "{n} verbes courants",
  "library.search": "Chercher un verbe en italien ou en {language}",
  "library.rank": "Rang / italien",
  "library.footer": "Les traductions en {language} sont de courtes aides à l’étude, pas des définitions complètes. Les verbes sont classés selon leur fréquence dans les sous-titres de films et de séries. Les verbes réfléchis suivent leur verbe de base. Ce n’est pas une liste définitive des 2 000 verbes les plus courants.",

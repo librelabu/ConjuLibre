@@ -36,6 +36,7 @@ ConjuLibre helps you learn the Spanish spoken in Spain, *vosotros* included, and
 - Your own decks. Write the cards in the app, or import them from a CSV file or pasted text. Mark each deck with a level from A1 to C2 if you like. Study them in either direction and export them whenever you like.
 
 **Look things up**
+- Search all verbs and included vocabulary in either language, from one search field. Drag the handle beside a long list to jump to a rank, level or letter.
 - Every verb has its full conjugation, with notes on when to use each tense.
 - A searchable guide covers regular endings, *ser* and *estar*, *por* and *para*, pronouns, prepositions and more.
 

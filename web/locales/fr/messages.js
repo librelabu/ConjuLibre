@@ -235,6 +235,7 @@ LOCALES.fr={
   "count.cards":{"one":"{n} carte","other":"{n} cartes"},
   "count.reviews":{"one":"{n} révision","other":"{n} révisions"},
   "count.verbs":{"one":"{n} verbe","other":"{n} verbes"},
+  "count.words":{"one":"{n} mot","other":"{n} mots"},
 
   "weak.periodTense":"30 derniers jours · au moins 10 réponses par temps",
   "weak.pairs":{"one":"{n} paire verbe–temps difficile","other":"{n} paires verbe–temps difficiles"},
@@ -254,7 +255,7 @@ LOCALES.fr={
   "coverage.cards":"{n} / {total} cartes",
 
   "nav.history":"Historique",
-  "nav.verbs":"Verbes",
+  "nav.verbs":"Mots",
   "nav.reference":"Fiches",
   "nav.settings":"Paramètres",
   "nav.label":"Navigation principale",
@@ -292,9 +293,6 @@ LOCALES.fr={
   "library.all":"Tous",
   "library.saved":"Favoris",
   "library.save":"Ajouter aux favoris",
-  "library.eyebrow":"Fiches de conjugaison",
-  "library.title":"Liste des verbes",
-  "library.summary":"2 000 verbes de base · {n} entrées",
   "library.search":"Chercher un verbe en espagnol ou en {language}",
   "library.sort":"Trier la liste",
   "library.popularity":"Fréquence",
@@ -306,7 +304,10 @@ LOCALES.fr={
   "library.irregular":"Irrégulier",
   "library.savedCount":{"one":"{n} verbe favori","other":"{n} verbes favoris"},
   "library.studySaved":"Pratiquer",
+  "library.verbs":"Verbes",
   "library.noMatch":"Aucun verbe trouvé.",
+  "library.noWords":"Aucun mot trouvé.",
+  "library.studyDeck":"Pratiquer : {name}",
 
   "deckHistory.studied":"{n} / {total} cartes étudiées",
   "deckHistory.hint":"Précision totale et nombre de cartes étudiées. Touche une série pour voir le détail de ses cartes.",

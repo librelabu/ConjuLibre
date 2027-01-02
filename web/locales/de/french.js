@@ -2132,7 +2132,6 @@ messages:{
  "voice.missing": "Keine lokale Stimme für Französisch verfügbar. Installiere eine in den Geräteeinstellungen.",
  "set.verbsHint": "2.000 Verben · 10 Zeitformen",
  "search.languages": "Auf Französisch oder {language} suchen…",
- "library.summary": "{n} häufige Verben",
  "library.search": "Verben auf Französisch oder {language} suchen",
  "library.rank": "Rang / Französisch",
  "library.footer": "Die Bedeutungen auf {language} sind kurze Lernhilfen, keine vollständigen Wörterbucheinträge. Die Verben sind danach sortiert, wie oft sie in Film- und Fernsehuntertiteln vorkommen. Reflexive Verben folgen auf ihr Grundverb. Das ist keine endgültige Liste der 2.000 häufigsten Verben.",

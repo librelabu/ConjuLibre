@@ -2130,7 +2130,6 @@ messages:{
  "voice.missing": "No local French voice available. Install one in device settings.",
  "set.verbsHint": "2,000 verbs · 10 tenses",
  "search.languages": "Search French or {language}…",
- "library.summary": "{n} common verbs",
  "library.search": "Search French or {language} verbs",
  "library.rank": "Rank / French",
  "library.footer": "{language} meanings are concise study glosses, not exhaustive dictionary entries. The verbs are ordered by how often they appear in film and television subtitles. Reflexive verbs follow their base verb. This is not a definitive top-2,000 list.",
