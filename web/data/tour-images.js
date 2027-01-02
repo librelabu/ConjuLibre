@@ -2,27 +2,75 @@
 // Generated metadata. Update using scripts/update-tour-previews.cjs.
 const TOUR_IMAGES=[
   {
+    "study": "es",
     "page": "study",
-    "alt": "Practice screen showing a study-set selector, a revealed conjugation card and recall ratings.",
     "source": "current",
-    "src": "./assets/tour/study.png"
+    "src": "./assets/tour/es/study.png"
   },
   {
+    "study": "es",
     "page": "verbs",
-    "alt": "Verb library search results showing quedar and quedarse as separate study entries.",
     "source": "current",
-    "src": "./assets/tour/verbs.png"
+    "src": "./assets/tour/es/verbs.png"
   },
   {
+    "study": "es",
     "page": "reference",
-    "alt": "Reference screen with category icons and grammar topics.",
     "source": "current",
-    "src": "./assets/tour/reference.png"
+    "src": "./assets/tour/es/reference.png"
   },
   {
+    "study": "es",
     "page": "settings",
-    "alt": "Settings showing the launch study-set choice and daily study goal.",
     "source": "current",
-    "src": "./assets/tour/settings.png"
+    "src": "./assets/tour/es/settings.png"
+  },
+  {
+    "study": "it",
+    "page": "study",
+    "source": "current",
+    "src": "./assets/tour/it/study.png"
+  },
+  {
+    "study": "it",
+    "page": "verbs",
+    "source": "current",
+    "src": "./assets/tour/it/verbs.png"
+  },
+  {
+    "study": "it",
+    "page": "reference",
+    "source": "current",
+    "src": "./assets/tour/it/reference.png"
+  },
+  {
+    "study": "it",
+    "page": "settings",
+    "source": "current",
+    "src": "./assets/tour/it/settings.png"
+  },
+  {
+    "study": "fr",
+    "page": "study",
+    "source": "current",
+    "src": "./assets/tour/fr/study.png"
+  },
+  {
+    "study": "fr",
+    "page": "verbs",
+    "source": "current",
+    "src": "./assets/tour/fr/verbs.png"
+  },
+  {
+    "study": "fr",
+    "page": "reference",
+    "source": "current",
+    "src": "./assets/tour/fr/reference.png"
+  },
+  {
+    "study": "fr",
+    "page": "settings",
+    "source": "current",
+    "src": "./assets/tour/fr/settings.png"
   }
 ];

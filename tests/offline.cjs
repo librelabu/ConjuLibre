@@ -34,7 +34,7 @@ async function dispatch(name,request){let promise;listeners[name]({request,waitU
   assert(r?.ok,asset);assert(Buffer.from(await r.arrayBuffer()).equals(fs.readFileSync(path.join(dir,asset))),asset+' contents differ');
  }
  for(const script of scripts)assert(assets.includes('./'+script));
- assert(assets.includes('./styles.css'));assert(assets.includes('./assets/fonts/nunito-400.woff'));assert(assets.includes('./assets/tour/settings.png'));
+ assert(assets.includes('./styles.css'));assert(assets.includes('./assets/fonts/nunito-400.woff'));assert(assets.includes('./assets/tour/es/settings.png'));
  assert.equal(await dispatch('fetch',{method:'GET',url:ROOT+'auth/login',mode:'navigate'}),undefined);
  assert.equal(await dispatch('fetch',{method:'GET',url:'https://example.com/tracker.js'}),undefined);
  // The page: offer a waiting update, restart once, and never reload uninvited.

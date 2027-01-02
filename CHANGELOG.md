@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The introduction asks on first launch whether you are learning Spanish, Italian or French, and its pictures match that language. Its text now covers vocabulary search, and progress by level and theme.
 - History shows performance by level for verbs, vocabulary and grammar. Vocabulary can also be grouped by theme, such as food or travel, and verbs still by tense. Bars now show accuracy.
 - Verb rankings in History show each verb’s level and can be sorted by it.
 - Group the included vocabulary decks by theme. Each theme opens its own list, and the level filter still applies.

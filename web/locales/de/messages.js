@@ -9,10 +9,10 @@ LOCALES.de={
  sections:{patterns:['Wortmuster',''],affixes:['Vor- und Nachsilben','Erkenne, wie sich die Bedeutung von Wörtern ändert'],grammar:['Grammatik im Vergleich','Ser/estar, por/para, muy/mucho'],constructions:['Verbkonstruktionen','Acabar de, soler, volver a…'],pronouns:['Pronomen','Direkt, indirekt, reflexiv und Stellung'],prepositions:['Verb + Präposition','Depender de, pensar en, empezar a…'],connectors:['Konnektoren & Redewendungen','Gegensatz, Ursache, Gespräch']},
  families:{tener:'Die Familie tener',venir:'Die Familie venir',poner:'Die Familie poner',hacer:'Die Familie hacer',decir:'Die Familie decir',traer:'Die Familie traer',volver:'Die Familie volver',escribir:'Die Familie escribir',cubrir:'Die Familie cubrir',ducir:'Verben auf -ducir','e-ie':'Stammwechsel · e → ie','o-ue':'Stammwechsel · o → ue','e-i':'Stammwechsel · e → i',car:'Schreibweise · -car',gar:'Schreibweise · -gar',zar:'Schreibweise · -zar',uir:'Verben auf -uir'},
  tour:[
-  ['Übe auf deine Art','Tippe zum Aufdecken und bewerte dann, ob du es wusstest. Tippe auf den Namen des Lernsets, um zwischen Konjugation, Grammatik und eigenen Decks zu wechseln.','Übungsansicht mit Lernset-Auswahl, aufgedeckter Konjugationskarte und Bewertung.'],
-  ['Entdecke die Verbliste','Suche in beiden Sprachen, merke dir Verben und vergleiche -se-Formen. Das Buchsymbol auf der Karte öffnet genau diese Zeitform.','Suchergebnisse in der Verbliste mit quedar und quedarse als getrennten Einträgen.'],
+  ['Übe auf deine Art','Tippe zum Aufdecken und bewerte dann, ob du es wusstest. Tippe auf den Namen des Lernsets, um zwischen Konjugation, Grammatik, Wortschatz und eigenen Decks zu wechseln.','Übungsansicht mit Lernset-Auswahl, aufgedeckter Konjugationskarte und Bewertung.'],
+  ['Schlag jedes Wort nach','Suche Verben und Wortschatz in beiden Sprachen. Tippe auf ein Verb, um seine Formen zu sehen. Das Buchsymbol auf der Karte öffnet genau diese Zeitform.','Suchergebnisse mit passenden Verben und ihren Bedeutungen.'],
   ['Lerne mit der Referenz','Entdecke regelmäßige Endungen, Wortmuster, Grammatik und Konnektoren. Grammatik übst du über die Lernset-Auswahl.','Referenzansicht mit Kategoriesymbolen und Grammatikthemen.'],
-  ['Mach es zu deiner App','Wähle Startset, Design und Tagesziel. Der Verlauf erfasst jedes Set. Deinen Fortschritt sicherst du in den Einstellungen.','Einstellungen mit Auswahl des Startsets und Tagesziel.']
+  ['Mach es zu deiner App','Wähle Design, Startset und Tagesziel. Der Verlauf zeigt deinen Fortschritt nach Niveau und Thema. Sichern kannst du ihn in den Einstellungen.','Einstellungen mit Auswahl des Startsets und Tagesziel.']
  ],
  messages:{
   "goal.valueText":"{n} von {goal} Karten heute wiederholt",

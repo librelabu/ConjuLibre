@@ -1,16 +1,24 @@
 
 // ConjuLibre. All application files are bundled locally; only the explicit allowlist is cached.
-const CACHE = 'conjulibre-e2dac9c8522bb142';
+const CACHE = 'conjulibre-106f9ebd7ff7379a';
 const ROOT = new URL('./', self.registration.scope).href;
 const ASSETS = [
   "./",
   "./apple-touch-icon.png",
   "./assets/fonts/nunito-400.woff",
   "./assets/fonts/nunito-700.woff",
-  "./assets/tour/reference.png",
-  "./assets/tour/settings.png",
-  "./assets/tour/study.png",
-  "./assets/tour/verbs.png",
+  "./assets/tour/es/reference.png",
+  "./assets/tour/es/settings.png",
+  "./assets/tour/es/study.png",
+  "./assets/tour/es/verbs.png",
+  "./assets/tour/fr/reference.png",
+  "./assets/tour/fr/settings.png",
+  "./assets/tour/fr/study.png",
+  "./assets/tour/fr/verbs.png",
+  "./assets/tour/it/reference.png",
+  "./assets/tour/it/settings.png",
+  "./assets/tour/it/study.png",
+  "./assets/tour/it/verbs.png",
   "./data/families.js",
   "./data/french.js",
   "./data/grammar-levels.js",

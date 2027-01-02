@@ -42,7 +42,7 @@ Update the offline file list and cache key:
 node scripts/update-web-cache.cjs
 ```
 
-If a screen shown in the introduction changed, retake its screenshots. This needs Chromium or Chrome, or `CHROME_BIN` pointing to it:
+If a screen shown in the introduction changed, retake its screenshots, which are taken once for each studied language. This needs Chromium or Chrome, or `CHROME_BIN` pointing to it:
 
 ```sh
 node scripts/update-tour-previews.cjs
