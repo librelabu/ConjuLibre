@@ -30,6 +30,7 @@ const MAX_CSV_BYTES=4*1024*1024,MAX_DECKS=200,MAX_DECK_CARDS=2000,MAX_TOTAL_CARD
 const DECK_LEVELS=['A1','A2','B1','B2','C1','C2'];
 // Only a known level is stored, so decks without one stay as they were.
 const levelField=x=>DECK_LEVELS.includes(x)?{level:x}:{};
+const setLevel=id=>VOCAB_BY_ID[id]?.level||getCustom(id)?.level||'';
 const levelTag=d=>d.level?`<span class="tag">${H(d.level)}</span>`:'';
 const blankStudy=seen=>({primary:'verbs',tourSeen:!!seen,decks:[],progress:{},topics:{},directions:{}});
 function getCustom(id,data=state.study){return data.decks.find(d=>d.id===id)}
@@ -87,7 +88,7 @@ function validateStudy(input,seen=true){
 try{state.study=validateStudy(state.study,hadSavedState)}catch(e){state.study=blankStudy(true);storageOK=false}
 save();
 let activeSet=state.study.primary,studyView='card',genericCard=null,genericRevealed=false,genericRecent=[],genericSet=null,historyScope='verbs',historyDeck='';
-let historyDeckQuery='',historyIncludeArchived=false,historyCardQuery='',historyCardSort='weak',historyCardVisible=50,customQuery='',customSort='recent',showArchived=false,customVisible=30,vocabQuery='',vocabLevel='',importDraft=null,importError='',importOptions=defaultCsvOptions(),grammarConfig='grammar:connectors';
+let historyDeckQuery='',historyIncludeArchived=false,historyCardQuery='',historyCardSort='weak',historyCardVisible=50,customQuery='',customSort='recent',showArchived=false,customVisible=30,vocabQuery='',vocabLevel='',vocabGroup='level',openTheme='',importDraft=null,importError='',importOptions=defaultCsvOptions(),grammarConfig='grammar:connectors';
 function track(id,create=false){return state.study.progress[id]||(create?(state.study.progress[id]={cards:{},days:{},last:0}):{cards:{},days:{},last:0})}
 function genericWeight(c,id=activeSet){let h=track(id).cards[c.id]||{priority:1};let strength=state.settings.strength;return Math.pow(h.priority,strength/3)*(strength&&Number.isFinite(h.dueAt)?h.dueAt<=Date.now()?1+strength*.22:Math.pow(.25,strength/3):1)}
 function nextGeneric(){
@@ -117,8 +118,8 @@ function studySetLabel(id=activeSet){
  return tr(Object.hasOwn(GRAMMAR_BY_ID,id)?'set.grammarName':isVocab(id)?'set.vocabularyName':'set.customName',{name:setName(id)});
 }
 function studySelectorHTML(){
- const label=studySetLabel();
- return `<button class="study-selector" onclick="openStudyView('hub')" aria-label="${trh('set.choose',{name:label})}" title="${H(label)}"><span class="study-set-label">${H(label)}</span><span class="study-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg></span></button>`;
+ const label=studySetLabel(),level=setLevel(activeSet),name=level?label+' · '+level:label;
+ return `<button class="study-selector" onclick="openStudyView('hub')" aria-label="${trh('set.choose',{name})}" title="${H(name)}"><span class="study-set-label">${H(label)}</span>${levelTag({level})}<span class="study-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg></span></button>`;
 }
 function openStudyView(view,deck=''){
  clearUndo();stopPronunciation();
@@ -217,13 +218,23 @@ function renderStudyDirectory(){
 function studiedCards(id){return Object.values(track(id).cards).filter(h=>h.known+h.missed>0).length}
 function renderVocabulary(){
  const levels=DECK_LEVELS.filter(l=>VOCABULARY.some(d=>d.level===l));
- main.innerHTML=studyBack()+`<h1>${trh('set.vocabulary')}</h1><input class="search" type="search" placeholder="${trh('deck.searchHint')}" aria-label="${trh('deck.search')}" value="${H(vocabQuery)}" oninput="vocabQuery=this.value;vocabularyRows()"><div class="level-filter" role="group" aria-label="${trh('deck.level')}">${['',...levels].map(l=>`<button class="opt" id="vocab-level-${l}" aria-pressed="${vocabLevel===l}" onclick="setVocabLevel('${l}')">${l||trh('common.all')}</button>`).join('')}</div><div class="list ref-list" id="vocabularyRows"></div>`;
+ main.innerHTML=studyBack()+`<h1>${trh('set.vocabulary')}</h1><input class="search" type="search" placeholder="${trh('deck.searchHint')}" aria-label="${trh('deck.search')}" value="${H(vocabQuery)}" oninput="vocabQuery=this.value;vocabularyRows()">${groupSwitch(['level','theme'],vocabGroup,'setVocabGroup')}<div class="level-filter" role="group" aria-label="${trh('deck.level')}">${['',...levels].map(l=>`<button class="opt" id="vocab-level-${l}" aria-pressed="${vocabLevel===l}" onclick="setVocabLevel('${l}')">${l||trh('common.all')}</button>`).join('')}</div><div class="list ref-list" id="vocabularyRows"></div>`;
  vocabularyRows();
 }
 function setVocabLevel(level){vocabLevel=level;renderVocabulary();document.getElementById('vocab-level-'+level)?.focus({preventScroll:true})}
+function setVocabGroup(group){vocabGroup=group;openTheme='';renderVocabulary();document.getElementById('group-'+group)?.focus({preventScroll:true})}
+function openVocabTheme(theme,element){
+ if(!element.isConnected)return;
+ if(element.open){openTheme=theme;document.querySelectorAll('.theme-group[open]').forEach(other=>{if(other!==element)other.open=false})}
+ else if(openTheme===theme)openTheme='';
+}
+function vocabularyRow(id){return `<button class="ref-row" onclick="chooseStudySet('${id}')"><span class="ref-row-label"><strong>${H(setName(id))}</strong><small>${trh('deck.summary',{n:VOCAB_CARDS[id].length,studied:studiedCards(id)})}</small></span>${levelTag(VOCAB_BY_ID[id])}<span class="ref-chevron" aria-hidden="true">›</span></button>`}
+// A search lists the matching decks themselves. Without one, themes open to show their decks.
 function vocabularyRows(){
- const q=searchNorm(vocabQuery),ids=vocabIds().filter(id=>(!vocabLevel||VOCAB_BY_ID[id].level===vocabLevel)&&searchNorm(setName(id)+' '+VOCAB_BY_ID[id].level).includes(q));
- document.getElementById('vocabularyRows').innerHTML=ids.map(id=>`<button class="ref-row" onclick="chooseStudySet('${id}')"><span class="ref-row-label"><strong>${H(setName(id))}</strong><small>${trh('deck.summary',{n:VOCAB_CARDS[id].length,studied:studiedCards(id)})}</small></span>${levelTag(VOCAB_BY_ID[id])}<span class="ref-chevron" aria-hidden="true">›</span></button>`).join('')||`<p class="muted list-empty">${trh('deck.noMatch')}</p>`;
+ const q=searchNorm(vocabQuery),themeName=id=>tr('vocabTheme.'+vocabTheme(id));
+ const ids=vocabIds().filter(id=>(!vocabLevel||VOCAB_BY_ID[id].level===vocabLevel)&&searchNorm([setName(id),VOCAB_BY_ID[id].level,themeName(id)].join(' ')).includes(q));
+ const themes=vocabGroup==='theme'&&!q?Object.keys(VOCAB_THEMES).map(theme=>[theme,ids.filter(id=>vocabTheme(id)===theme)]).filter(([,decks])=>decks.length):null;
+ document.getElementById('vocabularyRows').innerHTML=(themes?themes.map(([theme,decks])=>`<details class="theme-group" ${openTheme===theme?'open':''} ontoggle="openVocabTheme('${theme}',this)"><summary class="ref-row"><span class="ref-row-label"><strong>${trh('vocabTheme.'+theme)}</strong><small>${trh('set.decks',{n:decks.length})}</small></span><span class="ref-chevron" aria-hidden="true">›</span></summary>${decks.map(vocabularyRow).join('')}</details>`):ids.map(vocabularyRow)).join('')||`<p class="muted list-empty">${trh('deck.noMatch')}</p>`;
 }
 function openGrammarConfig(id){if(!Object.hasOwn(GRAMMAR_BY_ID,id))return;grammarConfig=id;openStudyView('topics')}
 function grammarTopics(id){let seen=new Set();return allSetCards(id).filter(c=>!seen.has(c.topicId)&&seen.add(c.topicId))}

@@ -51,7 +51,7 @@ assert(node('main').innerHTML.includes('hablaste'));
 run("setRegularRefMode('examples')");
 assert.equal(node('.ref-topics').dataset.refMode,'examples');
 run("nav('study');nav('history')");
-assert(node('main').innerHTML.includes("openTenseReference('pret')"));
+run("setHistoryGroup('tense')");assert(node('historyBreakdown').innerHTML.includes("openTenseReference('pret')"));
 node('.history-coverage').open=true;w.scrollY=412;
 const stateBefore=run('JSON.stringify(state)');
 run("openTenseReference('sub')");

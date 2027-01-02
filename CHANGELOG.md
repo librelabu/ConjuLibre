@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- History shows performance by level for verbs, vocabulary and grammar. Vocabulary can also be grouped by theme, such as food or travel, and verbs still by tense. Bars now show accuracy.
+- Verb rankings in History show each verb’s level and can be sorted by it.
+- Choose vocabulary by level or by theme.
+- The top bar shows the level of the set you are studying.
+
 ## 1.9.0
 - Study French (beta): choose Spanish, Italian or French under Settings > Language. It includes 2,000 common verbs in ten tenses, with the passé composé, reflexive verbs, verb families, a reference of regular endings and an example sentence for each verb in each tense.
 - Grammar for studying French: connectors, word formation, and grammar and usage, with 145 topics, fill-in sentences and a searchable reference.

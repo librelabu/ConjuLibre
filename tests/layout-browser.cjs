@@ -136,6 +136,9 @@ const testScript=`(async function(){
   if(main.textContent.includes('Import CSV')||main.textContent.includes('Last studied deck'))throw Error('Empty deck directory has unnecessary shortcuts');
   openStudyView('vocabulary');
   if(document.querySelectorAll('#vocabularyRows .ref-row').length!==VOCABULARY.length||main.scrollWidth>main.clientWidth+1)throw Error('Vocabulary list missing or overflowing');
+  setVocabGroup('theme');document.querySelector('.theme-group').open=true;
+  if(document.querySelectorAll('.theme-group').length!==Object.keys(VOCAB_THEMES).length||main.scrollWidth>main.clientWidth+1)throw Error('Themes missing or overflowing');
+  setVocabGroup('level');
   openStudyView('custom');openStudyView('import');
   document.getElementById('csvName').value='Health';
   document.getElementById('csvField').value='tab';csvOptionsChanged();
@@ -179,7 +182,10 @@ const testScript=`(async function(){
   document.querySelector('.deck-history-back').click();
   for(let i=0;i<80&&historyDeck;i++)await new Promise(resolve=>setTimeout(resolve,25));
   if(historyDeck||!document.querySelector('#historyDeckRows .coverage-row'))throw Error('Back did not restore deck overview');
-  setHistoryScope('grammar');
+  for(const scope of ['verbs','vocabulary'])for(const group of (setHistoryScope(scope),BREAKDOWNS[scope])){setHistoryGroup(group);if(!document.querySelector('#historyBreakdown .coverage-row')||main.scrollWidth>main.clientWidth+1)throw Error('Performance by '+group+' missing or overflowing')}
+  setHistoryGroup('theme');const themeRow=document.querySelector('.group-details');themeRow.open=true;
+  if(themeRow.querySelectorAll('.group-decks .coverage-row').length!==8||main.scrollWidth>main.clientWidth+1)throw Error('Theme decks missing or overflowing');
+  setHistoryScope('grammar');setHistoryGroup('set');
   if(document.querySelectorAll('#historyDeckRows .coverage-row').length!==3||document.querySelector('.history-archive'))throw Error('Grammar overview failed');
   document.querySelector('#historyDeckRows .coverage-row').click();
   if(!document.querySelector('#historyCardRows .deck-ranking-row')||main.scrollWidth>main.clientWidth+1)throw Error('Grammar detail missing or overflowing');

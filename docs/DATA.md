@@ -73,6 +73,10 @@ node tools/compare-french.cjs /path/to/package/dist/conjugations.json
 
 The French grammar and examples are organised in the same way, in `web/locales/<id>/french-reference.js`, `web/data/verb-examples-fr.js` and `web/locales/<id>/french-examples.js`, with explanations in English, German, Spanish and Italian. `web/locales/en/french-vocabulary.js` holds 74 decks with 2,894 cards on the same topics and levels, with IDs that start with `fr-`. A note gives the gender of nouns whose article does not show it, such as *l’eau*. All of it was written with the help of AI (Claude) and is beta until a fluent speaker has reviewed it. The permanent IDs are in `tests/fixtures/french-grammar-ids.json` and `tests/fixtures/french-vocabulary-ids.json`.
 
+## Levels and themes
+
+`web/data/verb-levels.js` gives every verb an approximate CEFR level. Everyday verbs are placed by hand in A1 and A2; the others follow the study order. `web/data/grammar-levels.js` gives every grammar topic a level by its permanent ID, and `web/data/vocabulary-themes.js` sorts the included decks into 14 themes. All three were written for this project with the help of AI (Claude). The levels are a guide, not an official classification. `tests/verb-levels.cjs` and `tests/breakdown.cjs` check them.
+
 ## Translation check
 
 In January 2027 the English, German, French, Italian and Spanish texts were checked with the help of AI (Claude). This does not replace a fluent speaker, so they stay beta.
