@@ -45,7 +45,7 @@ Choose the language you study in Settings. Each one keeps its own progress and d
 - Give a deck a level from A1 to C2, merge decks, and export them whenever you like.
 
 **Look things up**
-- Every verb has its full conjugation, with notes on when to use each tense and an example sentence that uses that verb.
+- Every verb has its full conjugation, with notes on when to use each tense. Nearly all have example sentences that use the verb itself.
 - A searchable guide covers regular endings, pronouns, prepositions, connectors and commonly confused words, such as *ser* and *estar*.
 
 **See your progress**
