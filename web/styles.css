@@ -738,8 +738,8 @@ main:has(.export-choice){padding-bottom:calc(320px + env(safe-area-inset-bottom)
 .nonfinite-row.tight strong{font-size:13px}
 :root[data-density=comfortable] .nonfinite-row.tight strong{font-size:14px}
 .nonfinite-row.stacked{grid-template-columns:minmax(0,1fr)}
-.nonfinite-row.stacked button{flex-direction:row;align-items:center;justify-content:space-between;min-height:46px}
-.nonfinite-row.stacked strong{text-align:right;white-space:normal;overflow-wrap:anywhere}
+.nonfinite-row.stacked button{flex-flow:row wrap;align-items:center;gap:3px 10px;justify-content:space-between;min-height:46px}
+.nonfinite-row.stacked strong{margin-left:auto;text-align:right;white-space:normal;overflow-wrap:anywhere}
 .nonfinite-info{margin:7px 0 0}
 .nonfinite-info h3{margin:0 0 6px;font-size:15px}
 .nonfinite-info>:last-child{margin-bottom:0}
