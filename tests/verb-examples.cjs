@@ -50,12 +50,15 @@ app.run("openVerb('haber')");assert(app.node('main').innerHTML.includes(app.read
 // 5. The same while Italian is studied, with Spanish among the card languages.
 const italian=boot({scripts,read,saved:{...JSON.parse(boot({scripts,read,saved:profile()}).memory['conjulibre-es-v1']),studyLanguage:'it'}});
 const studied={
- en:{'affermarsi pp':'Yesterday the artist established themselves.','scusarsi cmd':'Apologise to the neighbour.'},
- de:{'rivestirsi pp':'Gestern habe ich mich zu Hause wieder angezogen.','fraintendere pp':'Gestern habe ich die Nachricht missverstanden.'},
- fr:{'comportarsi pp':'Hier, je me suis bien comporté.','fraintendere inf':'Je ne veux pas mal comprendre le message.','scoraggiarsi pp':'Hier, l’équipe s’est découragée.'},
- es:{'richiamare pp':'Ayer volví a llamar al vecino.','rivestirsi pp':'Ayer me vestí otra vez en casa.'}
+ en:{'consolarsi ger':'I am consoling myself with the music.','ricordare impf':'I used to remember the name.','contenere ger':'The box still contains the book.','piovere pres':'Today it is raining.','affermarsi pp':'Yesterday the artist established themselves.','scusarsi cmd':'Apologise to the neighbour.'},
+ de:{'riprovare neg':'Mache nicht sofort einen neuen Versuch.','basare neg':'Stütze die Theorie nicht auf die Daten.','recare neg':'Verursache keine Probleme.','mungere pp':'Gestern habe ich die Kuh gemolken.','rivestirsi pp':'Gestern habe ich mich zu Hause wieder angezogen.','fraintendere pp':'Gestern habe ich die Nachricht missverstanden.'},
+ fr:{'incontrare neg':'Ne rencontre pas ton ami.','odiare pres':'Aujourd’hui, je hais le bruit.','comportarsi pp':'Hier, je me suis bien comporté.','fraintendere inf':'Je ne veux pas mal comprendre le message.','scoraggiarsi pp':'Hier, l’équipe s’est découragée.'},
+ es:{'pentirsi pres':'Hoy me arrepiento del error.','lamentarsi cmd':'Quéjate del ruido.','accorgersi pp':'Ayer me percaté del error.','richiamare pp':'Ayer volví a llamar al vecino.','rivestirsi pp':'Ayer me vestí otra vez en casa.'}
 };
 for(const [id,list] of Object.entries(studied))for(const [key,text] of Object.entries(list)){const [v,t]=key.split(' ');assert.equal(italian.read(`(cardLang='${id}',exampleFor('${v}','${t}'))`)?.[1],text,key)}
 for(const [verb,command] of [['detener','detente'],['imponer','imponte'],['poner','ponte'],['sentar','siéntate']])assert.equal(app.read(`withPronoun('${verb}','cmd',1,raw('${verb}','cmd',1))`),command);
+// Forms once corrected, which other translations rely on.
+for(const [verb,tense,who,text] of [['moler','pres',0,'muelo'],['expedir','pres',0,'expido'],['conferir','sub',0,'confiera'],['desaprobar','pres',0,'desapruebo'],['desatender','pres',0,'desatiendo'],['contradecir','cmd',1,'contradice'],['entreabrir','part',0,'entreabierto'],['degollar','pres',2,'degüella'],['fiar','pres',0,'fío'],['fiar','pret',0,'fie'],['fiar','pres',4,'fiais']])assert.equal(app.read(`raw('${verb}','${tense}',${who})`),text);
+assert.equal(italian.read("exampleFor('riempire','ger')")[0],'Sto riempiendo il bicchiere.');
 
 console.log(`Verb examples passed: ${verbs.length} verbs, ${tenses.length} forms, ${languages.length} languages.`);

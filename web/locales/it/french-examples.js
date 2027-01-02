@@ -52,6 +52,7 @@ exampleNouns:{
 "boton":"il bottone"
 },
 examplePhrases:{
+"répartir":"suddividere",
 "se faire":"abituarsi a",
 "penser":"pensare a",
 "se prendre":"credersi",

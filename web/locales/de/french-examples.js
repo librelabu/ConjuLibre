@@ -51,6 +51,8 @@ exampleNouns:{
 "golpe":"den Schlag"
 },
 examplePhrases:{
+"aimer":"lieben",
+"s’abriter":"Schutz suchen",
 "se dire":"sich3 sagen",
 "se parler":"_ Selbstgespräche führen",
 "penser":"denken an",
@@ -391,7 +393,7 @@ examplePhrases:{
 "postuler":"sich bewerben für",
 "déchiffrer":"entschlüsseln",
 "dialoguer":"sich unterhalten",
-"dissuader":"abschrecken",
+"dissuader":"davon abbringen",
 "angoisser":"ängstigen",
 "s’incliner":"sich verbeugen vor",
 "aboutir":"gelangen zu",

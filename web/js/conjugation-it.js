@@ -49,7 +49,7 @@ const EXACT={
  salire:{pres:A('salgo sali sale saliamo salite salgono'),sub:A('salga salga salga saliamo saliate salgano')},
  udire:{pres:A('odo odi ode udiamo udite odono'),sub:A('oda oda oda udiamo udiate odano')},
  uscire:{pres:A('esco esci esce usciamo uscite escono'),sub:A('esca esca esca usciamo usciate escano')},
- empire:{pres:A('empio empi empie empiamo empite empiono'),sub:A('empia empia empia empiamo empiate empiano')},
+ empire:{ger:'empiendo',pres:A('empio empi empie empiamo empite empiono'),sub:A('empia empia empia empiamo empiate empiano')},
  compiere:{pres:A('compio compi compie compiamo compite compiono'),rem:A('compii compisti compì compimmo compiste compirono'),sub:A('compia compia compia compiamo compiate compiano'),voi:'compite',part:'compiuto',ger:'compiendo'},
  seppellire:{part:'sepolto / seppellito'},
  adempiere:{pres:A('adempio adempi adempie adempiamo adempite adempiono'),rem:A('adempii adempisti adempì adempimmo adempiste adempirono'),sub:A('adempia adempia adempia adempiamo adempiate adempiano'),voi:'adempite',part:'adempiuto',ger:'adempiendo'},
