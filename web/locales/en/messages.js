@@ -230,6 +230,7 @@ LOCALES.en={
   "count.cards":"{n} cards",
   "count.reviews":"{n} reviews",
   "count.verbs":"{n} verbs",
+  "count.words":"{n} words",
 
   "weak.periodTense":"Last 30 days · at least 10 answers per tense",
   "weak.pairs":"{n} weak verb–tense pairs",
@@ -249,7 +250,7 @@ LOCALES.en={
   "coverage.cards":"{n} / {total} cards",
 
   "nav.history":"History",
-  "nav.verbs":"Verbs",
+  "nav.verbs":"Words",
   "nav.reference":"Reference",
   "nav.settings":"Settings",
   "nav.label":"Main navigation",
@@ -287,9 +288,6 @@ LOCALES.en={
   "library.all":"All verbs",
   "library.saved":"Saved",
   "library.save":"Save verb",
-  "library.eyebrow":"Conjugation reference",
-  "library.title":"Verb library",
-  "library.summary":"2,000 base verbs · {n} study entries",
   "library.search":"Search Spanish or {language} verbs",
   "library.sort":"Sort library",
   "library.popularity":"Popularity",
@@ -301,7 +299,10 @@ LOCALES.en={
   "library.irregular":"Irregular",
   "library.savedCount":"{n} saved verbs",
   "library.studySaved":"Study saved",
+  "library.verbs":"Verbs",
   "library.noMatch":"No matching verbs.",
+  "library.noWords":"No matching words.",
+  "library.studyDeck":"Study: {name}",
 
   "deckHistory.studied":"{n} / {total} cards studied",
   "deckHistory.hint":"Lifetime accuracy and distinct cards studied. Tap a set to see its individual rankings.",
