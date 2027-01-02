@@ -2137,7 +2137,6 @@ messages:{
  "library.rank": "Rang / Italienisch",
  "library.footer": "Die Bedeutungen auf {language} sind kurze Lernhilfen, keine vollständigen Wörterbucheinträge. Die Verben sind danach sortiert, wie oft sie in Film- und Fernsehuntertiteln vorkommen. Reflexive Verben folgen auf ihr Grundverb. Das ist keine endgültige Liste der 2.000 häufigsten Verben.",
  "reference.search": "Referenz auf Italienisch oder {language} durchsuchen",
- "detail.legend": "{mark}Farbige Buchstaben{/mark} weichen vom Grundmuster ab, auch -isc-. Regelmäßige Änderungen der Schreibweise sind nicht markiert. Ein Strich bedeutet, dass es die Form hier nicht gibt.",
  "nonfinite.build": "Das Passato prossimo bildest du mit dem Präsens von {haber} oder {estar} + Partizip. Was gerade geschieht, drückst du mit stare + Gerundium aus.",
  "settings.frequencyHint": "Lege den Umfang für das normale Üben fest. Für gemerkte Verben, schwache Paare und Verbfamilien gilt diese Grenze nicht, für die schwächsten Zeiten schon. Die Verben sind nach ihrer Häufigkeit in Film- und Fernsehuntertiteln sortiert.",
  "settings.typeHint": "Unregelmäßig heißt: Mindestens eine Form weicht vom regelmäßigen Muster ab. Verben mit -isc- und regelmäßige Änderungen der Schreibweise zählen als regelmäßig.",

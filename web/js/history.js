@@ -5,7 +5,6 @@ function masteryStats(){let stats=Object.create(null);for(let [key,h] of Object.
 function mastery(v,stats=masteryStats()){let a=stats[v]||{known:0,missed:0,tenses:0,last:0,forms:0,recalled:0,recalledTenses:0};let total=a.known+a.missed,accuracy=total?a.known/total:0;let stars=total===0?0:total>=8&&accuracy>=.85&&a.recalled>=8&&a.recalledTenses>=2?3:total>=3&&accuracy>=.6&&a.recalled>=3?2:1;return {...a,total,accuracy,stars}}
 function stars(n){return `<span class="stars" role="img" aria-label="${trh('stars.label',{n})}">${[1,2,3].map(i=>`<span aria-hidden="true" class="${i<=n?'filled':'empty'}">${i<=n?'★':'☆'}</span>`).join('')}</span>`}
 function starName(n){return tr('stars.'+n)}
-function masteryPanel(v){let m=mastery(v);return `<div class="panel"><div class="masteryline">${stars(m.stars)}<b>${starName(m.stars)}</b></div><p class="muted">${m.total?tr('stars.summary',{known:m.known,total:m.total,accuracy:Math.round(m.accuracy*100),n:m.tenses,forms:m.recalled}):tr('stars.none')}</p><p class="muted">${trh('stars.explain')} <button class="linkbutton" onclick="nav('history')">${trh('stars.history')}</button></p></div>`}
 let histQuery='',histFilter='reviewed',histSort='mastery',histVisible=80;
 function weeklyStats(){
  let days=Array.from({length:7},(_,i)=>{let date=dayOffset(i-6),row=state.activity.days[date],recorded=!!row||date>=state.activity.since;return {date,count:row?.count??(recorded?0:null),goal:row?.goal??(recorded&&!row?state.settings.goal:null),recorded}});

@@ -2136,7 +2136,6 @@ messages:{
  "library.rank": "Puesto / italiano",
  "library.footer": "Los significados en {language} son ayudas breves para el estudio, no definiciones completas. Los verbos están ordenados según su frecuencia en subtítulos de cine y televisión. Los verbos reflexivos siguen a su verbo base. No es una lista definitiva de los 2000 verbos más frecuentes.",
  "reference.search": "Buscar fichas en italiano o {language}",
- "detail.legend": "{mark}Las letras de color{/mark} difieren del modelo básico, incluido -isc-. Los cambios de ortografía regulares no se marcan. Un guion indica que la forma no se ofrece.",
  "nonfinite.build": "Forma el passato prossimo con el presente de {haber} o {estar} + participio. Para una acción en curso, usa stare + gerundio.",
  "settings.frequencyHint": "Elige la amplitud de la práctica normal. Los verbos guardados, los pares difíciles y las familias no tienen este límite; los tiempos difíciles sí. Los verbos están ordenados según su frecuencia en subtítulos de cine y televisión.",
  "settings.typeHint": "Irregular significa que alguna forma difiere de su modelo regular. Los verbos con -isc- y los cambios de ortografía regulares cuentan como regulares.",

@@ -2135,7 +2135,6 @@ messages:{
  "library.rank": "Rank / Italian",
  "library.footer": "{language} meanings are concise study glosses, not exhaustive dictionary entries. The verbs are ordered by how often they appear in film and television subtitles. Reflexive verbs follow their base verb. This is not a definitive top-2,000 list.",
  "reference.search": "Search reference in Italian or {language}",
- "detail.legend": "{mark}Colored letters{/mark} differ from the basic pattern, including -isc-. Regular spelling changes are not marked. A dash means not offered.",
  "nonfinite.build": "Build the passato prossimo with the present of {haber} or {estar} + participle. Use stare + gerund for actions in progress.",
  "settings.frequencyHint": "Choose the size of regular practice. Saved verbs, weak pairs and verb families ignore the popularity limit; weakest-tense practice uses it. Verbs are ordered by frequency in film and television subtitles.",
  "settings.typeHint": "Irregular means any form differs from its regular model. Verbs with -isc- and regular spelling changes count as regular.",

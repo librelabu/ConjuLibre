@@ -32,7 +32,6 @@ messages:{
  "library.rank": "Posizione / italiano",
  "library.footer": "Le traduzioni in {language} sono brevi aiuti allo studio, non definizioni complete. I verbi sono ordinati secondo la frequenza nei sottotitoli di film e serie. I verbi riflessivi seguono il verbo di base. Non è un elenco definitivo dei 2000 verbi più comuni.",
  "reference.search": "Cerca nelle schede in italiano o in {language}",
- "detail.legend": "{mark}Le lettere colorate{/mark} sono diverse dal modello di base, compreso -isc-. I cambi di ortografia regolari non sono segnati. Un trattino indica una forma non proposta.",
  "nonfinite.build": "Forma il passato prossimo con il presente di {haber} o {estar} + participio. Per un’azione in corso usa stare + gerundio.",
  "settings.frequencyHint": "Scegli quanto è ampia la pratica normale. Il limite non vale per i verbi salvati, le coppie difficili e le famiglie di verbi, ma vale per i tempi difficili. I verbi sono ordinati secondo la frequenza nei sottotitoli di film e serie.",
  "settings.typeHint": "Irregolare: almeno una forma è diversa dal modello regolare. I verbi con -isc- e i cambi di ortografia regolari contano come regolari.",
