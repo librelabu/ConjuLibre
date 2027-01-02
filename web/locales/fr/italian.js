@@ -2135,7 +2135,6 @@ messages:{
  "library.rank": "Rang / italien",
  "library.footer": "Les traductions en {language} sont de courtes aides à l’étude, pas des définitions complètes. Les verbes sont classés selon leur fréquence dans les sous-titres de films et de séries. Les verbes réfléchis suivent leur verbe de base. Ce n’est pas une liste définitive des 2 000 verbes les plus courants.",
  "reference.search": "Chercher une fiche en italien ou en {language}",
- "detail.legend": "{mark}Les lettres en couleur{/mark} diffèrent du modèle de base, y compris -isc-. Les changements d’orthographe réguliers ne sont pas marqués. Un tiret indique une forme non proposée.",
  "nonfinite.build": "Forme le passé composé avec le présent de {haber} ou {estar} + participe. Pour une action en cours, utilise stare + gérondif.",
  "settings.frequencyHint": "Choisis l’étendue de la pratique normale. Cette limite ne s’applique pas aux favoris, aux paires difficiles ni aux familles de verbes, mais elle s’applique aux temps difficiles. Les verbes sont classés selon leur fréquence dans les sous-titres de films et de séries.",
  "settings.typeHint": "Irrégulier : au moins une forme diffère du modèle régulier. Les verbes avec -isc- et les changements d’orthographe réguliers comptent comme réguliers.",

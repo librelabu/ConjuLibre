@@ -34,7 +34,7 @@ assert(main.innerHTML.includes('tener')&&main.innerHTML.includes('to have')&&mai
 assert(main.innerHTML.indexOf('focus-verb')<main.innerHTML.indexOf('focus-english')&&main.innerHTML.indexOf('focus-english')<main.innerHTML.indexOf('tense-label')&&main.innerHTML.indexOf('tense-label')<main.innerHTML.indexOf('focus-pronoun'));
 assert(!main.innerHTML.includes('solution-word')&&!main.innerHTML.includes('focus-ratings'));
 assert.equal(main.dataset.hasCard,'true');
-assert(main.innerHTML.includes('<div class="focus-controls"></div>'));
+assert(!main.innerHTML.includes('focus-ratings'));assert(main.innerHTML.includes('class="card-summary"'));
 assert(main.innerHTML.indexOf('class="focus-shell"')<main.innerHTML.indexOf('class="focus-controls"'));
 
 // A prompt preference changes visibility/accessible text without changing the card or ranking.
@@ -60,7 +60,7 @@ assert.equal(run('JSON.stringify(state.history)'),historyBefore);assert.equal(ru
 assert.equal(run('card.key'),keyBefore);
 run('rate(true)');assert.equal(run('state.daily.count'),18);
 run('flip()');assert(main.innerHTML.includes('solution-word')&&main.innerHTML.replace(/<[^>]*>/g,'').includes('tuviste')&&main.innerHTML.includes('focus-ratings'));
-assert(main.innerHTML.includes('<div class="focus-controls"><div class="focus-ratings">'));
+assert(main.innerHTML.includes('</p><div class="focus-ratings">'));
 assert.equal(main.dataset.hasCard,'true');
 
 run('rate(true)');assert.equal(run('state.daily.count'),19);assert.equal(run("state.history['tener|pret'].known"),1);assert(!main.innerHTML.includes('focus-ratings'));
