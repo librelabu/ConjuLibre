@@ -564,6 +564,7 @@ nouns:{
 "de_recursos":"de ressources"
 },
 phrases:{
+"beneficiar":"profiter à",
 "estar":"être",
 "ser":"être",
 "poder":"pouvoir",

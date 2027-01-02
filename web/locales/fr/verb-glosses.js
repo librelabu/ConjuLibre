@@ -302,7 +302,7 @@ Object.assign(LOCALES.fr,{glosses:{
 "disminuir":"diminuer",
 "cobrar":"encaisser; toucher (un salaire)",
 "meter":"mettre dedans; introduire",
-"beneficiar":"bénéficier à; favoriser",
+"beneficiar":"profiter à; favoriser",
 "dormir":"dormir",
 "completar":"compléter",
 "imaginar":"imaginer",
