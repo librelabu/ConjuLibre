@@ -41,7 +41,7 @@ ConjuLibre helps you learn the Spanish spoken in Spain, *vosotros* included, and
 - A searchable guide covers regular endings, *ser* and *estar*, *por* and *para*, pronouns, prepositions and more.
 
 **See your progress**
-- Daily goals, a seven-day overview, mastery stars and your weakest tenses, grammar sets and decks.
+- Daily goals, a seven-day overview, mastery stars and your weakest tenses, grammar sets and decks. See your performance by level, and your vocabulary by theme as well.
 - Backups that you control. Your progress never leaves your device unless you export it.
 
 **Make it yours**

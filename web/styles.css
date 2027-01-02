@@ -660,8 +660,22 @@ body[data-view=edit] .deck-undo{bottom:calc(139px + env(safe-area-inset-bottom))
 .editor-level .muted{margin-right:4px}
 .editor-level .opt,.level-filter .opt{min-height:44px}
 .level-filter{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:4px 0 12px}
+h1+.level-filter{margin-top:12px}
 .list-empty{margin:0;padding:14px}
 .ref-row .tag{flex:none;font-weight:700}
+/* Level, theme and deck groups. */
+.group-switch{margin:8px 0}
+.group-switch button{font-size:13px;cursor:pointer}
+.group-details>summary{list-style:none;cursor:pointer;margin:0}
+.group-details>summary::-webkit-details-marker{display:none}
+.group-details[open]>summary .ref-chevron{transform:rotate(90deg)}
+.group-details>summary{display:block;min-height:44px;font-weight:inherit}
+.group-details>summary .row{gap:7px}
+.group-details>summary .history-tense-name{flex:1}
+.group-details>summary .ref-chevron{flex:none;font-size:18px;line-height:1}
+.group-decks{padding-left:14px}
+.history-level{display:flex;align-items:center;gap:8px;margin-top:4px}
+.verbname .history-level .stars{margin-top:0}
 .editor-bar{margin:8px 0 12px}
 .editor-card{padding:4px 14px 14px}
 .editor-card-head{display:flex;align-items:center;gap:8px;min-height:44px}
