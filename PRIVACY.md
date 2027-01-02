@@ -14,6 +14,6 @@ The Android wrapper does not declare Android's internet permission, and blocks W
 
 The web/PWA version requests its bundled static files from its hosting service and uses a service worker to cache them locally. Static hosts may maintain ordinary request/access logs. The app itself does not send study history or telemetry to the host. A device may need a connection for initial installation and updates.
 
-Optional pronunciation uses an available local Spanish (Spain) text-to-speech voice; network-required voices are not selected. The operating system or installed speech engine is maintained separately and has its own policies. Installing a voice may require downloading its voice data through the device's settings.
+Optional pronunciation uses a text-to-speech voice on your device for the language you study: Spanish (Spain), Italian or French; network-required voices are not selected. The operating system or installed speech engine is maintained separately and has its own policies. Installing a voice may require downloading its voice data through the device's settings.
 
 Questions or concerns can be raised in the public project issue tracker after publication. Do not post personal information, exported backups or sensitive security details in public issues.

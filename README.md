@@ -4,65 +4,73 @@
 
 # ConjuLibre
 
-**Learn to conjugate Spanish, Italian and French. Free, offline and open source.**
+**Study Spanish, Italian and French: verbs, grammar and vocabulary. Free, offline and open source.**
 
 [**Open the web app**](https://librelabu.github.io/ConjuLibre/) · [**Download for Android**](https://github.com/librelabu/ConjuLibre/releases/latest) · [Report a problem](https://github.com/librelabu/ConjuLibre/issues)
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01-practice.png" alt="Conjugation flashcard for querer in the present tense" width="160">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02-verbs.png" alt="Verb library with mastery stars" width="160">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03-reference.png" alt="Grammar and conjugation reference" width="160">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04-history.png" alt="Study history with weakest tenses" width="160">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05-settings.png" alt="Language and practice settings" width="160">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01-practice.png" alt="Spanish flashcard: querer in the present tense, with its level" width="160">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02-vocabulary.png" alt="Italian vocabulary card from the theme Food and cooking" width="160">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03-verb.png" alt="French verb page for venir, with an example and the present tense" width="160">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04-words.png" alt="Vocabulary search for the word time, sorted by level" width="160">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05-history.png" alt="Accuracy by vocabulary theme" width="160">
 
 </div>
 
-ConjuLibre helps you learn the Spanish spoken in Spain, *vosotros* included, and now also Italian and French (both beta). Reveal a card, say whether you knew it, and the app brings back what you find difficult more often. There are no ads, accounts or tracking, and everything works without a connection.
+ConjuLibre is a study app for three Romance languages. Reveal a card, say whether you knew it, and the app brings back what you find difficult more often. There are no ads, accounts or tracking, and everything works without a connection.
 
-> **Developed with AI.** This app was built with the help of AI tools, which wrote much of the code, documentation and translations. A human maintainer directs the project and approves every change and release. The app itself contains no AI and sends nothing to an AI service.
+> **Developed with AI.** This app was built with the help of AI tools, which wrote much of the code, documentation, study content and translations. A human maintainer directs the project and approves every change and release. The app itself contains no AI and sends nothing to an AI service.
+
+## What you can study
+
+| | Spanish | Italian | French |
+|---|---|---|---|
+| **Verbs** | 2,000, plus 68 *-se* variants such as *quedarse* | 2,000, including 316 reflexive verbs | 2,000, including 317 reflexive verbs |
+| **Tenses** | 11, with *vosotros* forms | 10, including the *passato prossimo* | 10, including the *passé composé* |
+| **Vocabulary, A1 to B2** | 2,870 cards in 74 decks | 2,891 cards in 74 decks | 2,894 cards in 74 decks |
+| **Grammar** | Connectors, word formation and usage | Connectors, word formation and usage | Connectors, word formation and usage |
+
+ConjuLibre teaches the Spanish spoken in Spain.
+
+Choose the language you study in Settings. Each one keeps its own progress and decks, and one backup holds them all.
 
 ## What you can do
 
-**Practise conjugation**
-- Spanish: 2,000 verbs in eleven simple tenses, with irregular letters highlighted in the answer.
-- Reflexive and other *-se* verbs, such as *quedar* and *quedarse*, as separate cards with their own meanings.
+**Practise**
 - Choose the tenses, pronouns, verb frequency and verb types you want, or go straight to your weakest tenses and verbs.
-- Hear the answer, if your device has a Spanish (Spain), Italian or French voice installed.
-- Italian (beta): 2,000 common verbs in ten tenses, including the *passato prossimo* and reflexive verbs such as *alzarsi*.
-- French (beta): 2,000 common verbs in ten tenses, including the *passé composé* and reflexive verbs such as *se lever*.
+- See irregular letters highlighted in the answer, and hear it if your device has a voice for that language installed.
+- Learn grammar with fill-in sentences. Browse the vocabulary by level or by theme, such as food or travel, and study it in either direction.
 
-**Practise grammar and your own vocabulary**
-- Cards for connectors, word formation and grammar in Spanish, Italian (beta) and French (beta), including fill-in sentences.
-- Included vocabulary from A1 to B2: 74 Spanish decks with 2,870 words and phrases, 74 Italian decks (beta) with 2,891, and 74 French decks (beta) with 2,894. Meanings follow your card language.
-- Your own decks. Write the cards in the app, or import them from a CSV file or pasted text. Mark each deck with a level from A1 to C2 if you like. Study them in either direction and export them whenever you like.
+**Add your own decks**
+- Write cards in the app, or import them from a CSV file or pasted text.
+- Give a deck a level from A1 to C2, merge decks, and export them whenever you like.
 
 **Look things up**
-- Search all verbs and included vocabulary in either language, from one search field. Drag the handle beside a long list to jump to a rank, level or letter.
-- Every verb has its full conjugation, with notes on when to use each tense.
-- A searchable guide covers regular endings, *ser* and *estar*, *por* and *para*, pronouns, prepositions and more.
+- Search verbs and the included vocabulary in either language. Drag the handle beside a long list to jump to a rank, level or letter.
+- Every verb has its full conjugation, with notes on when to use each tense. Nearly all have example sentences that use the verb itself.
+- A searchable guide covers regular endings, pronouns, prepositions, connectors and commonly confused words, such as *ser* and *estar*.
 
 **See your progress**
-- Daily goals, a seven-day overview, mastery stars and your weakest tenses, grammar sets and decks. See your performance by level, and your vocabulary by theme as well.
+- Daily goals, a seven-day overview, mastery stars and your weakest tenses, grammar sets and decks.
+- Your results by level for verbs, vocabulary and grammar, and by theme for vocabulary.
 - Backups that you control. Your progress never leaves your device unless you export it.
 
 **Make it yours**
-- Light, dark and colourful themes, or save your own, plus two text sizes and a choice of what opens at launch.
-- Eight app icons: teal, Spanish, Italian or French colours, each flat or glossy.
+- Eleven themes, or create and save your own, plus two text sizes.
+- Eight app icons, and a choice of what opens at launch.
 
-## Languages
+## App and card languages
 
-Choose whether you study Spanish, Italian or French in Settings. Progress and decks are kept separately for each, and one backup holds them all.
+The language of the app and the language of your cards are set separately. For example, you can study Italian with German meanings in a French app.
 
-You can also set the language of the app and the language of your cards separately in Settings.
+| Language | App | Cards |
+|---|---|---|
+| English | Yes | Yes |
+| German | Yes | Yes |
+| French | Yes | When studying Spanish or Italian |
+| Italian | Yes | When studying Spanish or French |
+| Spanish | Yes | When studying Italian or French |
 
-| Language | Status |
-|---|---|
-| English | Complete |
-| German | Beta, translated with AI, needs review |
-| French | Beta, translated with AI, needs review |
-| Italian | Beta, translated with AI, needs review |
-| Spanish | Beta, translated with AI, needs review |
-
-Do you speak German, French, Italian or Spanish? [Corrections are very welcome](https://github.com/librelabu/ConjuLibre/issues). To add another language, see the [localization guide](docs/LOCALIZATION.md).
+The translations were written with the help of AI. Do you speak one of these languages? [Corrections are very welcome](https://github.com/librelabu/ConjuLibre/issues). To add another language, see the [localization guide](docs/LOCALIZATION.md).
 
 ## Install
 
@@ -77,7 +85,7 @@ ConjuLibre has no accounts, ads or analytics, and the Android app has no interne
 
 ## Accuracy
 
-Conjugations come from ConjuLibre's own rules for European Spanish, Italian and French and were compared with independent datasets. Italian and French stay in beta until a fluent speaker has reviewed them. Mistakes are still possible, especially in rare forms and in translations. If you find one, please [open an issue](https://github.com/librelabu/ConjuLibre/issues). [Data sources and accuracy](docs/DATA.md) has the details.
+Conjugations come from ConjuLibre's own rules for European Spanish, Italian and French and were compared with independent datasets. Meanings, example sentences, vocabulary and translations were written and checked with the help of AI, which does not replace a fluent speaker. Mistakes are still possible, especially in rare forms and in translations. If you find one, please [open an issue](https://github.com/librelabu/ConjuLibre/issues). [Data sources and accuracy](docs/DATA.md) has the details.
 
 ## Contribute
 

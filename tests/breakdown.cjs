@@ -27,7 +27,7 @@ assert.deepEqual(pick('verbLevelStats()','A1'),[1,5,.8]);assert.deepEqual(pick('
 assert.deepEqual(pick("vocabularyGroupStats('theme')",'nature'),[2,8,.375]);assert.deepEqual(pick("vocabularyGroupStats('level')",'A2'),[1,4,.75]);
 assert.deepEqual(pick('grammarLevelStats()','A1'),[1,2,.5]);
 // The four category buttons stay, and each category offers its own groups.
-app.run("nav('history')");assert.equal(html().split('setHistoryScope(').length-1,4);assert(html().includes('80%'));
+app.run("nav('history')");assert.equal(html().split('setHistoryScope(').length-1,4);assert(html().includes('>Verbs</button>'));assert(html().includes('80%'));
 app.run("setHistoryGroup('tense')");assert(panel().includes("openTenseReference('pres')"));app.run("setHistoryGroup('theme')");assert(panel().includes("openTenseReference('pres')"),'Verbs have no themes');
 app.run("setHistoryScope('vocabulary');setHistoryGroup('theme')");assert(panel().includes('Nature &amp; environment')&&panel().includes("selectHistoryDeck('vocab:weather-seasons')"));
 app.run("setHistoryGroup('deck')");assert(panel().includes('historyDeckRows'));app.run("setHistoryScope('verbs')");assert(html().includes("openTenseReference('pres')"),'Each category remembers its choice');
