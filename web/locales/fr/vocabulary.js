@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// The included vocabulary decks: names, meanings and notes by deck ID and card number (beta).
+// The included vocabulary decks: names, meanings and notes by deck ID and card number.
 LOCALES.fr.vocabulary={
  names:{
   "core-pronouns-determiners":"Bases : pronoms et déterminants",

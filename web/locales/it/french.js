@@ -2145,9 +2145,9 @@ messages:{
  "settings.promptSpanish": "Solo francese",
  "settings.limitAll": "Tutti i 2000",
  "settings.formPronominal": "Con se",
- "about.summary": "{app}ConjuLibre {version}{/app} · Libera e open source (GPL-3.0-only). Senza pubblicità, account o tracciamento. Lo studio del francese è in versione beta.",
+ "about.summary": "{app}ConjuLibre {version}{/app} · Libera e open source (GPL-3.0-only). Senza pubblicità, account o tracciamento.",
  "about.frequencyText": "I verbi sono ordinati secondo {data}FrequencyWords{/data}, un conteggio di parole da OpenSubtitles, {licence}CC BY-SA 4.0{/licence}. Le forme sono state collegate ai verbi con {source}Lefff{/source} di Benoît Sagot (LGPL-LR). La selezione e l’ordine sono distribuiti con licenza CC BY-SA 4.0. Le forme comuni a più verbi sono stimate. Non è un elenco definitivo dei 2000 verbi più comuni.",
- "about.accuracyText": "Le regole di coniugazione dell’app sono state confrontate con {engine}Lefff{/engine} e le differenze nei verbi inclusi sono state esaminate. La scelta dell’ausiliare, le forme riflessive e i significati non sono stati verificati in modo indipendente. Lo studio del francese resta in beta finché non lo rivede una persona che lo parla bene.",
+ "about.accuracyText": "Le regole di coniugazione dell’app sono state confrontate con {engine}Lefff{/engine} e le differenze nei verbi inclusi sono state esaminate. La scelta dell’ausiliare, le forme riflessive e i significati non sono stati verificati in modo indipendente.",
  "appearance.speech": "Pronuncia (francese)",
  "appearance.speechHint": "L’altoparlante compare con la risposta se il dispositivo supporta la sintesi vocale. Serve una voce francese locale installata.",
  "language.cardsHint": "Significati dei verbi, schede di grammatica e spiegazioni. I verbi, le forme e gli esempi francesi restano sempre in francese."

@@ -8,6 +8,7 @@
 - Vocabulary cards show the level and theme of their deck, such as “Level A2 · Food & cooking”.
 - Clearer verb pages: the verb and its meaning have their own card, with its level, rank and a small mastery line. The infinitive, gerund and participle share one row; tap one to see how to use it. Colored letters still show irregular forms.
 - Verb cards show the level and how common the verb is, such as “Level A1 · Top 100”. Levels are a guide, not an official classification.
+- Italian and French study and the German, French, Italian and Spanish translations are no longer marked beta. Corrections are still welcome on GitHub.
 
 ## 1.9.0
 - Study French (beta): choose Spanish, Italian or French under Settings > Language. It includes 2,000 common verbs in ten tenses, with the passé composé, reflexive verbs, verb families, a reference of regular endings and an example sentence for each verb in each tense.

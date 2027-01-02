@@ -44,9 +44,9 @@ messages:{
  "settings.promptSpanish": "Français seulement",
  "settings.limitAll": "Les 2 000",
  "settings.formPronominal": "Avec se",
- "about.summary": "{app}ConjuLibre {version}{/app} · Libre et open source (GPL-3.0-only). Sans publicité, compte ni suivi. L’étude du français est en version bêta.",
+ "about.summary": "{app}ConjuLibre {version}{/app} · Libre et open source (GPL-3.0-only). Sans publicité, compte ni suivi.",
  "about.frequencyText": "Les verbes sont classés selon {data}FrequencyWords{/data}, un décompte de mots tiré d’OpenSubtitles, {licence}CC BY-SA 4.0{/licence}. Les formes ont été reliées aux verbes avec le {source}Lefff{/source} de Benoît Sagot (LGPL-LR). La sélection et le classement sont distribués sous licence CC BY-SA 4.0. Les formes communes à plusieurs verbes sont estimées. Ce n’est pas une liste définitive des 2 000 verbes les plus fréquents.",
- "about.accuracyText": "Les règles de conjugaison de l’app ont été comparées au {engine}Lefff{/engine}, et les différences pour les verbes inclus ont été examinées. Le choix de l’auxiliaire, les formes pronominales et les sens n’ont pas été vérifiés de manière indépendante. L’étude du français reste en bêta jusqu’à sa relecture par une personne qui le parle couramment.",
+ "about.accuracyText": "Les règles de conjugaison de l’app ont été comparées au {engine}Lefff{/engine}, et les différences pour les verbes inclus ont été examinées. Le choix de l’auxiliaire, les formes pronominales et les sens n’ont pas été vérifiés de manière indépendante.",
  "appearance.speech": "Prononciation (français)",
  "appearance.speechHint": "Le haut-parleur apparaît avec la réponse si l’appareil prend en charge la synthèse vocale. Il faut une voix française locale.",
  "language.cardsHint": "Sens des verbes, cartes de grammaire et explications. Les verbes, les formes et les exemples français restent toujours en français."

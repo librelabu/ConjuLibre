@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Italian interface text. Missing messages fall back to English.
 LOCALES.it={
- name:'Italiano',tag:'it-IT',beta:true,
+ name:'Italiano',tag:'it-IT',
  infinitive:'{meaning}',
  tenses:{pres:'Presente',pret:'Passato remoto',impf:'Imperfetto',fut:'Futuro semplice',cond:'Condizionale presente',perf:'Passato prossimo',plup:'Trapassato prossimo',ant:'Trapassato remoto',futp:'Futuro anteriore',condp:'Condizionale passato',sub:'Congiuntivo presente',subra:'Congiuntivo imperfetto (-ra)',subse:'Congiuntivo imperfetto (-se)',subf:'Congiuntivo futuro',subp:'Congiuntivo passato',subpra:'Congiuntivo trapassato (-ra)',subpse:'Congiuntivo trapassato (-se)',subfp:'Congiuntivo futuro anteriore',cmd:'Imperativo affermativo',neg:'Imperativo negativo'},
  moods:{Indicative:'Indicativo',Subjunctive:'Congiuntivo',Imperative:'Imperativo'},
@@ -651,7 +651,7 @@ LOCALES.it={
   "language.system":"Sistema ({name})",
   "language.noteSame":"L’app e le carte sono in {name}. Puoi cambiare lingua nelle impostazioni.",
   "language.noteDifferent":"L’app è in {app} e le carte sono in {cards}. Puoi cambiare lingua nelle impostazioni.",
-  "language.beta":"Questa traduzione è in versione beta. Le correzioni sono benvenute su {repo}GitHub{/repo}.",
+  "language.corrections":"Le traduzioni sono state realizzate con l’IA. Le correzioni sono benvenute su {repo}GitHub{/repo}.",
   "language.en":"inglese",
   "language.de":"tedesco",
   "language.fr":"francese",
