@@ -23,11 +23,11 @@ for(const bad of ['nope','',null,{},'constructor','../x']){
 }
 // Android: one launcher entry per icon, in the same order as the IDs, and only the first is on.
 const phone=boot({scripts,read,saved:profile(),android:true,inject:'window.shown=[];window.ConjuLibreIcon={show:id=>window.shown.push(id)}'});
-phone.run("setAppIcon('it-aqua')");assert.deepEqual(phone.read('window.shown'),['flat','it-aqua']);
+phone.run("setAppIcon('fr-aqua')");assert.deepEqual(phone.read('window.shown'),['flat','fr-aqua']);
 const java=file('app/src/main/java/org/conjulibre/app/AppActivity.java'),list=name=>[...java.match(new RegExp(`String\\[\\] ${name} = \\{([^}]+)\\}`))[1].matchAll(/"([^"]+)"/g)].map(m=>m[1]);
 const manifest=file('app/src/main/AndroidManifest.xml'),aliases=[...manifest.matchAll(/<activity-alias android:name="\.(\w+)"[^>]*?android:enabled="(\w+)"[^>]*?android:icon="@mipmap\/(\w+)"/g)];
 assert.deepEqual(list('ids'),Object.keys(ICONS));assert.deepEqual(aliases.map(a=>a[1]),list('entries'));assert.equal(aliases[0][1],'MainActivity','Icons already on a home screen open this name');
 assert.deepEqual(aliases.map(a=>a[2]),ids.map((_,i)=>String(i===0)));assert.deepEqual(aliases.map(a=>a[3]),list('ids').map(id=>id==='flat'?'ic_launcher':'ic_launcher_'+id.replace('-','_')));
 for(const [,,,icon] of aliases)for(const density of ['mdpi','hdpi','xhdpi','xxhdpi','xxxhdpi'])assert(fs.existsSync(path.join(root,'app/src/main/res/mipmap-'+density,icon+'.png')));
 assert(!/android\.permission\.INTERNET/.test(manifest));
-console.log('PASS: six app icons, saved choice, fallback for older data, web manifests and Android launcher entries.');
+console.log('PASS: eight app icons, saved choice, fallback for older data, web manifests and Android launcher entries.');

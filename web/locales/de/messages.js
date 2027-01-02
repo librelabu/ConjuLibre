@@ -503,6 +503,7 @@ LOCALES.de={
   "icon.main":"Türkis",
   "icon.es":"Spanisch",
   "icon.it":"Italienisch",
+  "icon.fr":"Französisch",
   "icon.flat":"Flach",
   "icon.aqua":"Aqua",
   "icon.hintWeb":"Dieses Symbol wird verwendet, wenn du ConjuLibre zum Startbildschirm hinzufügst. Ein bereits hinzugefügtes Symbol bleibt eventuell unverändert.",

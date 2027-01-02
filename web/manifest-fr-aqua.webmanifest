@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "ConjuLibre",
+  "short_name": "ConjuLibre",
+  "description": "Study European Spanish conjugations with 2,000 verbs, adaptive flashcards and grammar reference.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#15111f",
+  "theme_color": "#15111f",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icons/fr-aqua-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/fr-aqua-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

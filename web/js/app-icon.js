@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // The home screen icon. Its colours and style are named in the message catalogue; scripts/app-icon.cjs draws the pictures.
 // IDs are saved in settings and backups and used by the Android app, so never change them.
-const APP_ICONS={"flat":"./icon-192.png","es-flat":"./icons/es-flat-192.png","it-flat":"./icons/it-flat-192.png","aqua":"./icons/aqua-192.png","es-aqua":"./icons/es-aqua-192.png","it-aqua":"./icons/it-aqua-192.png"};
+const APP_ICONS={"flat":"./icon-192.png","es-flat":"./icons/es-flat-192.png","it-flat":"./icons/it-flat-192.png","fr-flat":"./icons/fr-flat-192.png","aqua":"./icons/aqua-192.png","es-aqua":"./icons/es-aqua-192.png","it-aqua":"./icons/it-aqua-192.png","fr-aqua":"./icons/fr-aqua-192.png"};
 function validAppIcon(id){return typeof id==='string'&&Object.hasOwn(APP_ICONS,id)}
 // Browsers take the icon from these links when the app is added to a home screen; Android switches its launcher entry.
 function applyAppIcon(){

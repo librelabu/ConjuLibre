@@ -23,11 +23,11 @@ async function importProgress(file){
   if(d.format!==STORE&&d.format!=='verbo-es-v1')throw Error();
   const spanish=checkedSlice(d.state,'es'),s=spanish.settings;
   if(!Number.isInteger(s.strength)||s.strength<0||s.strength>5)throw Error();
-  // A backup from before Italian was added leaves Italian progress as it is.
-  const italian=d.state.italian?studySlice(checkedSlice(d.state.italian,'it')):packStudy(state).italian;
+  // A backup from before a language was added leaves the progress in that language as it is.
+  const current=packStudy(state),others=Object.fromEntries(Object.entries(STUDY_KEYS).map(([language,key])=>[key,d.state[key]?studySlice(checkedSlice(d.state[key],language)):current[key]]).filter(x=>x[1]));
   if(!confirm(tr('confirm.import')))return;
   clearUndo();
-  const packed={...spanish,settings:{appLanguage:previous.settings.appLanguage,cardLanguage:previous.settings.cardLanguage,...s,common:s.common?1:0},studyLanguage:STUDY_LANG,...(italian?{italian}:{})};
+  const packed={...spanish,settings:{appLanguage:previous.settings.appLanguage,cardLanguage:previous.settings.cardLanguage,...s,common:s.common?1:0},studyLanguage:STUDY_LANG,...others};
   state=openStudy(packed);state.settings={...defaults,...state.settings};state.study=validateStudy(state.study,true);
   normalizeState();
   if(!save())throw Error('Storage unavailable');

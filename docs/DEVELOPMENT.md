@@ -17,8 +17,8 @@ Open http://localhost:8000. You can also open `web/index.html` directly, but ins
 | `web/index.html` | Navigation and the ordered list of scripts |
 | `web/styles.css`, `web/assets/` | Themes, Nunito fonts and tour screenshots |
 | `web/js/conjugation.js` | Conjugation rules for European Spanish |
-| `web/js/conjugation-it.js` | Conjugation rules for Italian |
-| `web/js/study-language.js`, `web/js/study-italian.js` | Choice of study language; separate progress; Italian content in place of Spanish |
+| `web/js/conjugation-it.js`, `web/js/conjugation-fr.js` | Conjugation rules for Italian and French |
+| `web/js/study-language.js`, `web/js/study-italian.js`, `web/js/study-french.js` | Choice of study language; separate progress; Italian or French content in place of Spanish |
 | `web/js/i18n.js` | App and card language |
 | `web/js/` | Practice, review, library, reference, history, decks, settings and startup |
 | `web/data/` | Verb ranking, *-se* variants, verb families, example sentence endings and licence notices |
@@ -29,7 +29,7 @@ Open http://localhost:8000. You can also open `web/index.html` directly, but ins
 
 Scripts are loaded in order as classic scripts, so the app also works from local files. Keep the order in `web/index.html`.
 
-Stored data and backups keep Spanish progress at the top level, as every released version expects, and Italian progress under `italian`. Changing the study language reloads the app.
+Stored data and backups keep Spanish progress at the top level, as every released version expects, Italian progress under `italian` and French progress under `french`. Changing the study language reloads the app.
 
 Saved progress refers to verb keys, tense IDs and grammar card IDs. Never change, reuse or remove a released ID.
 

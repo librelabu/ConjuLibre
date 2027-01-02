@@ -54,6 +54,7 @@ public final class AppActivity extends Activity {
     private volatile TextToSpeech tts;
     private volatile Voice spanishVoice;
     private volatile Voice italianVoice;
+    private volatile Voice frenchVoice;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -111,8 +112,8 @@ public final class AppActivity extends Activity {
      * The first keeps the name of the original activity, so icons already on a home screen still work.
      */
     private final class LocalIcon {
-        private final String[] ids = {"flat", "aqua", "es-flat", "es-aqua", "it-flat", "it-aqua"};
-        private final String[] entries = {"MainActivity", "IconAqua", "IconEsFlat", "IconEsAqua", "IconItFlat", "IconItAqua"};
+        private final String[] ids = {"flat", "aqua", "es-flat", "es-aqua", "it-flat", "it-aqua", "fr-flat", "fr-aqua"};
+        private final String[] entries = {"MainActivity", "IconAqua", "IconEsFlat", "IconEsAqua", "IconItFlat", "IconItAqua", "IconFrFlat", "IconFrAqua"};
 
         @JavascriptInterface public void show(String id) {
             int chosen = Arrays.asList(ids).indexOf(id);
@@ -359,6 +360,7 @@ public final class AppActivity extends Activity {
             if (voices == null) return;
             spanishVoice = offlineVoice(voices, "es-ES");
             italianVoice = offlineVoice(voices, "it-IT");
+            frenchVoice = offlineVoice(voices, "fr-FR");
             engine.setSpeechRate(0.9f);
         }));
     }
@@ -374,9 +376,10 @@ public final class AppActivity extends Activity {
     private final class LocalSpeech {
         @JavascriptInterface public boolean speakSpanish(String text) { return speak(text, spanishVoice); }
         @JavascriptInterface public boolean speakItalian(String text) { return speak(text, italianVoice); }
+        @JavascriptInterface public boolean speakFrench(String text) { return speak(text, frenchVoice); }
         private boolean speak(String text, Voice voice) {
             TextToSpeech engine = tts;
-            if (engine == null || voice == null || text == null || !text.matches("[\\p{L} ]{1,100}")) return false;
+            if (engine == null || voice == null || text == null || !text.matches("[\\p{L} \u2019-]{1,100}")) return false;
             if (engine.setVoice(voice) != TextToSpeech.SUCCESS) return false;
             return engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "conjulibre-answer") == TextToSpeech.SUCCESS;
         }
@@ -399,6 +402,7 @@ public final class AppActivity extends Activity {
         pendingCsvExport = null;
         spanishVoice = null;
         italianVoice = null;
+        frenchVoice = null;
         TextToSpeech engine = tts;
         tts = null;
         if (engine != null) { engine.stop(); engine.shutdown(); }

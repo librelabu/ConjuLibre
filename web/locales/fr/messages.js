@@ -503,6 +503,7 @@ LOCALES.fr={
   "icon.main":"Turquoise",
   "icon.es":"Espagnol",
   "icon.it":"Italien",
+  "icon.fr":"Français",
   "icon.flat":"Plate",
   "icon.aqua":"Aqua",
   "icon.hintWeb":"Cette icône est utilisée quand tu ajoutes ConjuLibre à l’écran d’accueil. Une icône déjà ajoutée peut rester inchangée.",
