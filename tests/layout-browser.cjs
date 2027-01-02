@@ -117,6 +117,22 @@ const testScript=`(async function(){
   }
   openVerb('quedarse','pret');
   if(!document.querySelector('.reference-details[data-tense="pret"]').open||document.querySelector('.reference-details[data-tense="pres"]').open)throw Error('Flashcard book link did not open only its tense');
+  // Non-finite forms are never cut off or split, even for the longest verbs; the details open below.
+  for(const density of ['compact','comfortable'])for(const v of ['tener','quedarse','proveer','comprometerse','descontextualizar','internacionalizar']){
+    state.settings.density=density;applyAppearance();selected=v;page='verbs';renderDetail();
+    for(const el of document.querySelectorAll('.nonfinite-row strong')){
+      const range=document.createRange();range.selectNodeContents(el);
+      const text=range.getBoundingClientRect(),box=el.parentElement.getBoundingClientRect(),lines=new Set([...range.getClientRects()].map(r=>Math.round(r.bottom))).size;
+      if(text.left<box.left||text.right>box.right+.5||box.right>innerWidth||lines>el.textContent.split(' ').length)throw Error('Non-finite form cut off: '+v+' '+density);
+    }
+    if(main.scrollWidth>main.clientWidth+1)throw Error('Verb page overflows: '+v);
+  }
+  if(innerWidth>=700&&document.querySelector('.stacked'))throw Error('Non-finite forms do not share a row on a large screen');
+  toggleNonfinite('ger');toggleNonfinite('part');
+  if(document.querySelectorAll('.nonfinite-info:not([hidden])').length!==1||rect('.nonfinite-info:not([hidden])').top<rect('.nonfinite-row').bottom)throw Error('Non-finite details do not open below the row');
+  toggleNonfinite('part');if(document.querySelector('.nonfinite-info:not([hidden])'))throw Error('Non-finite details do not close');
+  activeSet='verbs';studyView='card';page='study';revealed=true;renderStudy();
+  if(innerHeight>560&&(rect('.card-summary').top<rect('.focus-card').bottom||rect('.card-summary').bottom>rect('.focus-ratings').top))throw Error('Verb summary overlaps the card or ratings');
   activeSet='grammar:connectors';studyView='card';page='study';renderStudy();
   if(!document.querySelector('.generic-card')||!document.querySelector('.study-selector'))throw Error('Generic flashcard or selector missing');
   if(document.querySelector('.generic-card .solution-word'))throw Error('Generic answer visible before reveal');
@@ -278,15 +294,15 @@ async function run(){
  const file=path.join(dir,'index.html');
  fs.cpSync(web,dir,{recursive:true});
  let centeredChecks=0;
- for(const [w,h] of [[420,900],[390,720],[320,600],[320,530],[320,320]]){
+ for(const [w,h] of [[1280,800],[420,900],[390,720],[320,600],[320,530],[320,320]]){
   const measurements=await measureInChrome(file,path.join(dir,'profile-'+h),w,h);
   for(const {density,before,after} of measurements){
    const label=w+'x'+h+' '+density+' (viewport '+before.viewport+')';
    assert(Math.abs(before.cardTop-after.cardTop)<=1,label+': answer shifted the card '+JSON.stringify({before,after}));
    assert(Math.abs(before.cardHeight-after.cardHeight)<=1,label+': answer changed card height');
    const preferred=before.viewport<=650?Math.min(360,Math.max(300,.54*before.viewport)):Math.min(470,Math.max(360,.53*before.viewport));
-   // The card gives way on short screens, so that the ratings and undo fit below it.
-   const expected=Math.min(preferred,Math.max(230,before.viewport-63-before.goalBottom-126));
+   // The card gives way on short screens, so that the summary, ratings and undo fit below it.
+   const expected=Math.min(preferred,Math.max(230,before.viewport-63-before.goalBottom-(before.viewport<=560?126:142)));
    assert(Math.abs(before.cardHeight-expected)<=1,label+': card size changed');
    assert(before.cardTop>=before.goalBottom-1,label+': goal overlaps flashcard');
    const available=(before.navTop-before.cardHeight)/2;
