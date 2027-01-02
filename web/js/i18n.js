@@ -76,7 +76,7 @@ function localizeContent(){
 }
 function applyLanguages(){
  const app=resolveLanguage(state.settings.appLanguage),cards=resolveCardLanguage();
- document.querySelector('.region').textContent=STUDY_LANG==='it'?'IT · Italia':'ES · España';
+ document.querySelector('.region').textContent={es:'ES · España',it:'IT · Italia',fr:'FR · France'}[STUDY_LANG];
  if(app===appLang&&cards===cardLang){document.title=tr('app.title');return}
  appLang=app;cardLang=cards;localizeContent();
  sendNativeMessages();
@@ -99,7 +99,7 @@ function setLanguage(setting,value){
  document.getElementById(setting)?.focus?.({preventScroll:true});
 }
 function studyLanguageFieldHTML(){
- const name=id=>tr('language.'+id)+(id==='it'?' (Beta)':'');
+ const name=id=>tr('language.'+id)+(id==='es'?'':' (Beta)');
  return languageFieldHTML('studyLanguage','study',upperFirst(name(STUDY_LANG)),'setStudyLanguage(this.value)',STUDY_LANGUAGES.map(id=>`<option value="${id}" ${id===STUDY_LANG?'selected':''}>${H(upperFirst(name(id)))}</option>`).join(''));
 }
 // Each button shows the language in use. The real select lies invisibly on top, so a tap opens the device's own list.

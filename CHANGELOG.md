@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+- Study French (beta): choose Spanish, Italian or French under Settings > Language. It includes 2,000 common verbs in ten tenses, with the passé composé, reflexive verbs, verb families, a reference of regular endings and an example sentence for each verb in each tense.
+- Grammar for studying French: connectors, word formation, and grammar and usage, with 145 topics, fill-in sentences and a searchable reference.
+- Vocabulary for studying French: 74 included decks with 2,894 words and phrases, from A1 to B2.
+- Meanings and explanations for French are in English, German, Spanish and Italian.
+- Two French app icons, flat and glossy, under Settings > Appearance & behaviour.
+- The Android app can read French answers aloud if an offline French voice is installed.
+
 ## 1.8.0
 - Grammar for studying Italian (beta): connectors, word formation, and grammar and usage, with 142 topics, fill-in sentences and a searchable reference. Explanations are in English, German, French and Spanish, with word patterns from each of these languages to Italian.
 - Italian verb pages show the verb itself in the example for each tense, as Spanish ones already do, in all four card languages.

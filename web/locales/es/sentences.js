@@ -8,7 +8,8 @@ LOCALES.es.examples={
   let [v,...more]=phrase.split(' ');
   const reflexive=/[aeií]rse$/.test(v);if(reflexive)v=v.slice(0,-2);
   const plain=s=>s.replace('*',''),contract=s=>s.replace(/ a el /g,' al ').replace(/ de el /g,' del ');
-  const rest=more.join(' '),person=!!object&&!rest&&object.endsWith('*')&&!reflexive;
+  // Volver a dormirse: vuelvo a dormirme.
+  const own=subject?'se':tense==='cmd'||tense==='neg'?'te':'me',rest=more.join(' ').replace(/^(a \S+[aeií]r)se$/,(_,v)=>v+own),person=!!object&&(!rest||/^(?:a \S+r|de vuelta)$/.test(rest))&&object.endsWith('*')&&!reflexive;
   const words=rest.includes('_')?rest.replace('_',()=>(object.endsWith('*')?'a ':'')+plain(object)):[rest,person?'a':'',plain(object)].filter(Boolean).join(' ');
   const tail=contract([' ',words,companion?' con '+plain(companion):''].join('').replace(/ {2}/g,' ').trimEnd()).replace(/ con (?=con )/,' ');
   const third=!!subject,S=subject&&subject!=='_'?plain(subject):'',who=third?2:tense==='cmd'||tense==='neg'?1:0;
@@ -33,6 +34,9 @@ LOCALES.es.examples={
     const ger=raw(v,'ger',who),be=steady?(third?'sigue':'sigo'):third?'está':'estoy';
     return cap(say((pronoun?pronoun+' ':'')+be+' '+ger))+'.';
    }
+   // For French: the plus-que-parfait, and en + present participle.
+   case 'pqp':return `Sabías que ${say((pronoun?pronoun+' ':'')+'había '+raw(v,'part',who).split(' / ')[0])}.`;
+   case 'by':{const ger=raw(v,'ger',who);return cap((pronoun?ger.replace(/([ae])ndo$/,(_,a)=>(a==='a'?'á':'é')+'ndo')+pronoun:ger)+tail)+`, ${S?S+' ':''}${third?'sorprendió':'sorprendí'} a todos.`}
    case 'part':return cap(say((pronoun?pronoun+' ':'')+(third?'ha ':'he ')+raw(v,'part',who).split(' / ')[0]))+'.';
   }
  }

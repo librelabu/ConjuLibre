@@ -53,5 +53,19 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
+        <activity-alias android:name=".IconFrFlat" android:targetActivity=".AppActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_fr_flat">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconFrAqua" android:targetActivity=".AppActivity"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_fr_aqua">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
     </application>
 </manifest>

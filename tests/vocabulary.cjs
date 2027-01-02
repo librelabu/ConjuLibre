@@ -70,4 +70,14 @@ app.run("nav('history');setHistoryScope('vocabulary')");assert(html().includes('
 assert.deepEqual(stored(app).study.progress[ID],saved.study.progress[ID]);assert(!stored(app).study.progress[IT]);
 app=open(stored(app));assert.equal(app.run(`state.study.progress['${IT}'].cards['${snow}'].known`),1);
 app=open({...stored(app),studyLanguage:'es'});assert(!app.read('vocabIds()').includes(IT));app.run('save()');assert.equal(stored(app).italian.study.progress[IT].cards[snow].known,1);
-console.log('PASS: '+decks.length+' Spanish and '+italian.length+' Italian vocabulary decks with permanent IDs, levels, search, study in both directions, saved progress and history.');
+// French study too. Nouns that hide their gender behind l’ or les say it in a note.
+app=open({...stored(app),studyLanguage:'fr'});const french=app.read('VOCABULARY'),frenchOwn=translated(app);
+checkDecks(french,require('./fixtures/french-vocabulary-ids.json'),frenchOwn);
+for(const l of ['de','es','it'])assert(frenchOwn[l].meanings,l);
+assert(french.every(d=>d.id.startsWith('fr-')));assert.equal(french.length,italian.length);
+app.run("setLanguage('cardLanguage','en');openStudyView('hub');openStudyView('vocabulary')");assert.equal(count(),french.length);assert.deepEqual(shown(),shown().sort());
+const FR='vocab:fr-weather-seasons';app.run(`chooseStudySet('${FR}');genericCard=setCards('${FR}').find(c=>c.front==='la neige');flipGeneric()`);
+assert(html().includes('snow')&&html().includes('FR → EN'));assert.match(html(),/solution-word [^>]*lang="en"/);
+app.run(`genericCard=setCards('${FR}').find(c=>c.front==='l’hiver');flipGeneric();if(!/Masculine/.test(document.querySelector('main').innerHTML))flipGeneric()`);assert(html().includes('Masculine.'));
+app.run('rateGeneric(true)');assert.equal(Object.keys(stored(app).french.study.progress[FR].cards).length,1);assert(stored(app).italian.study.progress[IT]);
+console.log('PASS: '+decks.length+' Spanish, '+italian.length+' Italian and '+french.length+' French vocabulary decks with permanent IDs, levels, search, study in both directions, saved progress and history.');

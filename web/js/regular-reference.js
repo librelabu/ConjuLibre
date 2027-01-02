@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Regular conjugation tables and reference lookup.
 // Build the regular-pattern reference from the same conjugation model used by practice.
-const REGULAR_MODELS=STUDY_LANG==='it'?['parlare','credere','dormire','finire']:['hablar','comer','vivir'];
-const REGULAR_PEOPLE=STUDY_LANG==='it'?['io','tu','lui / lei','noi','voi','loro']:['yo','tú','él / ella / ud.','nosotros','vosotros','ellos / ellas / uds.'];
+const REGULAR_MODELS={es:['hablar','comer','vivir'],it:['parlare','credere','dormire','finire'],fr:['parler','finir','vendre']}[STUDY_LANG];
+const REGULAR_PEOPLE={es:['yo','tú','él / ella / ud.','nosotros','vosotros','ellos / ellas / uds.'],it:['io','tu','lui / lei','noi','voi','loro'],fr:['je','tu','il / elle / on','nous','vous','ils / elles']}[STUDY_LANG];
 function regularTopics(){
  return [...STUDY_T.map(([id,name,spanish,mood])=>[name,NOTES[id][0],[[NOTES[id][1],NOTES[id][2]]],REGULAR_RULES[id]||REGULAR_RULES.default,id,spanish,mood]),
   ...REGULAR_EXTRA.map(([title,rule,examples,note,spanish])=>[title,rule,examples,note,null,spanish,tr('regular.other')])];
@@ -12,10 +12,11 @@ REFERENCE_DATA.unshift(['regular',tr('regular.title'),tr('regular.hint'),REGULAR
 const refById=Object.fromEntries(REFERENCE_DATA.map(c=>[c[0],c]));
 let regularRefMode='endings';
 function regularReferenceForm(v,id,i,mode){
- const form=(STUDY_LANG==='it'?ITALIAN.form:regular)(v,id,i);
+ const form=({es:regular,it:ITALIAN.form,fr:FRENCH.form}[STUDY_LANG])(v,id,i);
  if(!form)return '—';
  if(mode==='examples')return form;
  if(STUDY_LANG==='it')return form.split(' / ').map(f=>f.replace(/^non /,'').replace(new RegExp('(^| )'+v.slice(0,-3)),'$1-')).join(' / ');
+ if(STUDY_LANG==='fr')return form.replace(/^ne (.*) pas$/,'$1').replace(new RegExp('(^| )'+v.slice(0,-2)),'$1-');
  const bare=id==='neg'?form.slice(3):form;
  const base=id==='fut'||id==='cond'?v:v.slice(0,-2);
  return '-'+bare.slice(base.length);
