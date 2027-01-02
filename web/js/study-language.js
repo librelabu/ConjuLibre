@@ -67,6 +67,6 @@ function setStudyLanguage(id){
  if(!STUDY_LANGUAGES.includes(id)||id===STUDY_LANG)return;
  clearUndo();stopPronunciation();syncDay();
  const previous=state.studyLanguage;state.studyLanguage=id;
- if(!save()){state.studyLanguage=previous;alert(tr('error.preference'));renderSettings();return}
+ if(!save()){state.studyLanguage=previous;alert(tr('error.preference'));if(page==='settings')renderSettings();return}
  persistCurrentRoute();location.reload();
 }

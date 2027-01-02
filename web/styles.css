@@ -531,10 +531,13 @@ body[data-page="study"] .generic-card[aria-expanded=true] .focus-answer::after{d
 .tour-preview{display:block;width:auto;height:auto;max-width:100%;max-height:min(42vh,420px);max-height:min(42dvh,420px);object-fit:contain;margin:10px auto 6px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .tour-image-caption{text-align:center;font-size:12px;color:var(--sub);margin:0 auto 6px}
 .tour-panel{min-height:0}
+.tour-panel .tour-choice-label{margin:8px 0 0;font-size:14px;color:var(--sub)}
+.tour-choice{margin:6px 0 10px}.tour-choice button{flex:1 1 auto}.tour-choice small{display:block;font-size:11px;font-weight:400}
 .tour-panel h1{margin-top:8px;font-size:23px}
 .tour-panel p{line-height:1.45;margin:8px 0}
 .tour-dots{padding:10px}
 @media(max-height:680px),(max-width:340px){.tour-panel{padding:15px}.tour-preview{max-height:34vh;max-height:34dvh}}
+@media(max-height:680px){.tour-choice button{font-size:13px}.tour-choice~.tour-preview{max-height:22vh;max-height:22dvh}}
 @media(max-height:500px){.tour-preview{max-height:28vh;max-height:28dvh}}
 
 /* Compact custom-deck import, export and study-direction controls. */
