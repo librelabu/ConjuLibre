@@ -26,6 +26,14 @@ const pick=(list,id)=>{const g=app.read(list).find(g=>g.id===id);return [g.studi
 assert.deepEqual(pick('verbLevelStats()','A1'),[1,5,.8]);assert.deepEqual(pick('verbLevelStats()','B1'),[1,5,.2]);assert.deepEqual(pick('verbLevelStats()','C1'),[0,0,null]);
 assert.deepEqual(pick("vocabularyGroupStats('theme')",'nature'),[2,8,.375]);assert.deepEqual(pick("vocabularyGroupStats('level')",'A2'),[1,4,.75]);
 assert.deepEqual(pick('grammarLevelStats()','A1'),[1,2,.5]);
+// In every group the bar shows the share studied, and the percentage beside it the share of correct answers.
+const bars=()=>[...panel().matchAll(/<b>([^<]*)<\/b>.*?<span class="row muted"><span>([\d,]+) \/ ([\d,]+)[^]*?style="width:([\d.]+)%/g)].map(m=>[m[1],Number(m[2].replace(',',''))/Number(m[3].replace(',',''))*100,Number(m[4])]);
+app.run("nav('history')");
+for(const [scope,groups] of Object.entries(app.read('BREAKDOWNS')))for(const g of groups){
+ app.run(`setHistoryScope('${scope}');setHistoryGroup('${g}')`);const shown=bars();assert(shown.length,scope+' '+g);
+ for(const [share,studied,width] of shown){assert(Math.abs(studied-width)<1e-9,scope+' '+g+' bar');assert.match(share,/^(—|\d+% correct)$/)}
+}
+app.run("setHistoryScope('verbs');setHistoryGroup('level');renderHistory()");
 // The four category buttons stay, and each category offers its own groups.
 app.run("nav('history')");assert.equal(html().split('setHistoryScope(').length-1,4);assert(html().includes('>Verbs</button>'));assert(html().includes('80%'));
 app.run("setHistoryGroup('tense')");assert(panel().includes("openTenseReference('pres')"));app.run("setHistoryGroup('theme')");assert(panel().includes("openTenseReference('pres')"),'Verbs have no themes');

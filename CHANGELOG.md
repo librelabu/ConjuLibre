@@ -18,7 +18,7 @@
 - Vocabulary search: the Verbs tab is now called Words and switches between verbs and the included vocabulary. Search in either language, filter by level, sort by level or from A to Z, and tap a word for its note and deck.
 - Long verb and vocabulary lists show a scroll handle. Drag it to see the rank, level or letter you are at.
 - The introduction asks on first launch whether you are learning Spanish, Italian or French, and its pictures match that language. Its text now covers vocabulary search, and progress by level and theme.
-- History shows performance by level for verbs, vocabulary and grammar. Vocabulary can also be grouped by theme, such as food or travel, and verbs still by tense. Bars now show accuracy.
+- History shows performance by level for verbs, vocabulary and grammar. Vocabulary can also be grouped by theme, such as food or travel, and verbs still by tense. Bars show how much you have studied, and the percentage how many answers were correct.
 - Verb rankings in History show each verb’s level and can be sorted by it.
 - Group the included vocabulary decks by theme. Each theme opens its own list, and the level filter still applies.
 - Vocabulary cards show the level and theme of their deck, such as “Level A2 · Food & cooking”.

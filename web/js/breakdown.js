@@ -13,7 +13,9 @@ function setHistoryGroup(group){
  document.getElementById('historyBreakdown').innerHTML=breakdownBody();
  document.getElementById('group-'+group)?.focus?.({preventScroll:true});
 }
-const accuracyBar=(accuracy,color='var(--ui)')=>historyBar((accuracy||0)*100,color);
+// The bar shows how much has been studied; the percentage beside the name is the share of correct answers.
+const studiedBar=(studied,total,color='var(--ui)')=>historyBar(total?studied/total*100:0,color);
+const correctShare=accuracy=>accuracy===null?'—':trh('deckHistory.correct',{accuracy:pct(accuracy)});
 // Add up {known,missed,total} entries: total counts verbs or cards, and studied those with a review.
 function sumGroup(id,name,entries){
  const known=entries.reduce((n,e)=>n+e.known,0),missed=entries.reduce((n,e)=>n+e.missed,0),reviews=known+missed;
@@ -40,7 +42,7 @@ function vocabularyGroupStats(by){
 }
 function groupRow(g,unit,expandable=false){
  const n=x=>x.toLocaleString(appTag());
- return `<span class="row"><span class="history-tense-name">${H(g.name)}</span><b>${pct(g.accuracy)}</b>${expandable?'<span class="ref-chevron" aria-hidden="true">›</span>':''}</span><span class="row muted"><span>${trh(unit,{n:n(g.studied),total:n(g.total)})}</span><span>${trh('count.reviews',{n:n(g.reviews)})}</span></span>${accuracyBar(g.accuracy)}`;
+ return `<span class="row"><span class="history-tense-name">${H(g.name)}</span><b>${correctShare(g.accuracy)}</b>${expandable?'<span class="ref-chevron" aria-hidden="true">›</span>':''}</span><span class="row muted"><span>${trh(unit,{n:n(g.studied),total:n(g.total)})}</span><span>${trh('count.reviews',{n:n(g.reviews)})}</span></span>${studiedBar(g.studied,g.total)}`;
 }
 const plainGroups=(groups,unit)=>groups.map(g=>`<div class="coverage-row">${groupRow(g,unit)}</div>`).join('');
 function openHistoryGroup(id,element){
