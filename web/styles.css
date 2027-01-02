@@ -704,7 +704,10 @@ body[data-view=select][data-page=study] main{padding-bottom:calc(140px + env(saf
 main:has(.export-choice){padding-bottom:calc(320px + env(safe-area-inset-bottom))!important}
 @media(max-width:350px){.select-bar{gap:4px;padding:8px}.select-bar>button{padding:2px;font-size:12px}}
 /* App icon choice */
-.icongrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
-.iconchoice{align-items:center;text-align:center}
+.icongrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.themechoice.iconchoice{position:relative;align-items:center;text-align:center;padding:8px 2px}
 .iconchoice img{width:56px;height:56px}
-.iconchoice .themename{justify-content:center}
+.themechoice.iconchoice .themename{justify-content:center;font-size:12px}
+@media(max-width:380px){.themechoice.iconchoice .themename{font-size:10.5px;letter-spacing:-.1px}}
+.themechoice.iconchoice .themename:after{position:absolute;top:2px;right:6px}
+@media(max-width:350px){.icongrid{grid-template-columns:repeat(2,minmax(0,1fr))}.themechoice.iconchoice .themename{font-size:12px}}

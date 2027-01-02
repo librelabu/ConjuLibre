@@ -48,6 +48,21 @@ To repeat it, unpack that npm package and run:
 node tools/compare-italian.cjs /path/to/package/dist/verbs.json
 ```
 
+## French study (beta)
+
+The French rules in `web/js/conjugation-fr.js`, meanings, notes and examples are original work of this project, written with the help of AI, and have not been reviewed by a fluent speaker.
+
+- **Selection and order:** 2,000 common verbs, including 317 reflexive verbs, chosen by hand from a ranked list. `data/ranking-fr.csv` records the order, which also appears in `web/data/french.js`. Both are distributed under **CC BY-SA 4.0**.
+  - Word counts: [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave, `content/2018/fr/fr_50k.txt`, from OpenSubtitles 2018, **CC BY-SA 4.0**.
+  - Word forms were matched to verbs with **Lefff** by Benoît Sagot, **LGPL-LR**, as packaged in [french-verbs-lefff](https://www.npmjs.com/package/french-verbs-lefff). Counts for forms shared by several verbs are estimates. A reflexive verb follows its base verb and has the same count. Lefff is not bundled. The gender of nouns in the vocabulary decks was checked against it as well.
+- **Comparison:** the rules were compared with all verbs in Lefff: 316584 of 318754 compared forms match (99.32%), and 71395 of 71471 (99.89%) for the verbs in the app. The differences among the app's verbs were reviewed. They are accepted alternatives, such as *j’assieds* and *j’assois*, the spelling *accru*, and the forms of *frire* that are replaced by *faire frire*. The choice of auxiliary and reflexive forms are not covered by this comparison.
+
+To repeat it, unpack that npm package and run:
+
+```sh
+node tools/compare-french.cjs /path/to/package/dist/conjugations.json
+```
+
 ## Included vocabulary decks
 
 `web/locales/en/vocabulary.js` holds 74 Spanish vocabulary decks with English meanings and a CEFR level for each deck, written with the help of AI (ChatGPT) for this project. Corrections are welcome. The levels are a guide, not an official classification. `web/locales/<id>/vocabulary.js` translates the deck names, meanings and notes into German, French and Italian. These translations were also written with AI and are beta until a fluent speaker has reviewed them. Deck IDs and card numbers are permanent because saved progress refers to them; `tests/vocabulary.cjs` checks them.
@@ -55,6 +70,8 @@ node tools/compare-italian.cjs /path/to/package/dist/verbs.json
 `web/locales/en/italian-reference.js` holds the Italian grammar reference and its cards, and `web/locales/<id>/italian-reference.js` the German, French and Spanish explanations and word patterns. `web/data/verb-examples-it.js` says how each Italian verb builds its example sentences, and `web/locales/<id>/italian-examples.js` translates them. All of this was written with the help of AI (Claude) and is beta until a fluent speaker has reviewed it. `tests/fixtures/italian-grammar-ids.json` lists the permanent grammar card IDs for each card language; only add to it.
 
 `web/locales/en/italian-vocabulary.js` holds 74 decks with 2,891 cards for studying Italian. They follow the same topics and levels, with Italian words, articles and everyday expressions in place of the Spanish ones, and were written with the help of AI (Claude). `web/locales/<id>/italian-vocabulary.js` has the German, French and Spanish meanings. The Spanish ones are used once Spanish is an app and card language. All of it is beta until a fluent speaker has reviewed it. `tests/fixtures/italian-vocabulary-ids.json` lists the permanent deck IDs, which start with `it-`, and card numbers.
+
+The French grammar and examples are organised in the same way, in `web/locales/<id>/french-reference.js`, `web/data/verb-examples-fr.js` and `web/locales/<id>/french-examples.js`, with explanations in English, German, Spanish and Italian. `web/locales/en/french-vocabulary.js` holds 74 decks with 2,894 cards on the same topics and levels, with IDs that start with `fr-`. A note gives the gender of nouns whose article does not show it, such as *l’eau*. All of it was written with the help of AI (Claude) and is beta until a fluent speaker has reviewed it. The permanent IDs are in `tests/fixtures/french-grammar-ids.json` and `tests/fixtures/french-vocabulary-ids.json`.
 
 ## Translation check
 

@@ -504,6 +504,7 @@ LOCALES.es={
   "icon.main":"Turquesa",
   "icon.es":"Español",
   "icon.it":"Italiano",
+  "icon.fr":"Francés",
   "icon.flat":"Plano",
   "icon.aqua":"Aqua",
   "icon.hintWeb":"Este icono se usa al añadir ConjuLibre a la pantalla de inicio. Si ya la habías añadido, puede que el icono no cambie.",

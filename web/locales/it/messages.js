@@ -503,6 +503,7 @@ LOCALES.it={
   "icon.main":"Turchese",
   "icon.es":"Spagnolo",
   "icon.it":"Italiano",
+  "icon.fr":"Francese",
   "icon.flat":"Piatta",
   "icon.aqua":"Aqua",
   "icon.hintWeb":"Questa icona viene usata quando aggiungi ConjuLibre alla schermata Home. Un’icona già aggiunta potrebbe restare invariata.",

@@ -495,6 +495,7 @@ LOCALES.en={
   "icon.main":"Teal",
   "icon.es":"Spanish",
   "icon.it":"Italian",
+  "icon.fr":"French",
   "icon.flat":"Flat",
   "icon.aqua":"Aqua",
   "icon.hintWeb":"This icon is used when you add ConjuLibre to your home screen. An icon you have already added may keep its look.",

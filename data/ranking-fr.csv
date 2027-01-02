@@ -1,0 +1,2001 @@
+rank,infinitive,auxiliary,subtitle_count
+1,être,a,13470594
+2,avoir,a,10260270
+3,faire,a,2960590
+4,se faire,e,2960590
+5,aller,e,2919799
+6,s’en aller,e,2919799
+7,pouvoir,a,1984503
+8,dire,a,1837099
+9,se dire,e,1837099
+10,vouloir,a,1594153
+11,savoir,a,1560413
+12,devoir,a,1280958
+13,voir,a,1263244
+14,se voir,e,1263244
+15,venir,e,783107
+16,parler,a,632250
+17,se parler,e,632250
+18,penser,a,624297
+19,prendre,a,599913
+20,se prendre,e,599913
+21,partir,e,538218
+22,passer,B,526558
+23,se passer,e,526558
+24,aimer,a,513896
+25,s’aimer,e,513896
+26,croire,a,493378
+27,se croire,e,493378
+28,trouver,a,464646
+29,se trouver,e,464646
+30,mourir,e,424241
+31,arriver,e,421134
+32,falloir,a,398701
+33,attendre,a,397279
+34,s’attendre,e,397279
+35,sortir,B,366307
+36,rester,e,362368
+37,appeler,a,343640
+38,s’appeler,e,343640
+39,laisser,a,337848
+40,donner,a,329967
+41,arrêter,a,313016
+42,s’arrêter,e,313016
+43,regarder,a,311893
+44,se regarder,e,311893
+45,mettre,a,308739
+46,se mettre,e,308739
+47,tuer,a,308406
+48,se tuer,e,308406
+49,demander,a,307866
+50,se demander,e,307866
+51,aider,a,303367
+52,s’aider,e,303367
+53,comprendre,a,293125
+54,se comprendre,e,293125
+55,connaître,a,274336
+56,se connaître,e,274336
+57,entrer,e,269375
+58,entendre,a,239701
+59,s’entendre,e,239701
+60,sentir,a,207536
+61,se sentir,e,207536
+62,tenir,a,207026
+63,se tenir,e,207026
+64,porter,a,206080
+65,chercher,a,203264
+66,revenir,e,190584
+67,perdre,a,190534
+68,se perdre,e,190534
+69,essayer,a,186389
+70,finir,a,179029
+71,jouer,a,176819
+72,écouter,a,171623
+73,travailler,a,163826
+74,commencer,a,161105
+75,boire,a,158149
+76,marcher,a,156329
+77,vivre,a,156032
+78,garder,a,153421
+79,se garder,e,153421
+80,rentrer,B,152742
+81,rendre,a,144963
+82,se rendre,e,144963
+83,courir,a,144136
+84,changer,a,142894
+85,se changer,e,142894
+86,oublier,a,141419
+87,s’oublier,e,141419
+88,suivre,a,139188
+89,devenir,e,138212
+90,tomber,e,133051
+91,manger,a,127630
+92,plaire,a,127548
+93,lire,a,125716
+94,occuper,a,124761
+95,s’occuper,e,124761
+96,envoyer,a,123068
+97,compter,a,120641
+98,ouvrir,a,117630
+99,s’ouvrir,e,117630
+100,tirer,a,111532
+101,se tirer,e,111532
+102,rencontrer,a,110618
+103,revoir,a,110149
+104,apprendre,a,108510
+105,espérer,a,107191
+106,montrer,a,105535
+107,se montrer,e,105535
+108,gagner,a,103683
+109,sembler,a,101470
+110,utiliser,a,100364
+111,continuer,a,100269
+112,se souvenir,e,99833
+113,fermer,a,95112
+114,se fermer,e,95112
+115,payer,a,94524
+116,marier,a,93734
+117,se marier,e,93734
+118,retrouver,a,90126
+119,se retrouver,e,90126
+120,manquer,a,89187
+121,dormir,a,88794
+122,voler,a,87667
+123,écrire,a,87319
+124,sauver,a,86703
+125,se sauver,e,86703
+126,quitter,a,84129
+127,acheter,a,83724
+128,taire,a,83277
+129,se taire,e,83277
+130,toucher,a,82868
+131,retourner,B,82824
+132,se retourner,e,82824
+133,inquiéter,a,82438
+134,s’inquiéter,e,82438
+135,monter,B,79555
+136,adorer,a,79133
+137,rappeler,a,79112
+138,se rappeler,e,79112
+139,battre,a,78661
+140,se battre,e,78661
+141,servir,a,76486
+142,se servir,e,76486
+143,prier,a,75849
+144,rêver,a,75576
+145,recevoir,a,73365
+146,poser,a,71956
+147,se poser,e,71956
+148,répondre,a,71924
+149,mentir,a,68696
+150,bouger,a,68660
+151,cacher,a,68313
+152,se cacher,e,68313
+153,emmener,a,67669
+154,forcer,a,67537
+155,offrir,a,65750
+156,s’offrir,e,65750
+157,excuser,a,65745
+158,s’excuser,e,65745
+159,imaginer,a,65118
+160,s’imaginer,e,65118
+161,livrer,a,65061
+162,se livrer,e,65061
+163,tourner,a,64733
+164,se tourner,e,64733
+165,préférer,a,64661
+166,fêter,a,64413
+167,vendre,a,63936
+168,choisir,a,63107
+169,agir,a,62741
+170,coucher,a,62616
+171,se coucher,e,62616
+172,décider,a,62192
+173,se décider,e,62192
+174,disparaître,a,62163
+175,causer,a,62154
+176,jeter,a,62016
+177,se jeter,e,62016
+178,intéresser,a,61931
+179,s’intéresser,e,61931
+180,suffire,a,61635
+181,régler,a,60851
+182,valoir,a,60265
+183,découvrir,a,59805
+184,douter,a,59118
+185,se douter,e,59118
+186,signer,a,58949
+187,risquer,a,58702
+188,calmer,a,58596
+189,se calmer,e,58596
+190,attaquer,a,58305
+191,s’attaquer,e,58305
+192,protéger,a,57287
+193,se protéger,e,57287
+194,accepter,a,57129
+195,conduire,a,56783
+196,se conduire,e,56783
+197,couper,a,56243
+198,se couper,e,56243
+199,ignorer,a,56166
+200,amener,a,56034
+201,ressembler,a,55876
+202,expliquer,a,55258
+203,s’expliquer,e,55258
+204,maintenir,a,54837
+205,présenter,a,54730
+206,se présenter,e,54730
+207,ramener,a,53971
+208,raconter,a,53687
+209,rechercher,a,53486
+210,inviter,a,52861
+211,frapper,a,52683
+212,détester,a,52289
+213,se détester,e,52289
+214,terminer,a,52178
+215,se terminer,e,52178
+216,apporter,a,52036
+217,avancer,a,52024
+218,préparer,a,52008
+219,se préparer,e,52008
+220,permettre,a,51774
+221,se permettre,e,51774
+222,enlever,a,51706
+223,descendre,B,50813
+224,commander,a,50801
+225,contrôler,a,50700
+226,vérifier,a,50052
+227,asseoir,a,49977
+228,s’asseoir,e,49977
+229,blesser,a,49964
+230,se blesser,e,49964
+231,danser,a,49815
+232,durer,a,49018
+233,réussir,a,48787
+234,remettre,a,48063
+235,se remettre,e,48063
+236,voyager,a,47902
+237,dîner,a,46642
+238,amuser,a,46568
+239,s’amuser,e,46568
+240,casser,a,46075
+241,se casser,e,46075
+242,placer,a,45891
+243,se placer,e,45891
+244,abandonner,a,45627
+245,promettre,a,45189
+246,réfléchir,a,44924
+247,épouser,a,44348
+248,refuser,a,43953
+249,détruire,a,43344
+250,téléphoner,a,42588
+251,juger,a,42365
+252,obtenir,a,42180
+253,charger,a,41873
+254,se charger,e,41873
+255,assurer,a,41670
+256,s’assurer,e,41670
+257,chanter,a,41128
+258,prêter,a,40806
+259,combattre,a,40774
+260,tromper,a,40314
+261,se tromper,e,40314
+262,mériter,a,40059
+263,pleurer,a,39991
+264,lâcher,a,39774
+265,approcher,a,39729
+266,s’approcher,e,39729
+267,former,a,39685
+268,reprendre,a,38944
+269,se reprendre,e,38944
+270,lever,a,38924
+271,se lever,e,38924
+272,rire,a,38717
+273,réveiller,a,38711
+274,se réveiller,e,38711
+275,déranger,a,38504
+276,se déranger,e,38504
+277,reconnaître,a,38484
+278,apprécier,a,37829
+279,visiter,a,37649
+280,attraper,a,37444
+281,traiter,a,37102
+282,lancer,a,36963
+283,se lancer,e,36963
+284,sauter,a,36735
+285,empêcher,a,36693
+286,supposer,a,36531
+287,craindre,a,36429
+288,exister,a,36408
+289,pousser,a,36376
+290,remercier,a,36350
+291,récupérer,a,35999
+292,élever,a,35741
+293,s’élever,e,35741
+294,tenter,a,35437
+295,enquêter,a,35292
+296,créer,a,34598
+297,surprendre,a,34020
+298,prévenir,a,33516
+299,cuisiner,a,32904
+300,réaliser,a,32870
+301,se réaliser,e,32870
+302,arranger,a,32750
+303,s’arranger,e,32750
+304,mener,a,32720
+305,menacer,a,32515
+306,rater,a,32380
+307,éviter,a,32293
+308,prouver,a,32232
+309,sourire,a,32228
+310,discuter,a,32033
+311,ressentir,a,31893
+312,dégager,a,31711
+313,rejoindre,a,31541
+314,virer,a,31511
+315,brûler,a,31474
+316,se brûler,e,31474
+317,boucher,a,31305
+318,jurer,a,31248
+319,vider,a,30805
+320,embrasser,a,30663
+321,prévoir,a,30540
+322,obliger,a,30501
+323,remarquer,a,29906
+324,partager,a,29778
+325,se partager,e,29778
+326,paraître,a,29688
+327,noter,a,29318
+328,produire,a,29247
+329,se produire,e,29247
+330,surveiller,a,29247
+331,presser,a,28458
+332,se presser,e,28458
+333,souffrir,a,28275
+334,échapper,a,28226
+335,s’échapper,e,28226
+336,retirer,a,28216
+337,se retirer,e,28216
+338,marquer,a,28123
+339,diriger,a,28090
+340,se diriger,e,28090
+341,couvrir,a,27991
+342,se couvrir,e,27991
+343,fumer,a,27976
+344,déjeuner,a,27573
+345,traverser,a,27491
+346,crier,a,27334
+347,bosser,a,27190
+348,souhaiter,a,27168
+349,répéter,a,26611
+350,plaisanter,a,26380
+351,parier,a,26262
+352,signifier,a,26136
+353,chasser,a,26120
+354,survivre,a,26095
+355,briser,a,26026
+356,étudier,a,25941
+357,appartenir,a,25830
+358,engager,a,25779
+359,s’engager,e,25779
+360,adresser,a,25389
+361,s’adresser,e,25389
+362,deviner,a,25271
+363,piéger,a,25185
+364,contenter,a,25167
+365,se contenter,e,25167
+366,accuser,a,24909
+367,respirer,a,24819
+368,libérer,a,24616
+369,se libérer,e,24616
+370,atteindre,a,24524
+371,remplir,a,24176
+372,retenir,a,24101
+373,habiter,a,24061
+374,coincer,a,23969
+375,gérer,a,23941
+376,fonctionner,a,23728
+377,pardonner,a,23596
+378,remonter,B,23502
+379,fuir,a,23445
+380,naître,e,23409
+381,plaindre,a,23197
+382,se plaindre,e,23197
+383,traîner,a,23060
+384,grandir,a,22875
+385,convaincre,a,22837
+386,cesser,a,22736
+387,s’enfuir,e,22721
+388,annoncer,a,22646
+389,construire,a,22581
+390,supporter,a,22547
+391,nettoyer,a,22184
+392,regretter,a,21957
+393,proposer,a,21897
+394,recommencer,a,21896
+395,échanger,a,21698
+396,reposer,a,21611
+397,se reposer,e,21611
+398,fondre,a,21537
+399,poursuivre,a,21520
+400,voter,a,21500
+401,séparer,a,21467
+402,se séparer,e,21467
+403,énerver,a,21436
+404,s’énerver,e,21436
+405,impliquer,a,21392
+406,doubler,a,21240
+407,nuire,a,21132
+408,attirer,a,21021
+409,réparer,a,20901
+410,exploser,a,20878
+411,rouler,a,20796
+412,respecter,a,20786
+413,coûter,a,20637
+414,organiser,a,20597
+415,s’organiser,e,20597
+416,défendre,a,20463
+417,se défendre,e,20463
+418,accompagner,a,20417
+419,profiter,a,20270
+420,gêner,a,20026
+421,baisser,a,20006
+422,se baisser,e,20006
+423,lier,a,19941
+424,admettre,a,19840
+425,sonner,a,19777
+426,taper,a,19669
+427,représenter,a,19516
+428,se suicider,e,19489
+429,étonner,a,19260
+430,s’étonner,e,19260
+431,reculer,a,19215
+432,se fier,e,19091
+433,disputer,a,19032
+434,se disputer,e,19032
+435,divorcer,a,18891
+436,violer,a,18856
+437,annuler,a,18706
+438,débarrasser,a,18463
+439,se débarrasser,e,18463
+440,se marrer,e,18450
+441,avouer,a,18388
+442,se moquer,e,18209
+443,installer,a,18166
+444,s’installer,e,18166
+445,entraîner,a,18066
+446,s’entraîner,e,18066
+447,gâcher,a,17826
+448,planter,a,17770
+449,éteindre,a,17758
+450,s’éteindre,e,17758
+451,remplacer,a,17703
+452,dépendre,a,17410
+453,habiller,a,17397
+454,s’habiller,e,17397
+455,déposer,a,17200
+456,célébrer,a,17173
+457,joindre,a,17149
+458,se joindre,e,17149
+459,renvoyer,a,17104
+460,effrayer,a,17036
+461,coller,a,16992
+462,refaire,a,16986
+463,transformer,a,16952
+464,se transformer,e,16952
+465,considérer,a,16864
+466,viser,a,16750
+467,allumer,a,16694
+468,s’allumer,e,16694
+469,ennuyer,a,16688
+470,s’ennuyer,e,16688
+471,enterrer,a,16659
+472,assister,a,16657
+473,garer,a,16616
+474,se garer,e,16616
+475,mesurer,a,16609
+476,laver,a,16605
+477,se laver,e,16605
+478,contacter,a,16587
+479,serrer,a,16514
+480,fouiller,a,16504
+481,réserver,a,16461
+482,enfermer,a,16411
+483,s’enfermer,e,16411
+484,impressionner,a,16385
+485,attacher,a,16215
+486,s’attacher,e,16215
+487,déplacer,a,16203
+488,se déplacer,e,16203
+489,veiller,a,16184
+490,confirmer,a,16105
+491,glacer,a,16083
+492,éloigner,a,16026
+493,s’éloigner,e,16026
+494,oser,a,15950
+495,rompre,a,15884
+496,se rompre,e,15884
+497,piloter,a,15773
+498,soutenir,a,15690
+499,balancer,a,15591
+500,rigoler,a,15508
+501,tracer,a,15480
+502,commettre,a,15463
+503,identifier,a,15445
+504,décevoir,a,15322
+505,inventer,a,15261
+506,posséder,a,15260
+507,nourrir,a,15222
+508,se nourrir,e,15222
+509,prétendre,a,15153
+510,repartir,e,15094
+511,concentrer,a,15053
+512,se concentrer,e,15053
+513,trahir,a,15038
+514,interroger,a,14934
+515,dépasser,a,14865
+516,analyser,a,14844
+517,pointer,a,14713
+518,crever,a,14693
+519,relever,a,14666
+520,se relever,e,14666
+521,enregistrer,a,14558
+522,employer,a,14544
+523,emporter,a,14525
+524,conseiller,a,14322
+525,piquer,a,14294
+526,barrer,a,14237
+527,fabriquer,a,14225
+528,supplier,a,14192
+529,écraser,a,14156
+530,s’écraser,e,14156
+531,ranger,a,14134
+532,autoriser,a,14130
+533,endormir,a,14074
+534,s’endormir,e,14074
+535,ruiner,a,14054
+536,rapporter,a,14008
+537,nommer,a,13970
+538,bouffer,a,13886
+539,guérir,a,13860
+540,assassiner,a,13816
+541,haïr,a,13793
+542,tendre,a,13791
+543,mêler,a,13782
+544,se mêler,e,13782
+545,ajouter,a,13736
+546,souffler,a,13722
+547,enseigner,a,13641
+548,couler,a,13603
+549,parer,a,13585
+550,contenir,a,13554
+551,briller,a,13546
+552,condamner,a,13483
+553,bloquer,a,13410
+554,désirer,a,13386
+555,lutter,a,13330
+556,paniquer,a,13301
+557,informer,a,13260
+558,s’informer,e,13260
+559,soigner,a,13233
+560,déclarer,a,13223
+561,piger,a,13171
+562,indiquer,a,13144
+563,arracher,a,13010
+564,se fâcher,e,12943
+565,observer,a,12834
+566,correspondre,a,12830
+567,abattre,a,12827
+568,saisir,a,12654
+569,échouer,a,12620
+570,suggérer,a,12618
+571,louer,a,12566
+572,opérer,a,12497
+573,apparaître,e,12467
+574,fixer,a,12359
+575,éliminer,a,12338
+576,pêcher,a,12336
+577,accorder,a,12319
+578,dépenser,a,12256
+579,résoudre,a,12247
+580,mordre,a,12232
+581,réunir,a,12196
+582,se réunir,e,12196
+583,révéler,a,12186
+584,se révéler,e,12186
+585,pratiquer,a,12114
+586,empirer,a,12106
+587,pourrir,a,12078
+588,effacer,a,12077
+589,péter,a,12067
+590,croiser,a,12065
+591,se débrouiller,e,12057
+592,examiner,a,12033
+593,appuyer,a,12025
+594,s’appuyer,e,12025
+595,insister,a,11993
+596,accrocher,a,11954
+597,s’accrocher,e,11954
+598,priver,a,11844
+599,se priver,e,11844
+600,confier,a,11750
+601,se confier,e,11750
+602,participer,a,11719
+603,punir,a,11681
+604,réduire,a,11599
+605,interdire,a,11547
+606,déménager,a,11532
+607,souper,a,11369
+608,relater,a,11318
+609,torturer,a,11286
+610,provoquer,a,11220
+611,critiquer,a,11110
+612,alerter,a,11070
+613,boucler,a,11065
+614,guider,a,11062
+615,filmer,a,11009
+616,subir,a,10990
+617,emprunter,a,10929
+618,limiter,a,10890
+619,se limiter,e,10890
+620,augmenter,a,10856
+621,bouillir,a,10845
+622,peindre,a,10810
+623,habituer,a,10797
+624,s’habituer,e,10797
+625,se soucier,e,10777
+626,brancher,a,10773
+627,éclater,a,10754
+628,résister,a,10647
+629,bander,a,10593
+630,réagir,a,10568
+631,conclure,a,10521
+632,repérer,a,10503
+633,fatiguer,a,10431
+634,se fatiguer,e,10431
+635,affronter,a,10419
+636,garantir,a,10379
+637,copier,a,10323
+638,convenir,a,10281
+639,glisser,a,10250
+640,creuser,a,10240
+641,fournir,a,10168
+642,rattraper,a,10100
+643,se dépêcher,e,10091
+644,tester,a,10069
+645,griller,a,10052
+646,embêter,a,10022
+647,démarrer,a,10006
+648,rejeter,a,9991
+649,ramasser,a,9990
+650,nager,a,9984
+651,insulter,a,9953
+652,blaguer,a,9945
+653,pirater,a,9930
+654,obéir,a,9877
+655,déchirer,a,9865
+656,secourir,a,9864
+657,citer,a,9846
+658,saigner,a,9830
+659,améliorer,a,9815
+660,s’améliorer,e,9815
+661,renoncer,a,9804
+662,interrompre,a,9789
+663,foirer,a,9767
+664,tailler,a,9756
+665,venger,a,9719
+666,se venger,e,9719
+667,compliquer,a,9711
+668,se compliquer,e,9711
+669,vomir,a,9695
+670,accomplir,a,9671
+671,rapprocher,a,9608
+672,se rapprocher,e,9608
+673,ralentir,a,9556
+674,goûter,a,9513
+675,accueillir,a,9434
+676,détenir,a,9379
+677,signaler,a,9376
+678,ordonner,a,9364
+679,satisfaire,a,9349
+680,se doucher,e,9234
+681,patienter,a,9234
+682,plonger,a,9226
+683,transmettre,a,9161
+684,rassembler,a,9131
+685,se rassembler,e,9131
+686,mélanger,a,9106
+687,foncer,a,9043
+688,établir,a,9028
+689,s’établir,e,9028
+690,restaurer,a,8991
+691,exposer,a,8971
+692,témoigner,a,8940
+693,hésiter,a,8872
+694,décrire,a,8869
+695,avaler,a,8822
+696,détendre,a,8807
+697,se détendre,e,8807
+698,inspirer,a,8780
+699,s’inspirer,e,8780
+700,raccrocher,a,8780
+701,atterrir,a,8754
+702,associer,a,8703
+703,hurler,a,8650
+704,unir,a,8624
+705,s’unir,e,8624
+706,admirer,a,8622
+707,mentionner,a,8586
+708,importer,a,8532
+709,capturer,a,8490
+710,bénir,a,8451
+711,noyer,a,8443
+712,se noyer,e,8443
+713,avertir,a,8429
+714,cuire,a,8425
+715,renverser,a,8358
+716,pleuvoir,a,8356
+717,défoncer,a,8356
+718,exprimer,a,8350
+719,s’exprimer,e,8350
+720,opposer,a,8342
+721,s’opposer,e,8342
+722,influencer,a,8296
+723,comparer,a,8235
+724,rembourser,a,8223
+725,relâcher,a,8196
+726,démissionner,a,8132
+727,développer,a,8090
+728,se développer,e,8090
+729,exiger,a,8066
+730,flotter,a,8066
+731,dessiner,a,8014
+732,saluer,a,8011
+733,vaincre,a,7993
+734,cracher,a,7986
+735,déterminer,a,7978
+736,affecter,a,7933
+737,contrer,a,7920
+738,balader,a,7890
+739,se balader,e,7890
+740,activer,a,7830
+741,promener,a,7830
+742,se promener,e,7830
+743,craquer,a,7825
+744,planquer,a,7775
+745,apercevoir,a,7761
+746,s’apercevoir,e,7761
+747,verser,a,7754
+748,mouiller,a,7741
+749,sécher,a,7733
+750,se sécher,e,7733
+751,déclencher,a,7681
+752,honorer,a,7653
+753,geler,a,7638
+754,négocier,a,7615
+755,décrocher,a,7587
+756,exécuter,a,7586
+757,sacrifier,a,7550
+758,transférer,a,7537
+759,armer,a,7533
+760,gueuler,a,7533
+761,nier,a,7527
+762,étouffer,a,7517
+763,concerner,a,7506
+764,allonger,a,7505
+765,s’allonger,e,7505
+766,emballer,a,7489
+767,récompenser,a,7479
+768,massacrer,a,7459
+769,défaire,a,7448
+770,débarquer,a,7397
+771,estimer,a,7343
+772,comporter,a,7229
+773,se comporter,e,7229
+774,inscrire,a,7110
+775,s’inscrire,e,7110
+776,puer,a,7065
+777,épargner,a,7054
+778,préoccuper,a,7048
+779,se préoccuper,e,7048
+780,transporter,a,7038
+781,chérir,a,7020
+782,pomper,a,7002
+783,communiquer,a,6998
+784,intervenir,e,6984
+785,concevoir,a,6974
+786,délirer,a,6903
+787,repousser,a,6900
+788,publier,a,6888
+789,liquider,a,6885
+790,trancher,a,6884
+791,exagérer,a,6862
+792,embarquer,a,6835
+793,classer,a,6804
+794,dénoncer,a,6779
+795,parcourir,a,6776
+796,soulager,a,6710
+797,étendre,a,6673
+798,s’étendre,e,6673
+799,compromettre,a,6669
+800,plaquer,a,6597
+801,grimper,a,6576
+802,relier,a,6576
+803,cogner,a,6560
+804,se cogner,e,6560
+805,empoisonner,a,6557
+806,fréquenter,a,6553
+807,préciser,a,6545
+808,se préciser,e,6545
+809,encourager,a,6531
+810,envisager,a,6526
+811,offenser,a,6525
+812,embaucher,a,6520
+813,débattre,a,6510
+814,prononcer,a,6506
+815,se prononcer,e,6506
+816,consulter,a,6494
+817,raser,a,6485
+818,se raser,e,6485
+819,maîtriser,a,6467
+820,frire,a,6467
+821,poignarder,a,6441
+822,isoler,a,6434
+823,s’isoler,e,6434
+824,adopter,a,6423
+825,agresser,a,6415
+826,évacuer,a,6412
+827,localiser,a,6400
+828,connecter,a,6354
+829,se connecter,e,6354
+830,emménager,a,6350
+831,humilier,a,6350
+832,traquer,a,6302
+833,tordre,a,6291
+834,financer,a,6278
+835,sécuriser,a,6220
+836,kidnapper,a,6160
+837,trembler,a,6136
+838,larguer,a,6114
+839,perturber,a,6106
+840,distraire,a,6073
+841,se distraire,e,6073
+842,embarrasser,a,6038
+843,contrarier,a,6036
+844,séduire,a,6024
+845,draguer,a,6018
+846,espionner,a,5985
+847,parvenir,e,5979
+848,s’évanouir,e,5979
+849,claquer,a,5960
+850,élire,a,5958
+851,approuver,a,5955
+852,composer,a,5952
+853,imposer,a,5946
+854,s’imposer,e,5946
+855,loger,a,5929
+856,choquer,a,5924
+857,programmer,a,5922
+858,manipuler,a,5878
+859,peser,a,5876
+860,s’effondrer,e,5861
+861,bourrer,a,5841
+862,ménager,a,5841
+863,investir,a,5840
+864,tarder,a,5785
+865,pincer,a,5779
+866,entourer,a,5760
+867,rassurer,a,5755
+868,se rassurer,e,5755
+869,recommander,a,5700
+870,afficher,a,5695
+871,enfoncer,a,5659
+872,redevenir,e,5654
+873,tricher,a,5647
+874,sucer,a,5638
+875,s’envoler,e,5635
+876,blâmer,a,5633
+877,choper,a,5627
+878,inverser,a,5595
+879,appliquer,a,5594
+880,s’appliquer,e,5594
+881,réclamer,a,5575
+882,franchir,a,5574
+883,céder,a,5573
+884,compléter,a,5559
+885,chuter,a,5544
+886,s’avérer,e,5544
+887,disposer,a,5527
+888,modifier,a,5519
+889,provenir,e,5511
+890,reprocher,a,5503
+891,agiter,a,5496
+892,s’agiter,e,5496
+893,soulever,a,5482
+894,sombrer,a,5481
+895,écarter,a,5467
+896,s’écarter,e,5467
+897,accélérer,a,5444
+898,suspendre,a,5427
+899,raccompagner,a,5409
+900,décoller,a,5396
+901,régner,a,5351
+902,verrouiller,a,5343
+903,répandre,a,5338
+904,se répandre,e,5338
+905,secouer,a,5329
+906,s’aventurer,e,5328
+907,défiler,a,5262
+908,rayer,a,5255
+909,infecter,a,5239
+910,repasser,a,5235
+911,conserver,a,5226
+912,décharger,a,5214
+913,procéder,a,5213
+914,persuader,a,5202
+915,racheter,a,5110
+916,inclure,a,5104
+917,arnaquer,a,5104
+918,récolter,a,5097
+919,reproduire,a,5078
+920,se reproduire,e,5078
+921,éveiller,a,5024
+922,adapter,a,5017
+923,s’adapter,e,5017
+924,troubler,a,4995
+925,masquer,a,4995
+926,harceler,a,4994
+927,justifier,a,4989
+928,hanter,a,4982
+929,débuter,a,4965
+930,affirmer,a,4949
+931,suspecter,a,4941
+932,saler,a,4905
+933,planifier,a,4887
+934,abuser,a,4861
+935,soumettre,a,4847
+936,se soumettre,e,4847
+937,chauffer,a,4832
+938,émettre,a,4801
+939,tremper,a,4789
+940,soupçonner,a,4774
+941,accéder,a,4774
+942,intégrer,a,4760
+943,s’intégrer,e,4760
+944,entretenir,a,4746
+945,interner,a,4743
+946,photographier,a,4737
+947,percer,a,4735
+948,épuiser,a,4725
+949,s’épuiser,e,4725
+950,opter,a,4708
+951,pénétrer,a,4702
+952,renseigner,a,4696
+953,se renseigner,e,4696
+954,détecter,a,4631
+955,envahir,a,4615
+956,gonfler,a,4608
+957,allier,a,4599
+958,s’allier,e,4599
+959,coopérer,a,4594
+960,fonder,a,4592
+961,se fonder,e,4592
+962,vieillir,a,4567
+963,détourner,a,4531
+964,pencher,a,4525
+965,se pencher,e,4525
+966,défier,a,4506
+967,escorter,a,4500
+968,détacher,a,4499
+969,se détacher,e,4499
+970,brosser,a,4475
+971,se brosser,e,4475
+972,exclure,a,4471
+973,qualifier,a,4459
+974,se qualifier,e,4459
+975,étrangler,a,4455
+976,patrouiller,a,4455
+977,traduire,a,4448
+978,se déguiser,e,4444
+979,supprimer,a,4406
+980,assumer,a,4380
+981,semer,a,4380
+982,ramper,a,4379
+983,bouleverser,a,4365
+984,graver,a,4356
+985,diffuser,a,4354
+986,féliciter,a,4341
+987,se fiancer,e,4338
+988,abîmer,a,4336
+989,anéantir,a,4331
+990,déborder,a,4322
+991,reporter,a,4311
+992,neiger,a,4302
+993,achever,a,4279
+994,lécher,a,4264
+995,introduire,a,4253
+996,retarder,a,4251
+997,songer,a,4245
+998,plier,a,4240
+999,se plier,e,4240
+1000,interpréter,a,4219
+1001,s’approprier,e,4203
+1002,infiltrer,a,4178
+1003,évoluer,a,4162
+1004,diviser,a,4139
+1005,éclairer,a,4126
+1006,charmer,a,4122
+1007,bâtir,a,4120
+1008,éprouver,a,4117
+1009,demeurer,e,4086
+1010,s’évader,e,4065
+1011,couronner,a,4032
+1012,extraire,a,4030
+1013,plaider,a,4006
+1014,stopper,a,4005
+1015,figurer,a,3996
+1016,se figurer,e,3996
+1017,combler,a,3994
+1018,vexer,a,3967
+1019,se vexer,e,3967
+1020,réjouir,a,3952
+1021,se réjouir,e,3952
+1022,résumer,a,3940
+1023,distribuer,a,3938
+1024,rétablir,a,3921
+1025,se rétablir,e,3921
+1026,corrompre,a,3915
+1027,se méprendre,e,3898
+1028,applaudir,a,3896
+1029,assembler,a,3881
+1030,dévorer,a,3875
+1031,gratter,a,3827
+1032,se gratter,e,3827
+1033,entreprendre,a,3825
+1034,démolir,a,3816
+1035,circuler,a,3816
+1036,envier,a,3798
+1037,réchauffer,a,3795
+1038,se réchauffer,e,3795
+1039,stresser,a,3789
+1040,dresser,a,3787
+1041,collecter,a,3782
+1042,effectuer,a,3781
+1043,tabasser,a,3760
+1044,économiser,a,3739
+1045,accoucher,a,3738
+1046,précipiter,a,3732
+1047,se précipiter,e,3732
+1048,flatter,a,3718
+1049,déprimer,a,3708
+1050,se méfier,e,3698
+1051,consacrer,a,3687
+1052,se consacrer,e,3687
+1053,remuer,a,3666
+1054,faciliter,a,3659
+1055,inculper,a,3649
+1056,baigner,a,3631
+1057,se baigner,e,3631
+1058,surmonter,a,3631
+1059,braquer,a,3604
+1060,alarmer,a,3600
+1061,formuler,a,3600
+1062,confondre,a,3595
+1063,conquérir,a,3588
+1064,ressortir,e,3575
+1065,coordonner,a,3573
+1066,dérouler,a,3568
+1067,se dérouler,e,3568
+1068,recruter,a,3566
+1069,ôter,a,3565
+1070,préserver,a,3555
+1071,gaspiller,a,3549
+1072,mariner,a,3546
+1073,définir,a,3543
+1074,dégoûter,a,3528
+1075,acquérir,a,3526
+1076,découper,a,3510
+1077,embrouiller,a,3509
+1078,salir,a,3508
+1079,se salir,e,3508
+1080,confesser,a,3498
+1081,expulser,a,3497
+1082,repenser,a,3495
+1083,dominer,a,3478
+1084,explorer,a,3472
+1085,nicher,a,3451
+1086,corriger,a,3434
+1087,endommager,a,3434
+1088,manifester,a,3425
+1089,aspirer,a,3417
+1090,vanter,a,3417
+1091,se vanter,e,3417
+1092,renaître,e,3414
+1093,se relaxer,e,3408
+1094,frotter,a,3395
+1095,distinguer,a,3389
+1096,se distinguer,e,3389
+1097,sous-estimer,a,3387
+1098,renforcer,a,3373
+1099,imprimer,a,3369
+1100,combiner,a,3368
+1101,rajouter,a,3366
+1102,tolérer,a,3357
+1103,s’écrouler,e,3345
+1104,motiver,a,3344
+1105,sceller,a,3332
+1106,injecter,a,3326
+1107,négliger,a,3313
+1108,uriner,a,3292
+1109,gâter,a,3286
+1110,trafiquer,a,3281
+1111,exploiter,a,3281
+1112,endurer,a,3277
+1113,pourvoir,a,3276
+1114,remporter,a,3269
+1115,encaisser,a,3250
+1116,écouler,a,3249
+1117,s’écouler,e,3249
+1118,caresser,a,3233
+1119,désigner,a,3225
+1120,aveugler,a,3222
+1121,consoler,a,3220
+1122,se réfugier,e,3215
+1123,équilibrer,a,3213
+1124,traire,a,3213
+1125,animer,a,3186
+1126,bousiller,a,3172
+1127,capter,a,3169
+1128,recouvrir,a,3168
+1129,convoquer,a,3159
+1130,imiter,a,3158
+1131,se brouiller,e,3149
+1132,retomber,e,3147
+1133,maudire,a,3141
+1134,concourir,a,3141
+1135,modeler,a,3114
+1136,assommer,a,3106
+1137,contraindre,a,3105
+1138,envelopper,a,3087
+1139,enfreindre,a,3072
+1140,murmurer,a,3070
+1141,heurter,a,3065
+1142,diminuer,a,3063
+1143,aborder,a,3062
+1144,duper,a,3059
+1145,hériter,a,3058
+1146,procurer,a,3050
+1147,se procurer,e,3050
+1148,exercer,a,3040
+1149,s’exercer,e,3040
+1150,errer,a,3039
+1151,paralyser,a,3033
+1152,baver,a,3016
+1153,sonder,a,3015
+1154,flirter,a,3008
+1155,se bagarrer,e,3006
+1156,engueuler,a,2948
+1157,s’engueuler,e,2948
+1158,refroidir,a,2942
+1159,présumer,a,2934
+1160,s’emparer,e,2929
+1161,désespérer,a,2925
+1162,prédire,a,2917
+1163,se rebeller,e,2916
+1164,équiper,a,2916
+1165,réconforter,a,2895
+1166,calculer,a,2877
+1167,progresser,a,2875
+1168,évoquer,a,2871
+1169,contaminer,a,2870
+1170,enfiler,a,2865
+1171,déshabiller,a,2859
+1172,se déshabiller,e,2859
+1173,promouvoir,a,2859
+1174,jouir,a,2852
+1175,égarer,a,2849
+1176,s’égarer,e,2849
+1177,répliquer,a,2835
+1178,ramer,a,2832
+1179,situer,a,2808
+1180,se situer,e,2808
+1181,boiter,a,2781
+1182,triompher,a,2764
+1183,désactiver,a,2759
+1184,mépriser,a,2750
+1185,incendier,a,2745
+1186,confronter,a,2736
+1187,fantasmer,a,2736
+1188,intimider,a,2729
+1189,bronzer,a,2724
+1190,siffler,a,2718
+1191,égaler,a,2718
+1192,gifler,a,2713
+1193,décorer,a,2675
+1194,insinuer,a,2653
+1195,bavarder,a,2636
+1196,déplaire,a,2623
+1197,recourir,a,2619
+1198,s’absenter,e,2609
+1199,délivrer,a,2604
+1200,dévoiler,a,2604
+1201,escalader,a,2604
+1202,pique-niquer,a,2602
+1203,absorber,a,2584
+1204,facturer,a,2583
+1205,projeter,a,2580
+1206,coudre,a,2573
+1207,rafraîchir,a,2570
+1208,se rafraîchir,e,2570
+1209,grossir,a,2561
+1210,refermer,a,2552
+1211,évaluer,a,2540
+1212,cirer,a,2524
+1213,planer,a,2519
+1214,miser,a,2512
+1215,teindre,a,2502
+1216,emprisonner,a,2502
+1217,transpirer,a,2492
+1218,cultiver,a,2487
+1219,bannir,a,2449
+1220,consister,a,2445
+1221,polir,a,2421
+1222,inspecter,a,2413
+1223,expérimenter,a,2409
+1224,épater,a,2409
+1225,caler,a,2402
+1226,essuyer,a,2399
+1227,s’essuyer,e,2399
+1228,rôtir,a,2397
+1229,neutraliser,a,2390
+1230,enchaîner,a,2385
+1231,ronger,a,2385
+1232,constater,a,2384
+1233,tracasser,a,2381
+1234,rédiger,a,2364
+1235,réviser,a,2362
+1236,recueillir,a,2343
+1237,se recueillir,e,2343
+1238,scier,a,2305
+1239,redire,a,2304
+1240,déployer,a,2298
+1241,encercler,a,2297
+1242,filtrer,a,2292
+1243,lasser,a,2288
+1244,se lasser,e,2288
+1245,arroser,a,2280
+1246,raccourcir,a,2277
+1247,affaiblir,a,2255
+1248,s’affaiblir,e,2255
+1249,disperser,a,2253
+1250,se soûler,e,2246
+1251,hâter,a,2241
+1252,se hâter,e,2241
+1253,apaiser,a,2237
+1254,s’apaiser,e,2237
+1255,cambrioler,a,2237
+1256,coiffer,a,2237
+1257,se coiffer,e,2237
+1258,dissimuler,a,2236
+1259,ressusciter,a,2234
+1260,reconstruire,a,2226
+1261,protester,a,2219
+1262,questionner,a,2217
+1263,manier,a,2213
+1264,forger,a,2206
+1265,aggraver,a,2205
+1266,s’aggraver,e,2205
+1267,expirer,a,2200
+1268,dériver,a,2195
+1269,revivre,a,2190
+1270,assigner,a,2188
+1271,tourmenter,a,2183
+1272,saboter,a,2175
+1273,éclaircir,a,2175
+1274,intercepter,a,2162
+1275,bluffer,a,2161
+1276,cerner,a,2158
+1277,redescendre,B,2149
+1278,démontrer,a,2148
+1279,attribuer,a,2142
+1280,contribuer,a,2135
+1281,improviser,a,2117
+1282,agacer,a,2115
+1283,regagner,a,2100
+1284,camper,a,2099
+1285,halluciner,a,2099
+1286,surgir,a,2096
+1287,bousculer,a,2095
+1288,convertir,a,2089
+1289,dégonfler,a,2083
+1290,déserter,a,2082
+1291,percevoir,a,2082
+1292,terrifier,a,2079
+1293,enrager,a,2079
+1294,ridiculiser,a,2070
+1295,pourchasser,a,2065
+1296,contourner,a,2052
+1297,infliger,a,2047
+1298,baptiser,a,2044
+1299,griffer,a,2043
+1300,constituer,a,2043
+1301,émouvoir,a,2043
+1302,s’émouvoir,e,2043
+1303,télécharger,a,2041
+1304,baser,a,2034
+1305,se baser,e,2034
+1306,mâcher,a,2025
+1307,gouverner,a,2022
+1308,greffer,a,2016
+1309,percuter,a,1993
+1310,prescrire,a,1988
+1311,stabiliser,a,1985
+1312,blanchir,a,1984
+1313,naviguer,a,1984
+1314,taxer,a,1980
+1315,simuler,a,1978
+1316,maquiller,a,1971
+1317,se maquiller,e,1971
+1318,gémir,a,1958
+1319,stimuler,a,1944
+1320,s’attarder,e,1936
+1321,se faufiler,e,1933
+1322,tousser,a,1930
+1323,aligner,a,1919
+1324,bombarder,a,1915
+1325,se moucher,e,1908
+1326,entrevoir,a,1899
+1327,agrandir,a,1897
+1328,s’agrandir,e,1897
+1329,surpasser,a,1897
+1330,alimenter,a,1883
+1331,consommer,a,1882
+1332,truquer,a,1877
+1333,aboyer,a,1869
+1334,déléguer,a,1866
+1335,confisquer,a,1861
+1336,diagnostiquer,a,1860
+1337,trinquer,a,1859
+1338,éduquer,a,1852
+1339,enflammer,a,1851
+1340,s’enflammer,e,1851
+1341,dépouiller,a,1846
+1342,relancer,a,1838
+1343,prolonger,a,1829
+1344,cueillir,a,1819
+1345,révolter,a,1809
+1346,se révolter,e,1809
+1347,affamer,a,1809
+1348,implorer,a,1807
+1349,tatouer,a,1800
+1350,balayer,a,1793
+1351,mijoter,a,1778
+1352,se propager,e,1778
+1353,démasquer,a,1775
+1354,déduire,a,1771
+1355,culpabiliser,a,1769
+1356,enrichir,a,1757
+1357,s’enrichir,e,1757
+1358,désobéir,a,1744
+1359,surfer,a,1742
+1360,éponger,a,1737
+1361,anticiper,a,1736
+1362,terroriser,a,1728
+1363,contracter,a,1725
+1364,revendre,a,1718
+1365,débrancher,a,1711
+1366,couver,a,1710
+1367,maltraiter,a,1704
+1368,interviewer,a,1701
+1369,déterrer,a,1695
+1370,réconcilier,a,1692
+1371,se réconcilier,e,1692
+1372,recharger,a,1690
+1373,démonter,a,1673
+1374,feindre,a,1673
+1375,périr,a,1666
+1376,licencier,a,1664
+1377,expédier,a,1658
+1378,chatouiller,a,1656
+1379,pédaler,a,1656
+1380,contredire,a,1654
+1381,se contredire,e,1654
+1382,dicter,a,1652
+1383,raisonner,a,1644
+1384,riposter,a,1643
+1385,réessayer,a,1635
+1386,congeler,a,1626
+1387,croître,a,1614
+1388,démentir,a,1611
+1389,réformer,a,1610
+1390,avorter,a,1610
+1391,trébucher,a,1605
+1392,valider,a,1597
+1393,élaborer,a,1594
+1394,compenser,a,1592
+1395,invoquer,a,1590
+1396,prélever,a,1585
+1397,clouer,a,1584
+1398,collaborer,a,1582
+1399,ajuster,a,1580
+1400,chuchoter,a,1577
+1401,soupirer,a,1575
+1402,fausser,a,1575
+1403,esquiver,a,1574
+1404,freiner,a,1569
+1405,vénérer,a,1568
+1406,inonder,a,1542
+1407,rouiller,a,1539
+1408,désarmer,a,1539
+1409,rôder,a,1539
+1410,râler,a,1537
+1411,redresser,a,1535
+1412,se redresser,e,1535
+1413,tasser,a,1530
+1414,illuminer,a,1530
+1415,digérer,a,1521
+1416,divertir,a,1519
+1417,se divertir,e,1519
+1418,pondre,a,1516
+1419,tacher,a,1512
+1420,vêtir,a,1502
+1421,prospérer,a,1497
+1422,se remarier,e,1476
+1423,refléter,a,1474
+1424,se refléter,e,1474
+1425,souder,a,1471
+1426,déconnecter,a,1459
+1427,engendrer,a,1458
+1428,vibrer,a,1457
+1429,cliquer,a,1449
+1430,inciter,a,1448
+1431,surcharger,a,1445
+1432,sauvegarder,a,1443
+1433,mendier,a,1436
+1434,entraver,a,1436
+1435,irriter,a,1435
+1436,fendre,a,1433
+1437,hacher,a,1431
+1438,léguer,a,1422
+1439,superviser,a,1417
+1440,étiqueter,a,1413
+1441,dissoudre,a,1412
+1442,se dissoudre,e,1412
+1443,dévier,a,1409
+1444,grogner,a,1404
+1445,initier,a,1404
+1446,générer,a,1401
+1447,submerger,a,1400
+1448,abriter,a,1397
+1449,s’abriter,e,1397
+1450,rouvrir,a,1394
+1451,affoler,a,1389
+1452,entamer,a,1388
+1453,basculer,a,1383
+1454,sélectionner,a,1378
+1455,clarifier,a,1377
+1456,piller,a,1376
+1457,rougir,a,1371
+1458,survenir,e,1371
+1459,courber,a,1359
+1460,traumatiser,a,1359
+1461,dérober,a,1356
+1462,se dérober,e,1356
+1463,contester,a,1342
+1464,déformer,a,1340
+1465,redouter,a,1337
+1466,relire,a,1335
+1467,s’acharner,e,1333
+1468,exaucer,a,1331
+1469,berner,a,1330
+1470,incarner,a,1324
+1471,déraper,a,1323
+1472,réciter,a,1322
+1473,accumuler,a,1320
+1474,s’accumuler,e,1320
+1475,persister,a,1320
+1476,postuler,a,1312
+1477,exterminer,a,1309
+1478,élargir,a,1308
+1479,s’élargir,e,1308
+1480,étaler,a,1308
+1481,obséder,a,1305
+1482,déchiffrer,a,1299
+1483,savourer,a,1290
+1484,dialoguer,a,1287
+1485,illustrer,a,1282
+1486,piétiner,a,1281
+1487,déballer,a,1270
+1488,enfouir,a,1261
+1489,enchanter,a,1260
+1490,débloquer,a,1253
+1491,s’impatienter,e,1251
+1492,divulguer,a,1251
+1493,bricoler,a,1242
+1494,instruire,a,1237
+1495,chausser,a,1235
+1496,hisser,a,1234
+1497,chevaucher,a,1226
+1498,mutiler,a,1221
+1499,dissuader,a,1219
+1500,purifier,a,1217
+1501,enfler,a,1217
+1502,étreindre,a,1213
+1503,dérailler,a,1209
+1504,angoisser,a,1206
+1505,discipliner,a,1206
+1506,rimer,a,1206
+1507,brusquer,a,1206
+1508,multiplier,a,1205
+1509,se multiplier,e,1205
+1510,dégrader,a,1202
+1511,se dégrader,e,1202
+1512,abaisser,a,1199
+1513,incliner,a,1199
+1514,s’incliner,e,1199
+1515,hausser,a,1197
+1516,taquiner,a,1186
+1517,brandir,a,1185
+1518,prêcher,a,1185
+1519,contempler,a,1183
+1520,épeler,a,1182
+1521,aboutir,a,1176
+1522,décourager,a,1172
+1523,se décourager,e,1172
+1524,décliner,a,1168
+1525,consentir,a,1167
+1526,marchander,a,1164
+1527,égorger,a,1163
+1528,acquitter,a,1161
+1529,s’acquitter,e,1161
+1530,héberger,a,1161
+1531,flamber,a,1158
+1532,saccager,a,1152
+1533,s’exiler,e,1151
+1534,rebondir,a,1150
+1535,ligoter,a,1144
+1536,renier,a,1144
+1537,souiller,a,1144
+1538,moudre,a,1143
+1539,exceller,a,1143
+1540,dissiper,a,1136
+1541,se dissiper,e,1136
+1542,recréer,a,1135
+1543,détailler,a,1134
+1544,altérer,a,1132
+1545,devancer,a,1129
+1546,refouler,a,1129
+1547,désoler,a,1125
+1548,arbitrer,a,1125
+1549,gronder,a,1124
+1550,renouveler,a,1121
+1551,se renouveler,e,1121
+1552,croquer,a,1120
+1553,souligner,a,1120
+1554,varier,a,1120
+1555,chialer,a,1116
+1556,dénicher,a,1116
+1557,moisir,a,1114
+1558,réapparaître,B,1114
+1559,dégainer,a,1108
+1560,ravager,a,1107
+1561,gracier,a,1107
+1562,bénéficier,a,1107
+1563,régaler,a,1106
+1564,se régaler,e,1106
+1565,trier,a,1105
+1566,recoudre,a,1104
+1567,collectionner,a,1100
+1568,remédier,a,1100
+1569,privilégier,a,1089
+1570,implanter,a,1088
+1571,insérer,a,1078
+1572,pleurnicher,a,1078
+1573,comploter,a,1076
+1574,replier,a,1074
+1575,se replier,e,1074
+1576,administrer,a,1073
+1577,se dévouer,e,1071
+1578,dévaliser,a,1070
+1579,hospitaliser,a,1068
+1580,enclencher,a,1065
+1581,engloutir,a,1062
+1582,appréhender,a,1060
+1583,se barricader,e,1054
+1584,ronfler,a,1046
+1585,éblouir,a,1046
+1586,incruster,a,1045
+1587,remorquer,a,1044
+1588,se conformer,e,1043
+1589,regrouper,a,1043
+1590,censurer,a,1042
+1591,mémoriser,a,1042
+1592,froisser,a,1041
+1593,rabaisser,a,1040
+1594,accabler,a,1038
+1595,fleurir,a,1038
+1596,succomber,a,1038
+1597,peiner,a,1035
+1598,reconduire,a,1033
+1599,hypnotiser,a,1029
+1600,faner,a,1028
+1601,nécessiter,a,1026
+1602,se repentir,e,1023
+1603,maigrir,a,1018
+1604,fracturer,a,1017
+1605,fusionner,a,1017
+1606,survoler,a,1011
+1607,aiguiser,a,1009
+1608,suer,a,1005
+1609,trouer,a,1003
+1610,dévaster,a,999
+1611,orchestrer,a,999
+1612,racler,a,999
+1613,bouder,a,992
+1614,fusiller,a,988
+1615,redemander,a,984
+1616,approfondir,a,981
+1617,dorer,a,972
+1618,chambouler,a,967
+1619,retracer,a,964
+1620,certifier,a,963
+1621,rivaliser,a,963
+1622,border,a,961
+1623,revendiquer,a,960
+1624,méditer,a,959
+1625,rallumer,a,955
+1626,vouer,a,954
+1627,réécrire,a,951
+1628,éplucher,a,947
+1629,fracasser,a,943
+1630,comparaître,a,939
+1631,falsifier,a,938
+1632,orienter,a,937
+1633,s’orienter,e,937
+1634,s’épanouir,e,937
+1635,cadrer,a,936
+1636,désinfecter,a,936
+1637,restreindre,a,933
+1638,guetter,a,929
+1639,enrouler,a,928
+1640,objecter,a,928
+1641,repeindre,a,926
+1642,retoucher,a,926
+1643,persécuter,a,911
+1644,déchiqueter,a,910
+1645,germer,a,904
+1646,rétrécir,a,884
+1647,alléger,a,882
+1648,clignoter,a,879
+1649,broyer,a,878
+1650,résonner,a,874
+1651,rajeunir,a,874
+1652,bondir,a,873
+1653,étirer,a,872
+1654,s’étirer,e,872
+1655,émerger,a,867
+1656,solliciter,a,865
+1657,s’agenouiller,e,864
+1658,éternuer,a,862
+1659,mobiliser,a,860
+1660,incarcérer,a,858
+1661,nouer,a,848
+1662,reconstituer,a,847
+1663,délibérer,a,838
+1664,blasphémer,a,836
+1665,gaver,a,835
+1666,rincer,a,832
+1667,abréger,a,827
+1668,amputer,a,827
+1669,frôler,a,826
+1670,rejouer,a,823
+1671,déguerpir,a,822
+1672,enlacer,a,822
+1673,sculpter,a,819
+1674,omettre,a,817
+1675,ébranler,a,813
+1676,répartir,a,812
+1677,encombrer,a,804
+1678,différer,a,803
+1679,skier,a,802
+1680,jaillir,a,797
+1681,rafler,a,796
+1682,photocopier,a,794
+1683,tartiner,a,788
+1684,frimer,a,783
+1685,s’efforcer,e,767
+1686,décoder,a,766
+1687,se défouler,e,766
+1688,influer,a,765
+1689,tricoter,a,764
+1690,tondre,a,762
+1691,simplifier,a,760
+1692,tisser,a,758
+1693,pulvériser,a,754
+1694,importuner,a,751
+1695,tresser,a,749
+1696,vacciner,a,749
+1697,grignoter,a,746
+1698,replonger,a,744
+1699,s’immiscer,e,741
+1700,focaliser,a,739
+1701,côtoyer,a,738
+1702,amorcer,a,734
+1703,recycler,a,731
+1704,éradiquer,a,730
+1705,languir,a,727
+1706,éparpiller,a,726
+1707,s’évaporer,e,724
+1708,trimer,a,721
+1709,escroquer,a,720
+1710,amarrer,a,719
+1711,papoter,a,719
+1712,sangloter,a,719
+1713,calomnier,a,717
+1714,charrier,a,708
+1715,soutirer,a,706
+1716,proclamer,a,703
+1717,susciter,a,703
+1718,polluer,a,696
+1719,adoucir,a,695
+1720,décomposer,a,695
+1721,se décomposer,e,695
+1722,échauffer,a,693
+1723,s’échauffer,e,693
+1724,reconsidérer,a,691
+1725,synchroniser,a,682
+1726,effleurer,a,677
+1727,séjourner,a,676
+1728,déporter,a,671
+1729,persévérer,a,667
+1730,favoriser,a,666
+1731,commenter,a,665
+1732,immobiliser,a,665
+1733,mûrir,a,661
+1734,démanteler,a,659
+1735,rallier,a,658
+1736,resserrer,a,656
+1737,adhérer,a,655
+1738,dispenser,a,655
+1739,apitoyer,a,654
+1740,déverrouiller,a,654
+1741,déboucher,a,653
+1742,déjouer,a,651
+1743,ratisser,a,651
+1744,surestimer,a,650
+1745,tâter,a,648
+1746,éditer,a,648
+1747,récapituler,a,645
+1748,glousser,a,642
+1749,patiner,a,642
+1750,réactiver,a,642
+1751,assimiler,a,641
+1752,sympathiser,a,639
+1753,discréditer,a,630
+1754,puiser,a,625
+1755,rénover,a,618
+1756,rétrograder,a,616
+1757,disculper,a,615
+1758,intensifier,a,614
+1759,chronométrer,a,613
+1760,mixer,a,613
+1761,encadrer,a,610
+1762,modérer,a,610
+1763,décaler,a,609
+1764,malmener,a,609
+1765,défigurer,a,601
+1766,déverser,a,596
+1767,aérer,a,594
+1768,se ressaisir,e,593
+1769,endosser,a,590
+1770,rayonner,a,589
+1771,amasser,a,585
+1772,se référer,e,585
+1773,dramatiser,a,580
+1774,agripper,a,579
+1775,drainer,a,579
+1776,gravir,a,579
+1777,grincer,a,578
+1778,perfectionner,a,578
+1779,se perfectionner,e,578
+1780,réprimander,a,578
+1781,se rétracter,e,578
+1782,exhiber,a,575
+1783,resservir,a,575
+1784,affranchir,a,572
+1785,atténuer,a,570
+1786,capituler,a,569
+1787,ajourner,a,564
+1788,accroître,a,553
+1789,s’accroître,e,553
+1790,s’assoupir,e,553
+1791,rallonger,a,549
+1792,rectifier,a,549
+1793,se chamailler,e,548
+1794,convoiter,a,548
+1795,câliner,a,544
+1796,panser,a,541
+1797,imprégner,a,540
+1798,inhaler,a,540
+1799,marmonner,a,539
+1800,visualiser,a,539
+1801,conspirer,a,537
+1802,désapprouver,a,537
+1803,façonner,a,537
+1804,déceler,a,536
+1805,reconquérir,a,535
+1806,induire,a,533
+1807,reformuler,a,533
+1808,élucider,a,533
+1809,jeûner,a,532
+1810,jubiler,a,531
+1811,canaliser,a,529
+1812,klaxonner,a,529
+1813,complimenter,a,528
+1814,suffoquer,a,526
+1815,réquisitionner,a,521
+1816,interpeller,a,519
+1817,évincer,a,519
+1818,décrypter,a,518
+1819,s’abstenir,e,515
+1820,bercer,a,513
+1821,embellir,a,511
+1822,ranimer,a,511
+1823,déguster,a,509
+1824,acclamer,a,505
+1825,entasser,a,505
+1826,fredonner,a,503
+1827,agrafer,a,499
+1828,épier,a,495
+1829,dépanner,a,492
+1830,retravailler,a,491
+1831,subvenir,a,482
+1832,succéder,a,472
+1833,dénigrer,a,471
+1834,camoufler,a,466
+1835,vaporiser,a,462
+1836,desserrer,a,460
+1837,se lamenter,e,458
+1838,se rendormir,e,458
+1839,feuilleter,a,451
+1840,éclabousser,a,447
+1841,faiblir,a,444
+1842,allaiter,a,436
+1843,régénérer,a,436
+1844,dévisager,a,434
+1845,aménager,a,433
+1846,s’enrhumer,e,432
+1847,accourir,e,431
+1848,instaurer,a,431
+1849,unifier,a,431
+1850,apprivoiser,a,430
+1851,s’enivrer,e,426
+1852,dompter,a,417
+1853,stationner,a,415
+1854,tutoyer,a,406
+1855,rapatrier,a,404
+1856,se rhabiller,e,399
+1857,visionner,a,396
+1858,émigrer,a,393
+1859,abolir,a,392
+1860,transgresser,a,392
+1861,fortifier,a,391
+1862,sursauter,a,384
+1863,rugir,a,374
+1864,galoper,a,367
+1865,frissonner,a,365
+1866,ériger,a,354
+1867,subsister,a,353
+1868,inaugurer,a,351
+1869,amortir,a,331
+1870,réprimer,a,289
+1871,ravitailler,a,257
+1872,flâner,a,243
+1873,approvisionner,a,229
+1874,restituer,a,226
+1875,innover,a,163
+1876,moderniser,a,154
+1877,se moderniser,e,154
+1878,ventiler,a,142
+1879,gambader,a,103
+1880,décéder,e,9
+1881,fasciner,a,9
+1882,passionner,a,9
+1883,se passionner,e,9
+1884,enthousiasmer,a,9
+1885,étinceler,a,9
+1886,résider,a,9
+1887,se spécialiser,e,9
+1888,indigner,a,9
+1889,s’indigner,e,9
+1890,précéder,a,9
+1891,philosopher,a,9
+1892,centrer,a,9
+1893,peupler,a,9
+1894,coder,a,9
+1895,espacer,a,9
+1896,pocher,a,9
+1897,sucrer,a,9
+1898,véhiculer,a,9
+1899,avantager,a,9
+1900,chiffrer,a,9
+1901,sommer,a,9
+1902,rythmer,a,9
+1903,destiner,a,9
+1904,œuvrer,a,9
+1905,beurrer,a,9
+1906,doser,a,9
+1907,aiguiller,a,9
+1908,desservir,a,9
+1909,archiver,a,9
+1910,structurer,a,9
+1911,loucher,a,9
+1912,se borner,e,9
+1913,frauder,a,9
+1914,épicer,a,9
+1915,intriguer,a,9
+1916,cheminer,a,9
+1917,timbrer,a,9
+1918,ficeler,a,9
+1919,solder,a,9
+1920,galérer,a,9
+1921,comprimer,a,9
+1922,vernir,a,9
+1923,colorer,a,9
+1924,percher,a,9
+1925,intituler,a,9
+1926,assortir,a,9
+1927,renommer,a,9
+1928,immigrer,a,9
+1929,gommer,a,9
+1930,annexer,a,9
+1931,s’obstiner,e,9
+1932,parfumer,a,9
+1933,limer,a,9
+1934,renfermer,a,9
+1935,nuancer,a,9
+1936,grimacer,a,9
+1937,déconseiller,a,9
+1938,étourdir,a,9
+1939,concorder,a,9
+1940,conditionner,a,9
+1941,déséquilibrer,a,9
+1942,haleter,a,9
+1943,emplir,a,9
+1944,régir,a,9
+1945,étoffer,a,9
+1946,mimer,a,9
+1947,invalider,a,9
+1948,captiver,a,9
+1949,palpiter,a,9
+1950,décontracter,a,9
+1951,ensorceler,a,9
+1952,préméditer,a,9
+1953,s’entêter,e,9
+1954,symboliser,a,9
+1955,magouiller,a,9
+1956,confiner,a,9
+1957,s’abonner,e,9
+1958,retentir,a,9
+1959,conférer,a,9
+1960,stipuler,a,9
+1961,s’éprendre,e,9
+1962,s’endetter,e,9
+1963,attrister,a,9
+1964,écœurer,a,9
+1965,opprimer,a,9
+1966,assaillir,a,9
+1967,bâcler,a,9
+1968,résulter,a,9
+1969,coïncider,a,9
+1970,s’essouffler,e,9
+1971,répertorier,a,9
+1972,engourdir,a,9
+1973,décréter,a,9
+1974,raffoler,a,9
+1975,se volatiliser,e,9
+1976,prodiguer,a,9
+1977,adjuger,a,9
+1978,délaisser,a,9
+1979,entrouvrir,a,9
+1980,miauler,a,9
+1981,ronronner,a,9
+1982,grêler,a,9
+1983,tonner,a,9
+1984,paramétrer,a,9
+1985,séquestrer,a,9
+1986,souscrire,a,9
+1987,grouper,a,9
+1988,frustrer,a,9
+1989,vouvoyer,a,0
+1990,essorer,a,0
+1991,grelotter,a,0
+1992,hennir,a,0
+1993,numériser,a,0
+1994,plafonner,a,0
+1995,rehausser,a,0
+1996,réitérer,a,0
+1997,remanier,a,0
+1998,ruisseler,a,0
+1999,tapisser,a,0
+2000,valoriser,a,0
