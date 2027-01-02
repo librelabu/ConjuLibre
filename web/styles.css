@@ -660,6 +660,7 @@ body[data-view=edit] .deck-undo{bottom:calc(139px + env(safe-area-inset-bottom))
 .editor-level .muted{margin-right:4px}
 .editor-level .opt,.level-filter .opt{min-height:44px}
 .level-filter{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:4px 0 12px}
+h1+.level-filter{margin-top:12px}
 .list-empty{margin:0;padding:14px}
 .ref-row .tag{flex:none;font-weight:700}
 /* Level, theme and deck groups. */
