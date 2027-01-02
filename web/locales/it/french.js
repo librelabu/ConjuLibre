@@ -2131,7 +2131,6 @@ messages:{
  "voice.missing": "Nessuna voce francese locale disponibile. Installane una nelle impostazioni del dispositivo.",
  "set.verbsHint": "2000 verbi · 10 tempi",
  "search.languages": "Cerca in francese o in {language}…",
- "library.summary": "{n} verbi comuni",
  "library.search": "Cerca un verbo in francese o in {language}",
  "library.rank": "Posizione / francese",
  "library.footer": "Le traduzioni in {language} sono brevi aiuti allo studio, non definizioni complete. I verbi sono ordinati secondo la frequenza nei sottotitoli di film e serie. I verbi riflessivi seguono il verbo di base. Non è un elenco definitivo dei 2000 verbi più comuni.",

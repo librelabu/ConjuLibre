@@ -30,7 +30,6 @@ messages:{
  "voice.missing": "Aucune voix française locale disponible. Installe-en une dans les réglages de l’appareil.",
  "set.verbsHint": "2 000 verbes · 10 temps",
  "search.languages": "Chercher en français ou en {language}…",
- "library.summary": "{n} verbes courants",
  "library.search": "Chercher un verbe en français ou en {language}",
  "library.rank": "Rang / français",
  "library.footer": "Les traductions en {language} sont de brèves aides à l’étude, pas des définitions complètes. Les verbes sont classés selon leur fréquence dans les sous-titres de films et de séries. Les verbes pronominaux suivent leur verbe de base. Ce n’est pas une liste définitive des 2 000 verbes les plus fréquents.",

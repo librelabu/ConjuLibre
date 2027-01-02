@@ -2131,7 +2131,6 @@ messages:{
  "voice.missing": "No hay ninguna voz local en francés. Instala una en los ajustes del dispositivo.",
  "set.verbsHint": "2000 verbos · 10 tiempos",
  "search.languages": "Buscar en francés o {language}…",
- "library.summary": "{n} verbos comunes",
  "library.search": "Buscar verbos en francés o {language}",
  "library.rank": "Puesto / francés",
  "library.footer": "Los significados en {language} son ayudas breves para el estudio, no definiciones completas. Los verbos están ordenados según su frecuencia en subtítulos de cine y televisión. Los verbos reflexivos siguen a su verbo base. No es una lista definitiva de los 2000 verbos más frecuentes.",

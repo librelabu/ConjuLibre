@@ -239,6 +239,7 @@ LOCALES.es={
   "count.cards":"{n} tarjetas",
   "count.reviews":"{n} repasos",
   "count.verbs":"{n} verbos",
+  "count.words":{"one":"{n} palabra","other":"{n} palabras"},
 
   "weak.periodTense":"Últimos 30 días · al menos 10 respuestas por tiempo",
   "weak.pairs":"{n} pares difíciles de verbo y tiempo",
@@ -280,7 +281,7 @@ LOCALES.es={
   "coverage.cards":"{n} / {total} tarjetas",
 
   "nav.history":"Historial",
-  "nav.verbs":"Verbos",
+  "nav.verbs":"Palabras",
   "nav.reference":"Fichas",
   "nav.settings":"Ajustes",
   "nav.label":"Navegación principal",
@@ -318,9 +319,6 @@ LOCALES.es={
   "library.all":"Todos",
   "library.saved":"Guardados",
   "library.save":"Guardar verbo",
-  "library.eyebrow":"Fichas de conjugación",
-  "library.title":"Lista de verbos",
-  "library.summary":"2000 verbos base · {n} entradas de estudio",
   "library.search":"Buscar verbos en español o {language}",
   "library.sort":"Ordenar la lista",
   "library.popularity":"Frecuencia",
@@ -332,7 +330,10 @@ LOCALES.es={
   "library.irregular":"Irregular",
   "library.savedCount":"{n} verbos guardados",
   "library.studySaved":"Estudiar los guardados",
+  "library.verbs":"Verbos",
   "library.noMatch":"Ningún verbo coincide.",
+  "library.noWords":"Ninguna palabra coincide.",
+  "library.studyDeck":"Practicar: {name}",
 
   "deckHistory.studied":"{n} / {total} tarjetas estudiadas",
   "deckHistory.hint":"Total de aciertos y tarjetas distintas estudiadas. Toca una serie para ver el detalle.",

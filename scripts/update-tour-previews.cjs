@@ -8,7 +8,7 @@ const root=path.join(__dirname,'..'),web=path.join(root,'web'),file=path.join(we
 const html=fs.readFileSync(file,'utf8'),metadata=path.join(web,'data/tour-images.js');
 const scenes=[
  {page:'study',alt:'Practice screen showing a study-set selector, a revealed conjugation card and recall ratings.',setup:"state.daily.count=12;state.settings.tenses=['pret'];rebuild();card={...pairs.find(p=>p.key==='tener|pret'),person:1};revealed=true;renderRoute({page:'study',studyView:'card'});",required:['.study-selector','.focus-ratings']},
- {page:'verbs',alt:'Verb library search results showing quedar and quedarse as separate study entries.',setup:"query='quedar';visible=8;renderRoute({page:'verbs'});",required:['#verbSearch','#verbrows']},
+ {page:'verbs',alt:'Verb library search results showing quedar and quedarse as separate study entries.',setup:"query='quedar';renderRoute({page:'verbs'});",required:['#verbSearch','#verbrows']},
  {page:'reference',alt:'Reference screen with category icons and grammar topics.',setup:"renderRoute({page:'reference'});",required:['.ref-icon']},
  {page:'settings',alt:'Settings showing the launch study-set choice and daily study goal.',setup:"renderRoute({page:'settings'});document.querySelectorAll('main details').forEach(e=>e.open=false);",required:['.launch-choice','.goaloptions']}
 ];

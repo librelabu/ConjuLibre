@@ -63,6 +63,7 @@ function visit(fresh,sets){
  for(const f of ['all','reviewed','0'])show('rankings '+f,`historyScope='verbs';histFilter='${f}';renderHistory()`);
  show('no rankings',"histQuery='zzz';historyRows()");show('no verbs',"page='verbs';query='zzz';listRows()");
  show('library saved',"query='';listType='saved';renderList()");show('library az',"listType='all';state.settings.librarySort='alphabetical';renderList()");
+ show('library words',"libraryKind='vocabulary';query='a';renderList()");show('no words',"query='zzz';libraryRows();query='';libraryKind='verbs'");
  for(const v of ['ser','quedar','quedarse','haber','estar','hablar','tener'])show('verb '+v,`page='verbs';selected='${v}';renderDetail()`);
  for(const s of ['regular','patterns','affixes','grammar','constructions','pronouns','prepositions','connectors'])show('reference '+s,`selected=null;page='reference';refSection='${s}';renderReference()`);
  show('no reference',"refSection=null;refQuery='zzz';renderReference()");
