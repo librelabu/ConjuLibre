@@ -35,7 +35,7 @@ assert.equal(run("tenseStats().find(t=>t.id==='pret').recentAccuracy"),.2);
 assert.equal(run('weeklyStats().goals'),1);
 run("state.settings.tenses=['pres'];rebuild();nav('history')");
 assert(node('main').innerHTML.includes('Weakest tenses'));
-assert(node('main').innerHTML.includes('Tense breakdown'));
+assert(node('main').innerHTML.includes('Performance'));
 assert(node('main').innerHTML.includes('Verb rankings'));
 assert(node('main').innerHTML.includes('Last 7 days'));
 assert(node('main').innerHTML.includes('20%'));

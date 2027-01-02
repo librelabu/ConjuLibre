@@ -8,9 +8,9 @@ const root=path.join(__dirname,'..'),web=path.join(root,'web'),file=path.join(we
 const html=fs.readFileSync(file,'utf8'),metadata=path.join(web,'data/tour-images.js');
 // One set of pictures for each studied language, with a verb of that language.
 const studies={
- es:{card:'tener|pret',person:1,search:'quedar'},
+ es:{card:'tener|pret',person:1,search:'llevar'},
  it:{card:'venire|pres',person:1,search:'prendere'},
- fr:{card:'venir|pres',person:1,search:'trouver'}
+ fr:{card:'venir|pres',person:1,search:'passer'}
 };
 const pages=[
  {page:'study',setup:({card,person})=>`state.daily.count=12;state.settings.tenses=['${card.split('|')[1]}'];rebuild();card={...pairs.find(p=>p.key==='${card}'),person:${person}};revealed=true;renderRoute({page:'study',studyView:'card'});`,required:['.study-selector','.focus-ratings']},

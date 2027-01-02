@@ -556,5 +556,5 @@ const TOUR=[
  ['Practise your way','Tap to reveal, then rate your recall. Tap the study set name to switch between conjugation, grammar, vocabulary and your own decks.','Practice screen with the study set selector, a revealed conjugation card and recall ratings.'],
  ['Look up any word','Search verbs and vocabulary in either language. Tap a verb to see its forms. The card’s book icon opens its exact tense.','Search results with matching verbs and their meanings.'],
  ['Learn with reference','Explore regular endings, word patterns, grammar and connectors. Practise grammar from the study selector.','Reference screen with category icons and grammar topics.'],
- ['Make it yours','Pick a theme, startup set and daily goal. History shows your progress by level and theme. Back it up in Settings.','Settings with the startup set and daily goal.']
+ ['Make it yours','Choose your colours, startup set and daily goal. History shows your progress by level and theme. Back it up in Settings.','Settings with the startup set and daily goal.']
 ];

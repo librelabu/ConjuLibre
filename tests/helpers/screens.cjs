@@ -57,10 +57,13 @@ function visit(fresh,sets){
   show('set '+id,`genericCard=null;chooseStudySet('${id}')`);show('set revealed '+id,'flipGeneric()');show('set reversed '+id,'switchDirection()');show('set reversed revealed '+id,'flipGeneric()');show('set rated '+id,'rateGeneric(true)');
  }
  for(const s of ['grammar','custom'])for(const d of ['',s==='grammar'?sets[0]:'custom:d-one'])show('history '+s+d,`page='history';historyScope='${s}';historyDeck='${d}';renderHistory()`);
+ for(const [scope,groups] of Object.entries(app.read('BREAKDOWNS')))for(const g of groups)show('breakdown '+scope+' '+g,`page='history';historyScope='${scope}';historyDeck='';historyGroups.${scope}='${g}';renderHistory()`);
+ show('vocabulary themes',"page='study';studyView='vocabulary';toggleVocabThemes()");show('vocabulary theme',"studyView='theme';vocabThemeId='food';renderStudy()");app.run("state.settings.groupThemes=false;page='history';historyScope='custom'");
  show('history archived','historyIncludeArchived=true;renderHistory()');show('no decks found',"historyDeck='';renderHistory();filterHistoryDecks('zzz')");
  for(const f of ['all','reviewed','0'])show('rankings '+f,`historyScope='verbs';histFilter='${f}';renderHistory()`);
  show('no rankings',"histQuery='zzz';historyRows()");show('no verbs',"page='verbs';query='zzz';listRows()");
  show('library saved',"query='';listType='saved';renderList()");show('library az',"listType='all';state.settings.librarySort='alphabetical';renderList()");
+ show('library words',"libraryKind='vocabulary';query='a';renderList()");show('no words',"query='zzz';libraryRows();query='';libraryKind='verbs'");
  for(const v of ['ser','quedar','quedarse','haber','estar','hablar','tener'])show('verb '+v,`page='verbs';selected='${v}';renderDetail()`);
  for(const s of ['regular','patterns','affixes','grammar','constructions','pronouns','prepositions','connectors'])show('reference '+s,`selected=null;page='reference';refSection='${s}';renderReference()`);
  show('no reference',"refSection=null;refQuery='zzz';renderReference()");

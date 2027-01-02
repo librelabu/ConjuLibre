@@ -7,7 +7,7 @@ const TOUR_PICTURES=TOUR_IMAGES.filter(x=>x.study===STUDY_LANG);
 // On first launch the first screen also asks what to study. The app reloads in that language and the guide starts again.
 let tourChoice=(()=>{try{const on=sessionStorage.getItem(TOUR_RESUME)==='1';sessionStorage.removeItem(TOUR_RESUME);return on}catch(e){return false}})()||!state.study.tourSeen;
 function tourChoiceHTML(){
- return `<p class="tour-choice-label" id="tourChoice">${trh('language.studyShort')}</p><div class="regular-mode tour-choice" role="group" aria-labelledby="tourChoice">${STUDY_LANGUAGES.map(id=>`<button aria-pressed="${id===STUDY_LANG}" onclick="chooseTourLanguage('${id}')">${H(upperFirst(tr('language.'+id)))}${id==='es'?'':' <small>Beta</small>'}</button>`).join('')}</div>`;
+ return `<p class="tour-choice-label" id="tourChoice">${trh('language.studyShort')}</p><div class="regular-mode tour-choice" role="group" aria-labelledby="tourChoice">${STUDY_LANGUAGES.map(id=>`<button aria-pressed="${id===STUDY_LANG}" onclick="chooseTourLanguage('${id}')">${H(upperFirst(tr('language.'+id)))}</button>`).join('')}</div>`;
 }
 function chooseTourLanguage(id){
  if(id===STUDY_LANG)return;
