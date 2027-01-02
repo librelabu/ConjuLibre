@@ -2144,9 +2144,9 @@ messages:{
  "settings.promptSpanish": "Nur Italienisch",
  "settings.limitAll": "Alle 2.000",
  "settings.formPronominal": "Mit -si",
- "about.summary": "{app}ConjuLibre {version}{/app} · Frei und quelloffen (GPL-3.0-only). Keine Werbung, keine Konten, kein Tracking. Italienisch als Lernsprache ist in der Beta-Phase.",
+ "about.summary": "{app}ConjuLibre {version}{/app} · Frei und quelloffen (GPL-3.0-only). Keine Werbung, keine Konten, kein Tracking.",
  "about.frequencyText": "Die Verben sind nach {data}FrequencyWords{/data} sortiert, einer Wortzählung aus OpenSubtitles, {licence}CC BY-SA 4.0{/licence}. Die Wortformen wurden mit {source}Morph-it!{/source} von Marco Baroni und Eros Zanchetta (CC BY-SA 2.0 und LGPL) den Verben zugeordnet. Auswahl und Rangliste stehen unter CC BY-SA 4.0. Formen, die zu mehreren Verben gehören, sind geschätzt. Das ist keine endgültige Liste der 2.000 häufigsten Verben.",
- "about.accuracyText": "Die eigenen Konjugationsregeln wurden mit {engine}Morph-it!{/engine} verglichen, Abweichungen bei den enthaltenen Verben wurden geprüft. Passato prossimo, reflexive Formen und Bedeutungen wurden nicht unabhängig geprüft. Italienisch bleibt in der Beta-Phase, bis jemand mit sehr guten Sprachkenntnissen es geprüft hat.",
+ "about.accuracyText": "Die eigenen Konjugationsregeln wurden mit {engine}Morph-it!{/engine} verglichen, Abweichungen bei den enthaltenen Verben wurden geprüft. Passato prossimo, reflexive Formen und Bedeutungen wurden nicht unabhängig geprüft.",
  "appearance.speech": "Aussprache (Italienisch)",
  "appearance.speechHint": "Das Lautsprechersymbol erscheint nach dem Aufdecken, sofern dein Gerät Sprachausgabe unterstützt. Dafür muss eine lokale Stimme für Italienisch installiert sein.",
  "language.cardsHint": "Verbbedeutungen, Grammatikkarten und Erklärungen. Italienische Verben, Formen und Beispiele bleiben immer auf Italienisch."

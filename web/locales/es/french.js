@@ -2145,9 +2145,9 @@ messages:{
  "settings.promptSpanish": "Solo francés",
  "settings.limitAll": "Los 2000",
  "settings.formPronominal": "Reflexiva / pronominal (se)",
- "about.summary": "{app}ConjuLibre {version}{/app} · Libre y de código abierto (GPL-3.0-only). Sin anuncios, cuentas ni seguimiento. El estudio del francés está en fase beta.",
+ "about.summary": "{app}ConjuLibre {version}{/app} · Libre y de código abierto (GPL-3.0-only). Sin anuncios, cuentas ni seguimiento.",
  "about.frequencyText": "Los verbos están ordenados con {data}FrequencyWords{/data}, un recuento de palabras de OpenSubtitles, {licence}CC BY-SA 4.0{/licence}. Las formas se han relacionado con los verbos mediante {source}Lefff{/source}, de Benoît Sagot (LGPL-LR). La selección y la clasificación se distribuyen con licencia CC BY-SA 4.0. Las formas comunes a varios verbos son estimaciones. No es una lista definitiva de los 2000 verbos más frecuentes.",
- "about.accuracyText": "Las reglas de conjugación propias de la app se han comparado con {engine}Lefff{/engine}, y se han revisado las diferencias de los verbos incluidos. La elección del auxiliar, las formas reflexivas y los significados no se han comprobado de manera independiente. El estudio del francés seguirá en fase beta hasta que lo revise una persona que lo hable con fluidez.",
+ "about.accuracyText": "Las reglas de conjugación propias de la app se han comparado con {engine}Lefff{/engine}, y se han revisado las diferencias de los verbos incluidos. La elección del auxiliar, las formas reflexivas y los significados no se han comprobado de manera independiente.",
  "appearance.speech": "Pronunciación (francés)",
  "appearance.speechHint": "El altavoz aparece al mostrar la respuesta si el dispositivo permite la síntesis de voz. Hace falta una voz local en francés.",
  "language.cardsHint": "Significados de los verbos, tarjetas de gramática y explicaciones. Los verbos, las formas y los ejemplos franceses siempre se quedan en francés."

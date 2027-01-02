@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Italian interface text. Missing messages fall back to English.
 LOCALES.it={
- name:'Italiano',tag:'it-IT',beta:true,
+ name:'Italiano',tag:'it-IT',
  infinitive:'{meaning}',
  tenses:{pres:'Presente',pret:'Passato remoto',impf:'Imperfetto',fut:'Futuro semplice',cond:'Condizionale presente',perf:'Passato prossimo',plup:'Trapassato prossimo',ant:'Trapassato remoto',futp:'Futuro anteriore',condp:'Condizionale passato',sub:'Congiuntivo presente',subra:'Congiuntivo imperfetto (-ra)',subse:'Congiuntivo imperfetto (-se)',subf:'Congiuntivo futuro',subp:'Congiuntivo passato',subpra:'Congiuntivo trapassato (-ra)',subpse:'Congiuntivo trapassato (-se)',subfp:'Congiuntivo futuro anteriore',cmd:'Imperativo affermativo',neg:'Imperativo negativo'},
  moods:{Indicative:'Indicativo',Subjunctive:'Congiuntivo',Imperative:'Imperativo'},
@@ -9,10 +9,10 @@ LOCALES.it={
  sections:{patterns:['Corrispondenze tra parole',''],affixes:['Prefissi e suffissi','Riconosci come le parole cambiano significato'],grammar:['Confronti di grammatica','Ser/estar, por/para, muy/mucho'],constructions:['Costruzioni verbali','Acabar de, soler, volver a…'],pronouns:['Pronomi','Diretti, indiretti, riflessivi e posizione'],prepositions:['Verbo + preposizione','Depender de, pensar en, empezar a…'],connectors:['Connettivi ed espressioni','Contrasto, causa, conversazione']},
  families:{tener:'La famiglia di tener',venir:'La famiglia di venir',poner:'La famiglia di poner',hacer:'La famiglia di hacer',decir:'La famiglia di decir',traer:'La famiglia di traer',volver:'La famiglia di volver',escribir:'La famiglia di escribir',cubrir:'La famiglia di cubrir',ducir:'Verbi in -ducir','e-ie':'Cambio di radice · e → ie','o-ue':'Cambio di radice · o → ue','e-i':'Cambio di radice · e → i',car:'Ortografia · -car',gar:'Ortografia · -gar',zar:'Ortografia · -zar',uir:'Verbi in -uir'},
  tour:[
-  ['Esercitati a modo tuo','Tocca la carta per vedere la risposta, poi indica se la sapevi. Tocca il nome della serie per passare dalla coniugazione alla grammatica o ai tuoi mazzi.','Schermata di pratica con la scelta della serie, una carta di coniugazione girata e i pulsanti di valutazione.'],
-  ['Esplora l’elenco dei verbi','Cerca in entrambe le lingue, salva i verbi e confronta le forme in -se. L’icona del libro sulla carta apre proprio quel tempo.','Risultati di ricerca con quedar e quedarse come voci separate.'],
+  ['Esercitati a modo tuo','Tocca la carta per vedere la risposta, poi indica se la sapevi. Tocca il nome della serie per passare dalla coniugazione alla grammatica, al vocabolario o ai tuoi mazzi.','Schermata di pratica con la scelta della serie, una carta di coniugazione girata e i pulsanti di valutazione.'],
+  ['Cerca qualsiasi parola','Cerca verbi e vocaboli in entrambe le lingue. Tocca un verbo per vederne le forme. L’icona del libro sulla carta apre proprio quel tempo.','Risultati di ricerca con i verbi trovati e il loro significato.'],
   ['Impara con le schede','Scopri le desinenze regolari, le corrispondenze tra parole, la grammatica e i connettivi. Per esercitarti con la grammatica, usa la scelta della serie.','Schermata delle schede con le icone delle categorie e gli argomenti di grammatica.'],
-  ['Personalizza l’app','Scegli una serie iniziale, un tema e un obiettivo quotidiano. La cronologia segue ogni serie. Salva una copia dei tuoi progressi nelle impostazioni.','Impostazioni con la scelta della serie iniziale e l’obiettivo quotidiano.']
+  ['Personalizza l’app','Scegli i colori, una serie iniziale e un obiettivo quotidiano. La cronologia mostra i tuoi progressi per livello e per tema. Salvane una copia nelle impostazioni.','Impostazioni con la scelta della serie iniziale e l’obiettivo quotidiano.']
  ],
  messages:{
   "goal.valueText":"{n} carte su {goal} ripassate oggi",
@@ -651,7 +651,7 @@ LOCALES.it={
   "language.system":"Sistema ({name})",
   "language.noteSame":"L’app e le carte sono in {name}. Puoi cambiare lingua nelle impostazioni.",
   "language.noteDifferent":"L’app è in {app} e le carte sono in {cards}. Puoi cambiare lingua nelle impostazioni.",
-  "language.beta":"Questa traduzione è in versione beta. Le correzioni sono benvenute su {repo}GitHub{/repo}.",
+  "language.corrections":"Le traduzioni sono state realizzate con l’IA. Le correzioni sono benvenute su {repo}GitHub{/repo}.",
   "language.en":"inglese",
   "language.de":"tedesco",
   "language.fr":"francese",

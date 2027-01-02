@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // French interface text. Missing messages fall back to English.
 LOCALES.fr={
- name:'Français',tag:'fr-FR',beta:true,
+ name:'Français',tag:'fr-FR',
  infinitive:'{meaning}',separator:' ; ',
  tenses:{pres:'Présent',pret:'Passé simple',impf:'Imparfait',fut:'Futur',cond:'Conditionnel',perf:'Passé composé',plup:'Plus-que-parfait',ant:'Passé antérieur',futp:'Futur antérieur',condp:'Conditionnel passé',sub:'Subjonctif présent',subra:'Subjonctif imparfait (-ra)',subse:'Subjonctif imparfait (-se)',subf:'Subjonctif futur',subp:'Subjonctif passé',subpra:'Subjonctif plus-que-parfait (-ra)',subpse:'Subjonctif plus-que-parfait (-se)',subfp:'Subjonctif futur antérieur',cmd:'Impératif affirmatif',neg:'Impératif négatif'},
  moods:{Indicative:'Indicatif',Subjunctive:'Subjonctif',Imperative:'Impératif'},
@@ -9,10 +9,10 @@ LOCALES.fr={
  sections:{patterns:['Correspondances de mots',''],affixes:['Préfixes et suffixes','Reconnais comment les mots changent de sens'],grammar:['Points de grammaire comparés','Ser/estar, por/para, muy/mucho'],constructions:['Constructions verbales','Acabar de, soler, volver a…'],pronouns:['Pronoms','Directs, indirects, réfléchis et place'],prepositions:['Verbe + préposition','Depender de, pensar en, empezar a…'],connectors:['Connecteurs & expressions','Opposition, cause, conversation']},
  families:{tener:'La famille de tener',venir:'La famille de venir',poner:'La famille de poner',hacer:'La famille de hacer',decir:'La famille de decir',traer:'La famille de traer',volver:'La famille de volver',escribir:'La famille de escribir',cubrir:'La famille de cubrir',ducir:'Verbes en -ducir','e-ie':'Changement de radical · e → ie','o-ue':'Changement de radical · o → ue','e-i':'Changement de radical · e → i',car:'Orthographe · -car',gar:'Orthographe · -gar',zar:'Orthographe · -zar',uir:'Verbes en -uir'},
  tour:[
-  ['Exerce-toi à ta façon','Touche la carte pour voir la réponse, puis indique si tu la savais. Touche le nom de la série pour passer de la conjugaison à la grammaire ou à tes paquets.','Écran de pratique avec le choix de la série, une carte de conjugaison retournée et les boutons d’évaluation.'],
-  ['Explore la liste des verbes','Cherche dans les deux langues, ajoute des verbes à tes favoris et compare les formes en -se. L’icône de livre sur la carte ouvre directement le bon temps.','Résultats de recherche avec quedar et quedarse comme entrées distinctes.'],
+  ['Exerce-toi à ta façon','Touche la carte pour voir la réponse, puis indique si tu la savais. Touche le nom de la série pour passer de la conjugaison à la grammaire, au vocabulaire ou à tes paquets.','Écran de pratique avec le choix de la série, une carte de conjugaison retournée et les boutons d’évaluation.'],
+  ['Cherche n’importe quel mot','Cherche des verbes et du vocabulaire dans les deux langues. Touche un verbe pour voir ses formes. L’icône de livre sur la carte ouvre directement le bon temps.','Résultats de recherche avec les verbes trouvés et leur sens.'],
   ['Apprends avec les fiches','Découvre les terminaisons régulières, les correspondances de mots, la grammaire et les connecteurs. Pour t’exercer en grammaire, passe par le choix de la série.','Écran des fiches avec les icônes de catégories et les thèmes de grammaire.'],
-  ['Personnalise l’app','Choisis une série de départ, un thème et un objectif quotidien. L’historique suit chaque série. Sauvegarde ta progression dans les paramètres.','Paramètres avec le choix de la série de départ et l’objectif quotidien.']
+  ['Personnalise l’app','Choisis tes couleurs, une série de départ et un objectif quotidien. L’historique montre ta progression par niveau et par thème. Sauvegarde-la dans les paramètres.','Paramètres avec le choix de la série de départ et l’objectif quotidien.']
  ],
  messages:{
   "goal.valueText":"{n} cartes sur {goal} révisées aujourd’hui",
@@ -652,7 +652,7 @@ LOCALES.fr={
   "language.system":"Système ({name})",
   "language.noteSame":"L’app et les cartes sont en {name}. Tu peux changer cela dans les paramètres.",
   "language.noteDifferent":"L’app est en {app} et les cartes en {cards}. Tu peux changer cela dans les paramètres.",
-  "language.beta":"Cette traduction est en version bêta. Les corrections sont les bienvenues sur {repo}GitHub{/repo}.",
+  "language.corrections":"Les traductions ont été réalisées avec l’IA. Les corrections sont les bienvenues sur {repo}GitHub{/repo}.",
   "language.en":"anglais",
   "language.de":"allemand",
   "language.fr":"français",

@@ -2142,9 +2142,9 @@ messages:{
  "settings.promptSpanish": "Italian only",
  "settings.limitAll": "All 2,000",
  "settings.formPronominal": "Reflexive / pronominal (-si)",
- "about.summary": "{app}ConjuLibre {version}{/app} · Free and open source (GPL-3.0-only). No ads, accounts or tracking. Italian study is in beta.",
+ "about.summary": "{app}ConjuLibre {version}{/app} · Free and open source (GPL-3.0-only). No ads, accounts or tracking.",
  "about.frequencyText": "Verbs are ordered using {data}FrequencyWords{/data}, a word count from OpenSubtitles, {licence}CC BY-SA 4.0{/licence}. Word forms were matched to verbs with {source}Morph-it!{/source} by Marco Baroni and Eros Zanchetta (CC BY-SA 2.0 and LGPL). The selection and ranking are distributed under CC BY-SA 4.0. Forms shared by several verbs are estimates. This is not a definitive top-2,000 list.",
- "about.accuracyText": "The independent rule-based engine was compared with {engine}Morph-it!{/engine}, and differences in the included verbs were reviewed. The passato prossimo, reflexive forms and meanings have not been independently checked. Italian study stays in beta until a fluent speaker has reviewed it.",
+ "about.accuracyText": "The independent rule-based engine was compared with {engine}Morph-it!{/engine}, and differences in the included verbs were reviewed. The passato prossimo, reflexive forms and meanings have not been independently checked.",
  "appearance.speech": "Pronunciation (Italian)",
  "appearance.speechHint": "The speaker appears when an answer is revealed, where device speech is supported. Requires an installed local Italian voice.",
  "language.cardsHint": "Verb meanings, grammar cards and explanations. Italian verbs, forms and examples always stay in Italian."

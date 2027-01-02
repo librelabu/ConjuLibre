@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Names of the included Spanish vocabulary decks (beta). Their meanings are never shown in Spanish.
+// Names of the included Spanish vocabulary decks. Their meanings are never shown in Spanish.
 LOCALES.es.vocabulary={
  names:{
   "core-pronouns-determiners":"Básico: pronombres y determinantes",
